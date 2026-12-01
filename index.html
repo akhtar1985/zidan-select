@@ -185,7 +185,7 @@
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Choose your build</p>
         <h2 id="builds-title">One library, or just the controls you need</h2>
         <p>
-          The full bundle ships every control. Select-only and file-only builds keep the same API,
+          The full bundle ships every control. Select-only, file-only, checkbox-only, radio-only and text-only builds keep the same API,
           markup attributes, themes, layouts and framework adapters for their controls, with their
           own smaller CSS. Load one build per page — never a subset together with the full bundle.
         </p>
@@ -201,23 +201,23 @@
           <a class="build-pick" href="#build-select">
             <strong>Only custom select dropdowns</strong>
             <span>Load the select-only JS plus its core and theme CSS. The rest of the page stays untouched — no full bundle.</span>
-            <em>≈153 kB JS · ≈87 kB minified</em>
+            <em>≈125 kB JS · ≈77 kB minified</em>
           </a>
           <a class="build-pick" href="#build-file">
             <strong>Only file uploads</strong>
             <span>Load the file-only JS plus its core and theme CSS and leave every other input as it is.</span>
-            <em>≈122 kB JS · ≈71 kB minified</em>
+            <em>≈109 kB JS · ≈65 kB minified</em>
           </a>
           <a class="build-pick" href="#build-full">
             <strong>Every input in the form</strong>
             <span>Load the full bundle once and initialise it: text fields, selects, file uploads, checkboxes and radios together.</span>
-            <em>≈303 kB JS · ≈173 kB minified</em>
+            <em>≈293 kB JS · ≈174 kB minified</em>
           </a>
         </div>
       </div>
       <div class="grid-3">
         <article class="card build-card" id="build-full">
-          <h3>Full build <span class="build-size">≈303 kB · ≈173 kB min</span></h3>
+          <h3>Full build <span class="build-size">≈293 kB · ≈174 kB min</span></h3>
           <p>Select, checkbox, switch, radio, file upload and text fields in one file.</p>
           <p class="build-direct">
             <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js">JS</a>
@@ -232,7 +232,7 @@
           </div>
         </article>
         <article class="card build-card" id="build-select">
-          <h3>Select-only <span class="build-size">≈153 kB · ≈87 kB min</span></h3>
+          <h3>Select-only <span class="build-size">≈125 kB · ≈77 kB min</span></h3>
           <p>Select, combobox, tags and multi-select — everything the select family needs.</p>
           <p class="build-direct">
             <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js">JS</a>
@@ -247,7 +247,7 @@
           </div>
         </article>
         <article class="card build-card" id="build-file">
-          <h3>File-only <span class="build-size">≈122 kB · ≈71 kB min</span></h3>
+          <h3>File-only <span class="build-size">≈109 kB · ≈65 kB min</span></h3>
           <p>Dropzone, picker and inline file upload with progress, cancel and previews.</p>
           <p class="build-direct">
             <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js">JS</a>
@@ -266,7 +266,7 @@
         The snippets load the real <code>.min</code> files shipped in the npm package — drop
         <code>.min</code> to load the readable source. Sizes are rounded from the current source build
         (1 kB = 1,024 bytes); the snippets pin the 2.6.0 release. ESM variants and every per-file URL are listed in the
-        <a href="https://github.com/akhtar1985/zidan-select#select-only-and-file-only-builds">README build section</a>
+        <a href="https://github.com/akhtar1985/zidan-select#select-only-file-only-checkbox-only-radio-only-and-text-only-builds">README build section</a>
         and <a href="docs/build.html">the build guide</a>.
         Not sure which options to pick? <a href="playground.html">Build the field in the playground</a>.
       </p>
@@ -1772,7 +1772,7 @@ ZidanForm.validate('#lab-form').then((valid) =&gt; {
         <p class="compare-note">
           Describes each project's core package; plugins can close some gaps. Full matrix, trade-offs
           and migration notes in <a href="docs/comparison.html">the comparison guide</a>. Trimmed
-          select-only and file-only bundles are listed in the README and
+          subset bundles are listed in the README and
           <a href="docs/build.html">the build guide</a>.
         </p>
       </div>

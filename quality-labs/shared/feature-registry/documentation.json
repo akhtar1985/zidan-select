@@ -4,12 +4,12 @@
     "name": "zidan-select",
     "version": "2.6.0"
   },
-  "sourceHash": "872993a4ec3a11fbf0165fce5b7c14e11c7f3db0700b73cb8d9c036fc6f0c07d",
+  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
   "documentation": [
     {
       "id": "ZS-DOC-readme-md",
       "file": "README.md",
-      "bytes": 76136,
+      "bytes": 86410,
       "headings": [
         "ZidanForm",
         "Which files should you load?",
@@ -21,7 +21,7 @@
         "npm",
         "CDN",
         "Files",
-        "Select-only and file-only builds",
+        "Select-only, file-only, checkbox-only, radio-only and text-only builds",
         "Quick start",
         "No-JavaScript init: IDs, classes & JSON (CMS-friendly)",
         "JavaScript init: one select by ID or class",
@@ -63,7 +63,7 @@
     {
       "id": "ZS-DOC-docs-build-md",
       "file": "docs/build.md",
-      "bytes": 18239,
+      "bytes": 23090,
       "headings": [
         "Build & publish",
         "Layout",
@@ -71,7 +71,10 @@
         "Scripts",
         "dist/ output",
         "Minified files",
-        "Select-only and file-only builds",
+        "Select-only, file-only, checkbox-only, radio-only and text-only builds",
+        "Modular source",
+        "Pure and auto-init entries",
+        "Standalone phone utilities",
         "Local verification",
         "Versioning",
         "Releasing",
@@ -99,9 +102,11 @@
     {
       "id": "ZS-DOC-docs-frameworks-md",
       "file": "docs/frameworks.md",
-      "bytes": 31035,
+      "bytes": 33202,
       "headings": [
         "Framework integration",
+        "Live framework demo",
+        "Framework support at a glance",
         "Contents",
         "Install once",
         "The shared mount contract",
@@ -131,7 +136,7 @@
     {
       "id": "ZS-DOC-docs-html-and-wordpress-md",
       "file": "docs/html-and-wordpress.md",
-      "bytes": 33143,
+      "bytes": 33178,
       "headings": [
         "Static HTML & WordPress cookbook",
         "1. Pick the files first",
@@ -167,7 +172,7 @@
     {
       "id": "ZS-DOC-docs-options-md",
       "file": "docs/options.md",
-      "bytes": 96672,
+      "bytes": 98379,
       "headings": [
         "Options & data attributes",
         "Direct init by ID or class",
@@ -208,7 +213,7 @@
         "Events",
         "Complete option type index",
         "Select options (86)",
-        "Field, text, file and form options (149)",
+        "Field, text, file and form options (150)",
         "Static property and registry index",
         "ZidanSelect",
         "ZidanForm",

@@ -4,7 +4,7 @@
     "name": "zidan-select",
     "version": "2.6.0"
   },
-  "sourceHash": "872993a4ec3a11fbf0165fce5b7c14e11c7f3db0700b73cb8d9c036fc6f0c07d",
+  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
   "attributes": [
     {
       "id": "ZS-ATTR-zidan-accent-insensitive",
@@ -18,7 +18,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1082
+          "line": 1108
         }
       },
       "status": "unverified",
@@ -41,7 +41,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 522
+          "line": 624
         }
       },
       "status": "unverified",
@@ -59,7 +59,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 473
+          "line": 499
         }
       },
       "status": "unverified",
@@ -79,7 +79,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 703
+          "line": 729
         }
       },
       "status": "unverified",
@@ -93,7 +93,9 @@
       "source": null,
       "declaration": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
         "demos": [
           "index.html",
           "advanced.html",
@@ -101,7 +103,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 654
+          "line": 756
         }
       },
       "status": "unverified",
@@ -114,7 +116,7 @@
       "name": "data-zidan-auto-init",
       "source": {
         "file": "zidan-form.js",
-        "line": 7441
+        "line": 6986
       },
       "declaration": null,
       "references": {
@@ -124,7 +126,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 392
+          "line": 494
         }
       },
       "status": "unverified",
@@ -144,7 +146,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 478
+          "line": 504
         }
       },
       "status": "unverified",
@@ -204,7 +206,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 837
+          "line": 863
         }
       },
       "status": "unverified",
@@ -217,15 +219,17 @@
       "name": "data-zidan-checkbox",
       "source": {
         "file": "zidan-form.js",
-        "line": 7000
+        "line": 7018
       },
       "declaration": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/test.mjs"
+        ],
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -238,7 +242,7 @@
       "name": "data-zidan-clear",
       "source": {
         "file": "zidan-form.js",
-        "line": 6352
+        "line": 3483
       },
       "declaration": null,
       "references": {
@@ -253,7 +257,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 378
+          "line": 480
         }
       },
       "status": "unverified",
@@ -277,7 +281,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 521
+          "line": 623
         }
       },
       "status": "unverified",
@@ -297,7 +301,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 713
+          "line": 739
         }
       },
       "status": "unverified",
@@ -310,7 +314,7 @@
       "name": "data-zidan-counter",
       "source": {
         "file": "zidan-form.js",
-        "line": 6506
+        "line": 3620
       },
       "declaration": null,
       "references": {
@@ -323,7 +327,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 744
         }
       },
       "status": "unverified",
@@ -336,7 +340,7 @@
       "name": "data-zidan-description",
       "source": {
         "file": "zidan-form.js",
-        "line": 4103
+        "line": 1273
       },
       "declaration": null,
       "references": {
@@ -347,7 +351,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 566
+          "line": 668
         }
       },
       "status": "unverified",
@@ -368,7 +372,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 563
+          "line": 665
         }
       },
       "status": "unverified",
@@ -390,7 +394,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 750
+          "line": 868
         }
       },
       "status": "unverified",
@@ -411,7 +415,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 756
+          "line": 874
         }
       },
       "status": "unverified",
@@ -424,7 +428,7 @@
       "name": "data-zidan-disabled-dates",
       "source": {
         "file": "zidan-form.js",
-        "line": 6909
+        "line": 4003
       },
       "declaration": null,
       "references": {
@@ -435,7 +439,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 756
+          "line": 874
         }
       },
       "status": "unverified",
@@ -458,7 +462,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 488
+          "line": 514
         }
       },
       "status": "unverified",
@@ -478,7 +482,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 493
+          "line": 519
         }
       },
       "status": "unverified",
@@ -498,7 +502,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 491
+          "line": 517
         }
       },
       "status": "unverified",
@@ -521,7 +525,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 489
+          "line": 515
         }
       },
       "status": "unverified",
@@ -542,7 +546,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 492
+          "line": 518
         }
       },
       "status": "unverified",
@@ -565,7 +569,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 490
+          "line": 516
         }
       },
       "status": "unverified",
@@ -578,7 +582,7 @@
       "name": "data-zidan-drop-hint",
       "source": {
         "file": "zidan-form.js",
-        "line": 4596
+        "line": 1726
       },
       "declaration": null,
       "references": {
@@ -589,7 +593,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 796
+          "line": 914
         }
       },
       "status": "unverified",
@@ -609,7 +613,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 836
+          "line": 862
         }
       },
       "status": "unverified",
@@ -631,7 +635,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 880
+          "line": 998
         }
       },
       "status": "unverified",
@@ -653,7 +657,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 739
+          "line": 765
         }
       },
       "status": "unverified",
@@ -673,7 +677,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1089
+          "line": 1115
         }
       },
       "status": "unverified",
@@ -696,7 +700,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 738
+          "line": 764
         }
       },
       "status": "unverified",
@@ -719,7 +723,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 842
+          "line": 960
         }
       },
       "status": "unverified",
@@ -742,7 +746,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 737
+          "line": 763
         }
       },
       "status": "unverified",
@@ -764,7 +768,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1087
+          "line": 1113
         }
       },
       "status": "unverified",
@@ -787,7 +791,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 845
+          "line": 963
         }
       },
       "status": "unverified",
@@ -810,7 +814,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1088
+          "line": 1114
         }
       },
       "status": "unverified",
@@ -833,7 +837,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 879
+          "line": 997
         }
       },
       "status": "unverified",
@@ -855,7 +859,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1086
+          "line": 1112
         }
       },
       "status": "unverified",
@@ -876,7 +880,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 844
+          "line": 962
         }
       },
       "status": "unverified",
@@ -897,7 +901,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 843
+          "line": 961
         }
       },
       "status": "unverified",
@@ -921,7 +925,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 193
+          "line": 199
         }
       },
       "status": "unverified",
@@ -934,11 +938,13 @@
       "name": "data-zidan-file",
       "source": {
         "file": "zidan-form.js",
-        "line": 7001
+        "line": 7019
       },
       "declaration": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/test.mjs"
+        ],
         "demos": [
           "index.html",
           "advanced.html",
@@ -946,7 +952,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -968,7 +974,29 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 597
+          "line": 699
+        }
+      },
+      "status": "unverified",
+      "verifiedBy": null
+    },
+    {
+      "id": "ZS-ATTR-zidan-font-icon",
+      "component": "all",
+      "kind": "attribute",
+      "name": "data-zidan-font-icon",
+      "source": null,
+      "declaration": null,
+      "references": {
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
+        "demos": [
+          "playground.js"
+        ],
+        "docs": {
+          "file": "README.md",
+          "line": 764
         }
       },
       "status": "unverified",
@@ -986,7 +1014,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 409
+          "line": 511
         }
       },
       "status": "unverified",
@@ -999,7 +1027,7 @@
       "name": "data-zidan-framework",
       "source": {
         "file": "zidan-form.js",
-        "line": 696
+        "line": 542
       },
       "declaration": null,
       "references": {
@@ -1011,7 +1039,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 335
+          "line": 434
         }
       },
       "status": "unverified",
@@ -1029,7 +1057,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1082
+          "line": 1108
         }
       },
       "status": "unverified",
@@ -1042,7 +1070,7 @@
       "name": "data-zidan-hint",
       "source": {
         "file": "zidan-form.js",
-        "line": 4134
+        "line": 1301
       },
       "declaration": null,
       "references": {
@@ -1056,7 +1084,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 773
+          "line": 891
         }
       },
       "status": "unverified",
@@ -1069,7 +1097,7 @@
       "name": "data-zidan-icon",
       "source": {
         "file": "zidan-form.js",
-        "line": 6224
+        "line": 3360
       },
       "declaration": null,
       "references": {
@@ -1080,7 +1108,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 657
+          "line": 759
         }
       },
       "status": "unverified",
@@ -1101,7 +1129,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 658
+          "line": 760
         }
       },
       "status": "unverified",
@@ -1114,7 +1142,7 @@
       "name": "data-zidan-icon-label",
       "source": {
         "file": "zidan-form.js",
-        "line": 6233
+        "line": 3370
       },
       "declaration": null,
       "references": {
@@ -1125,7 +1153,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 659
+          "line": 761
         }
       },
       "status": "unverified",
@@ -1146,7 +1174,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 658
+          "line": 760
         }
       },
       "status": "unverified",
@@ -1159,7 +1187,7 @@
       "name": "data-zidan-indeterminate",
       "source": {
         "file": "zidan-form.js",
-        "line": 4159
+        "line": 1324
       },
       "declaration": null,
       "references": {
@@ -1170,7 +1198,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 535
+          "line": 637
         }
       },
       "status": "unverified",
@@ -1183,7 +1211,7 @@
       "name": "data-zidan-input",
       "source": {
         "file": "zidan-form.js",
-        "line": 7003
+        "line": 7021
       },
       "declaration": null,
       "references": {
@@ -1194,7 +1222,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -1212,7 +1240,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1084
+          "line": 1110
         }
       },
       "status": "unverified",
@@ -1225,7 +1253,7 @@
       "name": "data-zidan-label",
       "source": {
         "file": "zidan-form.js",
-        "line": 4069
+        "line": 1238
       },
       "declaration": null,
       "references": {
@@ -1239,7 +1267,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 360
+          "line": 462
         }
       },
       "status": "unverified",
@@ -1252,7 +1280,7 @@
       "name": "data-zidan-layout",
       "source": {
         "file": "zidan-form.js",
-        "line": 698
+        "line": 544
       },
       "declaration": null,
       "references": {
@@ -1264,7 +1292,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 336
+          "line": 435
         }
       },
       "status": "unverified",
@@ -1282,7 +1310,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1084
+          "line": 1110
         }
       },
       "status": "unverified",
@@ -1318,7 +1346,7 @@
       "name": "data-zidan-max-files",
       "source": {
         "file": "zidan-form.js",
-        "line": 4977
+        "line": 2118
       },
       "declaration": null,
       "references": {
@@ -1331,7 +1359,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 593
+          "line": 695
         }
       },
       "status": "unverified",
@@ -1344,7 +1372,7 @@
       "name": "data-zidan-max-size",
       "source": {
         "file": "zidan-form.js",
-        "line": 4979
+        "line": 2120
       },
       "declaration": null,
       "references": {
@@ -1357,7 +1385,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 593
+          "line": 695
         }
       },
       "status": "unverified",
@@ -1370,7 +1398,7 @@
       "name": "data-zidan-max-size-mb",
       "source": {
         "file": "zidan-form.js",
-        "line": 4983
+        "line": 2124
       },
       "declaration": null,
       "references": {
@@ -1383,7 +1411,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 805
+          "line": 923
         }
       },
       "status": "unverified",
@@ -1403,7 +1431,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 834
+          "line": 860
         }
       },
       "status": "unverified",
@@ -1425,7 +1453,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 522
+          "line": 624
         }
       },
       "status": "unverified",
@@ -1438,7 +1466,7 @@
       "name": "data-zidan-max-total-size",
       "source": {
         "file": "zidan-form.js",
-        "line": 4980
+        "line": 2121
       },
       "declaration": null,
       "references": {
@@ -1446,7 +1474,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 457
+          "line": 483
         }
       },
       "status": "unverified",
@@ -1459,7 +1487,7 @@
       "name": "data-zidan-max-total-size-mb",
       "source": {
         "file": "zidan-form.js",
-        "line": 4991
+        "line": 2132
       },
       "declaration": null,
       "references": {
@@ -1477,7 +1505,7 @@
       "name": "data-zidan-min-files",
       "source": {
         "file": "zidan-form.js",
-        "line": 4978
+        "line": 2119
       },
       "declaration": null,
       "references": {
@@ -1485,7 +1513,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 454
+          "line": 480
         }
       },
       "status": "unverified",
@@ -1505,7 +1533,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 833
+          "line": 859
         }
       },
       "status": "unverified",
@@ -1541,7 +1569,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 710
+          "line": 736
         }
       },
       "status": "unverified",
@@ -1559,7 +1587,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 688
+          "line": 714
         }
       },
       "status": "unverified",
@@ -1572,7 +1600,7 @@
       "name": "data-zidan-off-label",
       "source": {
         "file": "zidan-form.js",
-        "line": 4099
+        "line": 1268
       },
       "declaration": null,
       "references": {
@@ -1583,7 +1611,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 555
+          "line": 657
         }
       },
       "status": "unverified",
@@ -1596,7 +1624,7 @@
       "name": "data-zidan-on-label",
       "source": {
         "file": "zidan-form.js",
-        "line": 4097
+        "line": 1262
       },
       "declaration": null,
       "references": {
@@ -1607,7 +1635,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 555
+          "line": 657
         }
       },
       "status": "unverified",
@@ -1620,7 +1648,7 @@
       "name": "data-zidan-options",
       "source": {
         "file": "zidan-form.js",
-        "line": 160
+        "line": 151
       },
       "declaration": null,
       "references": {
@@ -1636,7 +1664,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 412
+          "line": 514
         }
       },
       "status": "unverified",
@@ -1649,7 +1677,7 @@
       "name": "data-zidan-output",
       "source": {
         "file": "zidan-form.js",
-        "line": 6535
+        "line": 3645
       },
       "declaration": null,
       "references": {
@@ -1661,7 +1689,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 717
+          "line": 835
         }
       },
       "status": "unverified",
@@ -1674,7 +1702,7 @@
       "name": "data-zidan-phone",
       "source": {
         "file": "zidan-form.js",
-        "line": 5972
+        "line": 3107
       },
       "declaration": null,
       "references": {
@@ -1688,7 +1716,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 700
+          "line": 818
         }
       },
       "status": "unverified",
@@ -1708,7 +1736,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 326
+          "line": 352
         }
       },
       "status": "unverified",
@@ -1721,7 +1749,7 @@
       "name": "data-zidan-phone-country",
       "source": {
         "file": "zidan-form.js",
-        "line": 6161
+        "line": 3293
       },
       "declaration": null,
       "references": {
@@ -1735,7 +1763,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 701
+          "line": 819
         }
       },
       "status": "unverified",
@@ -1756,7 +1784,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 704
+          "line": 822
         }
       },
       "status": "unverified",
@@ -1778,7 +1806,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 701
+          "line": 819
         }
       },
       "status": "unverified",
@@ -1799,7 +1827,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 752
+          "line": 870
         }
       },
       "status": "unverified",
@@ -1820,7 +1848,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 753
+          "line": 871
         }
       },
       "status": "unverified",
@@ -1843,7 +1871,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 704
+          "line": 730
         }
       },
       "status": "unverified",
@@ -1856,7 +1884,7 @@
       "name": "data-zidan-prefix",
       "source": {
         "file": "zidan-form.js",
-        "line": 6266
+        "line": 3402
       },
       "declaration": null,
       "references": {
@@ -1867,7 +1895,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 637
+          "line": 739
         }
       },
       "status": "unverified",
@@ -1887,7 +1915,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 480
+          "line": 506
         }
       },
       "status": "unverified",
@@ -1900,7 +1928,7 @@
       "name": "data-zidan-radio",
       "source": {
         "file": "zidan-form.js",
-        "line": 6999
+        "line": 7017
       },
       "declaration": null,
       "references": {
@@ -1910,7 +1938,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -1923,7 +1951,7 @@
       "name": "data-zidan-radio-group",
       "source": {
         "file": "zidan-form.js",
-        "line": 6998
+        "line": 7016
       },
       "declaration": null,
       "references": {
@@ -1933,7 +1961,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -1956,7 +1984,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 716
+          "line": 834
         }
       },
       "status": "unverified",
@@ -1979,7 +2007,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 908
         }
       },
       "status": "unverified",
@@ -2002,7 +2030,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 359
+          "line": 385
         }
       },
       "status": "unverified",
@@ -2025,7 +2053,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 360
+          "line": 386
         }
       },
       "status": "unverified",
@@ -2038,7 +2066,7 @@
       "name": "data-zidan-range-format",
       "source": {
         "file": "zidan-form.js",
-        "line": 6312
+        "line": 3446
       },
       "declaration": null,
       "references": {
@@ -2048,7 +2076,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 366
+          "line": 392
         }
       },
       "status": "unverified",
@@ -2071,7 +2099,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 792
+          "line": 910
         }
       },
       "status": "unverified",
@@ -2092,7 +2120,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 716
+          "line": 834
         }
       },
       "status": "unverified",
@@ -2114,7 +2142,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 364
+          "line": 390
         }
       },
       "status": "unverified",
@@ -2138,7 +2166,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 791
+          "line": 909
         }
       },
       "status": "unverified",
@@ -2160,7 +2188,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 715
+          "line": 833
         }
       },
       "status": "unverified",
@@ -2181,7 +2209,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 835
+          "line": 861
         }
       },
       "status": "unverified",
@@ -2201,7 +2229,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 690
+          "line": 716
         }
       },
       "status": "unverified",
@@ -2214,7 +2242,7 @@
       "name": "data-zidan-reveal",
       "source": {
         "file": "zidan-form.js",
-        "line": 6332
+        "line": 3464
       },
       "declaration": null,
       "references": {
@@ -2225,7 +2253,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 639
+          "line": 741
         }
       },
       "status": "unverified",
@@ -2246,7 +2274,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 527
+          "line": 629
         }
       },
       "status": "unverified",
@@ -2267,7 +2295,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 521
+          "line": 623
         }
       },
       "status": "unverified",
@@ -2280,13 +2308,14 @@
       "name": "data-zidan-select",
       "source": {
         "file": "zidan-form.js",
-        "line": 974
+        "line": 4322
       },
       "declaration": null,
       "references": {
         "tests": [
           "scripts/dom/reliability.mjs",
-          "scripts/dom/run.mjs"
+          "scripts/dom/run.mjs",
+          "scripts/test.mjs"
         ],
         "demos": [
           "index.html",
@@ -2298,7 +2327,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 317
+          "line": 379
         }
       },
       "status": "unverified",
@@ -2316,7 +2345,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 471
+          "line": 497
         }
       },
       "status": "unverified",
@@ -2337,7 +2366,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 601
+          "line": 703
         }
       },
       "status": "unverified",
@@ -2355,7 +2384,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 472
+          "line": 498
         }
       },
       "status": "unverified",
@@ -2377,7 +2406,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 605
+          "line": 707
         }
       },
       "status": "unverified",
@@ -2400,7 +2429,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 604
+          "line": 706
         }
       },
       "status": "unverified",
@@ -2413,7 +2442,7 @@
       "name": "data-zidan-stepper",
       "source": {
         "file": "zidan-form.js",
-        "line": 6376
+        "line": 3503
       },
       "declaration": null,
       "references": {
@@ -2426,7 +2455,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 686
+          "line": 804
         }
       },
       "status": "unverified",
@@ -2446,7 +2475,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 786
+          "line": 904
         }
       },
       "status": "unverified",
@@ -2464,7 +2493,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 301
+          "line": 327
         }
       },
       "status": "unverified",
@@ -2484,7 +2513,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 299
+          "line": 325
         }
       },
       "status": "unverified",
@@ -2504,7 +2533,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 689
+          "line": 807
         }
       },
       "status": "unverified",
@@ -2525,7 +2554,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 689
+          "line": 807
         }
       },
       "status": "unverified",
@@ -2543,7 +2572,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 300
+          "line": 326
         }
       },
       "status": "unverified",
@@ -2563,7 +2592,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 296
+          "line": 322
         }
       },
       "status": "unverified",
@@ -2576,7 +2605,7 @@
       "name": "data-zidan-suffix",
       "source": {
         "file": "zidan-form.js",
-        "line": 6325
+        "line": 3458
       },
       "declaration": null,
       "references": {
@@ -2587,7 +2616,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 637
+          "line": 739
         }
       },
       "status": "unverified",
@@ -2600,7 +2629,7 @@
       "name": "data-zidan-switch",
       "source": {
         "file": "zidan-form.js",
-        "line": 4053
+        "line": 1223
       },
       "declaration": null,
       "references": {
@@ -2611,7 +2640,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -2624,7 +2653,7 @@
       "name": "data-zidan-switch-style",
       "source": {
         "file": "zidan-form.js",
-        "line": 4059
+        "line": 1229
       },
       "declaration": null,
       "references": {
@@ -2635,7 +2664,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 552
+          "line": 654
         }
       },
       "status": "unverified",
@@ -2648,7 +2677,7 @@
       "name": "data-zidan-textarea",
       "source": {
         "file": "zidan-form.js",
-        "line": 7002
+        "line": 7020
       },
       "declaration": null,
       "references": {
@@ -2656,7 +2685,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 408
+          "line": 510
         }
       },
       "status": "unverified",
@@ -2669,7 +2698,7 @@
       "name": "data-zidan-theme",
       "source": {
         "file": "zidan-form.js",
-        "line": 694
+        "line": 540
       },
       "declaration": null,
       "references": {
@@ -2681,7 +2710,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 336
+          "line": 435
         }
       },
       "status": "unverified",
@@ -2694,7 +2723,7 @@
       "name": "data-zidan-title",
       "source": {
         "file": "zidan-form.js",
-        "line": 4592
+        "line": 1720
       },
       "declaration": null,
       "references": {
@@ -2706,7 +2735,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 594
+          "line": 696
         }
       },
       "status": "unverified",
@@ -2724,7 +2753,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1083
+          "line": 1109
         }
       },
       "status": "unverified",
@@ -2742,7 +2771,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1083
+          "line": 1109
         }
       },
       "status": "unverified",
@@ -2760,7 +2789,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 469
+          "line": 495
         }
       },
       "status": "unverified",
@@ -2778,7 +2807,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 465
+          "line": 491
         }
       },
       "status": "unverified",
@@ -2799,7 +2828,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 799
+          "line": 917
         }
       },
       "status": "unverified",
@@ -2819,7 +2848,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 597
+          "line": 699
         }
       },
       "status": "unverified",
@@ -2837,7 +2866,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 460
+          "line": 486
         }
       },
       "status": "unverified",
@@ -2855,7 +2884,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 461
+          "line": 487
         }
       },
       "status": "unverified",
@@ -2873,7 +2902,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 464
+          "line": 490
         }
       },
       "status": "unverified",
@@ -2891,7 +2920,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 467
+          "line": 493
         }
       },
       "status": "unverified",
@@ -2909,7 +2938,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 468
+          "line": 494
         }
       },
       "status": "unverified",
@@ -2927,7 +2956,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 466
+          "line": 492
         }
       },
       "status": "unverified",
@@ -2948,7 +2977,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 612
+          "line": 714
         }
       },
       "status": "unverified",
@@ -2966,7 +2995,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 470
+          "line": 496
         }
       },
       "status": "unverified",
@@ -2979,7 +3008,7 @@
       "name": "data-zidan-validation",
       "source": {
         "file": "zidan-form.js",
-        "line": 3898
+        "line": 942
       },
       "declaration": null,
       "references": {
@@ -2992,7 +3021,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 680
+          "line": 793
         }
       },
       "status": "unverified",
@@ -3012,7 +3041,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 680
+          "line": 793
         }
       },
       "status": "unverified",
@@ -3025,7 +3054,7 @@
       "name": "data-zidan-variant",
       "source": {
         "file": "zidan-form.js",
-        "line": 4052
+        "line": 1223
       },
       "declaration": null,
       "references": {
@@ -3039,7 +3068,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 367
+          "line": 469
         }
       },
       "status": "unverified",
@@ -3057,7 +3086,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1083
+          "line": 1109
         }
       },
       "status": "unverified",
@@ -3075,7 +3104,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1084
+          "line": 1110
         }
       },
       "status": "unverified",
@@ -3095,7 +3124,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 470
+          "line": 496
         }
       },
       "status": "unverified",
@@ -3108,7 +3137,7 @@
       "name": "data-zs-downscale",
       "source": {
         "file": "zidan-form.js",
-        "line": 4684
+        "line": 1835
       },
       "declaration": null,
       "references": {
@@ -3126,7 +3155,7 @@
       "name": "data-zs-file-index",
       "source": {
         "file": "zidan-form.js",
-        "line": 4760
+        "line": 1904
       },
       "declaration": null,
       "references": {
@@ -3144,7 +3173,7 @@
       "name": "data-zs-file-variant",
       "source": {
         "file": "zidan-form.js",
-        "line": 4575
+        "line": 1702
       },
       "declaration": null,
       "references": {
@@ -3165,7 +3194,7 @@
       "name": "data-zs-framework",
       "source": {
         "file": "zidan-form.js",
-        "line": 696
+        "line": 542
       },
       "declaration": null,
       "references": {
@@ -3183,7 +3212,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 974
+          "line": 1092
         }
       },
       "status": "unverified",
@@ -3196,7 +3225,7 @@
       "name": "data-zs-hidden-label",
       "source": {
         "file": "zidan-form.js",
-        "line": 1366
+        "line": 1295
       },
       "declaration": null,
       "references": {
@@ -3217,7 +3246,7 @@
       "name": "data-zs-icon",
       "source": {
         "file": "zidan-form.js",
-        "line": 290
+        "line": 301
       },
       "declaration": null,
       "references": {
@@ -3235,7 +3264,7 @@
       "name": "data-zs-index",
       "source": {
         "file": "zidan-form.js",
-        "line": 1717
+        "line": 4984
       },
       "declaration": null,
       "references": {
@@ -3255,7 +3284,7 @@
       "name": "data-zs-kind",
       "source": {
         "file": "zidan-form.js",
-        "line": 3588
+        "line": 657
       },
       "declaration": null,
       "references": {
@@ -3273,7 +3302,7 @@
       "name": "data-zs-layout",
       "source": {
         "file": "zidan-form.js",
-        "line": 698
+        "line": 544
       },
       "declaration": null,
       "references": {
@@ -3296,7 +3325,7 @@
       "name": "data-zs-mode",
       "source": {
         "file": "zidan-form.js",
-        "line": 1303
+        "line": 4615
       },
       "declaration": null,
       "references": {
@@ -3314,7 +3343,7 @@
       "name": "data-zs-option",
       "source": {
         "file": "zidan-form.js",
-        "line": 1991
+        "line": 5214
       },
       "declaration": null,
       "references": {
@@ -3336,7 +3365,7 @@
       "name": "data-zs-range",
       "source": {
         "file": "zidan-form.js",
-        "line": 6286
+        "line": 3420
       },
       "declaration": null,
       "references": {
@@ -3357,7 +3386,7 @@
       "name": "data-zs-remove",
       "source": {
         "file": "zidan-form.js",
-        "line": 1760
+        "line": 5021
       },
       "declaration": null,
       "references": {
@@ -3379,7 +3408,7 @@
       "name": "data-zs-scrollbar",
       "source": {
         "file": "zidan-form.js",
-        "line": 1304
+        "line": 4616
       },
       "declaration": null,
       "references": {
@@ -3397,7 +3426,7 @@
       "name": "data-zs-step",
       "source": {
         "file": "zidan-form.js",
-        "line": 6400
+        "line": 3523
       },
       "declaration": null,
       "references": {
@@ -3415,7 +3444,7 @@
       "name": "data-zs-switch-style",
       "source": {
         "file": "zidan-form.js",
-        "line": 4082
+        "line": 1249
       },
       "declaration": null,
       "references": {
@@ -3436,7 +3465,7 @@
       "name": "data-zs-theme",
       "source": {
         "file": "zidan-form.js",
-        "line": 650
+        "line": 503
       },
       "declaration": null,
       "references": {
@@ -3458,7 +3487,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 974
+          "line": 1092
         }
       },
       "status": "unverified",
@@ -3471,7 +3500,7 @@
       "name": "data-zs-type",
       "source": {
         "file": "zidan-form.js",
-        "line": 5949
+        "line": 3088
       },
       "declaration": null,
       "references": {
@@ -3489,7 +3518,7 @@
       "name": "data-zs-upload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4688
+        "line": 1839
       },
       "declaration": null,
       "references": {
@@ -3510,7 +3539,7 @@
       "name": "data-zs-upload-state",
       "source": {
         "file": "zidan-form.js",
-        "line": 5172
+        "line": 2309
       },
       "declaration": null,
       "references": {
@@ -3531,7 +3560,7 @@
       "name": "data-zs-validation",
       "source": {
         "file": "zidan-form.js",
-        "line": 1679
+        "line": 777
       },
       "declaration": null,
       "references": {
@@ -3541,7 +3570,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1016
+          "line": 1134
         }
       },
       "status": "unverified",
@@ -3554,7 +3583,7 @@
       "name": "data-zs-variant",
       "source": {
         "file": "zidan-form.js",
-        "line": 4081
+        "line": 1248
       },
       "declaration": null,
       "references": {
@@ -3575,7 +3604,7 @@
       "name": "data-zs-visible",
       "source": {
         "file": "zidan-form.js",
-        "line": 2119
+        "line": 5325
       },
       "declaration": null,
       "references": {

@@ -30,13 +30,16 @@ Sizes measure the current source build; CDN links pin the 2.6.0 release.
 
 | Build | JavaScript size | JavaScript (CDN) | CSS (CDN) |
 | --- | --- | --- | --- |
-| Full — every control | ≈303 kB raw · ≈173 kB minified | [zidan-form.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js) | [plugin-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-core.css) + [plugin-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-theme.css) |
-| Select-only | ≈153 kB raw · ≈87 kB minified | [zidan-select.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js) | [plugin-select-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.css) + [plugin-select-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.css) |
-| File-only | ≈122 kB raw · ≈71 kB minified | [zidan-file.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js) | [plugin-file-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.css) + [plugin-file-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css) |
+| Full — every control | ≈293 kB raw · ≈174 kB minified | [zidan-form.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js) | [plugin-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-core.css) + [plugin-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-theme.css) |
+| Select-only | ≈125 kB raw · ≈77 kB minified | [zidan-select.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js) | [plugin-select-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.css) + [plugin-select-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.css) |
+| File-only | ≈109 kB raw · ≈65 kB minified | [zidan-file.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js) | [plugin-file-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.css) + [plugin-file-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css) |
+| Checkbox-only | ≈54 kB raw · ≈33 kB minified | [zidan-checkbox.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js) | [plugin-checkbox-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css) + [plugin-checkbox-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css) |
+| Radio-only | ≈55 kB raw · ≈33 kB minified | [zidan-radio.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js) | [plugin-radio-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css) + [plugin-radio-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css) |
+| Text-only | ≈112 kB raw · ≈65 kB minified | [zidan-text.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js) | [plugin-text-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css) + [plugin-text-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css) |
 
 Copyable snippets, ESM files and per-file sizes live in
-[Select-only and file-only builds](#select-only-and-file-only-builds); the
-[live demo](https://akhtar1985.github.io/zidan-select/#builds) shows all three side by side.
+[Select-only, file-only, checkbox-only, radio-only and text-only builds](#select-only-file-only-checkbox-only-radio-only-and-text-only-builds); the
+[live demo](https://akhtar1985.github.io/zidan-select/#builds) shows every build side by side.
 
 **Build a field visually:** the [field playground](https://akhtar1985.github.io/zidan-select/playground.html)
 exposes the main options for one control, previews them live and copies supported HTML attributes
@@ -50,11 +53,14 @@ same pinned bytes:
 
 | Build | JS (min) | CSS (min) |
 | --- | --- | --- |
-| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/zidan-form.min.js) — ≈173 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-core.min.css) — ≈33 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-theme.min.css) — ≈44 kB |
-| Select-only | [zidan-select.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.min.js) — ≈87 kB | [plugin-select-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.min.css) — ≈10 kB + [plugin-select-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.min.css) — ≈29 kB |
-| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.min.js) — ≈71 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.min.css) — ≈7 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.min.css) — ≈34 kB |
+| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/zidan-form.min.js) — ≈174 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-core.min.css) — ≈33 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-theme.min.css) — ≈44 kB |
+| Select-only | [zidan-select.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.min.js) — ≈77 kB | [plugin-select-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.min.css) — ≈10 kB + [plugin-select-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.min.css) — ≈29 kB |
+| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.min.js) — ≈65 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.min.css) — ≈7 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.min.css) — ≈34 kB |
+| Checkbox-only | [zidan-checkbox.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.min.js) — ≈33 kB | [plugin-checkbox-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.min.css) — ≈9 kB + [plugin-checkbox-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.min.css) — ≈31 kB |
+| Radio-only | [zidan-radio.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.min.js) — ≈33 kB | [plugin-radio-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.min.css) — ≈5 kB + [plugin-radio-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.min.css) — ≈31 kB |
+| Text-only | [zidan-text.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.min.js) — ≈65 kB | [plugin-text-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.min.css) — ≈13 kB + [plugin-text-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.min.css) — ≈31 kB |
 
-- **One file of JS** — `zidan-form.js` (classic script, UMD-ish) + `zidan-form.mjs` (ESM wrapper).
+- **One runtime, two formats** — `zidan-form.js` (classic script, UMD-ish) and `zidan-form.mjs` (static ES module) carry the same full API. Optional helper-only modules such as `zidan-select/phone` do not load it.
 - **Split CSS** — `plugin-core.css` (structure only) and `plugin-theme.css` (tokens, presets, skins).
 - **Opt-in per control** — nothing is touched unless it carries a `data-zidan*` attribute or is
   passed to the API.
@@ -116,9 +122,9 @@ the same two stylesheets and no dependencies.
 | Built-in validation rules | **Every type, date rules, async Promise rules, validation icons** | — | — | — | — |
 | Remote / paged option loading | **Yes — cached, load-more, scroll auto-load** | AJAX adapter | — | `load()` callback | — |
 | RTL layout | **Yes, logical properties** | Yes | Yes | Yes | Partial |
-| TypeScript declarations | **Yes, full + both subsets** | Community | Bundled | Bundled | Bundled |
+| TypeScript declarations | **Yes, full + all subset builds** | Community | Bundled | Bundled | Bundled |
 | Split structure / theme CSS | **Yes** | Partial | Partial | Partial | Partial |
-| Select-only / file-only builds | **Yes, with matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only |
+| Select-only / file-only / checkbox-only builds | **Yes, with matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only |
 | Validation coexistence tested | **Native, jQuery Validation, JustValidate, Parsley** | — | — | — | — |
 | CSS-framework adapters | **Bootstrap, Tailwind, Bulma, Foundation** | — | — | — | — |
 | Framework support | **React, Next.js, Vue, Svelte, Angular guides** | Community wrappers | Community wrappers | Community wrappers | Community wrappers |
@@ -146,7 +152,7 @@ Select still have deeper ecosystems. Full matrix, honest limitations and migrati
 
 1. [Live demo](#live-demo)
 2. [Install](#install)
-3. [Select-only & file-only builds](#select-only-and-file-only-builds)
+3. [Select-only, file-only, checkbox-only, radio-only & text-only builds](#select-only-file-only-checkbox-only-radio-only-and-text-only-builds)
 4. [Why ZidanForm](#why-zidanform)
 5. [Quick start](#quick-start)
 6. [Input types](#input-types)
@@ -217,12 +223,18 @@ import 'zidan-select/css/theme';
 ```
 
 ```js
+// No auto-init: import the API, then enhance explicitly
+import { ZidanForm, initZidanForms } from 'zidan-select/pure';
+initZidanForms(document);
+```
+
+```js
 // CommonJS
 const { ZidanForm, initZidanForms, initZidanSelects } = require('zidan-select');
 ```
 
 ```js
-// Select-only or file-only bundles (matching JS + CSS)
+// Per-control bundles (matching JS + CSS)
 import { ZidanSelect } from 'zidan-select/select';
 import 'zidan-select/select/css/core';
 import 'zidan-select/select/css/theme';
@@ -230,6 +242,21 @@ import 'zidan-select/select/css/theme';
 import { ZidanFileUpload, zidanField } from 'zidan-select/file';
 import 'zidan-select/file/css/core';
 import 'zidan-select/file/css/theme';
+
+import { ZidanCheckbox } from 'zidan-select/checkbox';
+import 'zidan-select/checkbox/css/core';
+import 'zidan-select/checkbox/css/theme';
+
+import { ZidanRadioGroup } from 'zidan-select/radio';
+import 'zidan-select/radio/css/core';
+import 'zidan-select/radio/css/theme';
+
+import { ZidanTextField, formatPhone } from 'zidan-select/text';
+import 'zidan-select/text/css/core';
+import 'zidan-select/text/css/theme';
+
+// Phone formatting without the form runtime
+import { formatPhone, detectPhoneCountry } from 'zidan-select/phone';
 ```
 
 ### CDN
@@ -248,11 +275,16 @@ override presets.
 | File | Purpose |
 | --- | --- |
 | `zidan-form.js` | All controls. Classic `<script>` → `window.ZidanForm` (+ legacy `window.ZidanSelect`). |
-| `zidan-form.mjs` | ES module wrapper around the same file. |
+| `zidan-form.mjs` | Static ES module built from the same control graph; auto-initialises like the classic script. |
+| `zidan-form.pure.mjs` | ES module entry that exports the same API **without** scanning or enhancing the document. Also available as `zidan-select/pure` (ESM and CJS). |
 | `plugin-core.css` | Layout, positioning, native-input handling, mechanics. **No colours, shadows or skins.** |
 | `plugin-theme.css` | Tokens, colours, states, presets, layout skins, framework adapters. |
 | `dist/select/` | Select-only build: `zidan-select.js`, `zidan-select.mjs`, `plugin-select-core.css`, `plugin-select-theme.css`. |
 | `dist/file/` | File-only build: `zidan-file.js`, `zidan-file.mjs`, `plugin-file-core.css`, `plugin-file-theme.css`. |
+| `dist/checkbox/` | Checkbox/switch-only build: `zidan-checkbox.js`, `zidan-checkbox.mjs`, `plugin-checkbox-core.css`, `plugin-checkbox-theme.css`. |
+| `dist/radio/` | Radio-only build: `zidan-radio.js`, `zidan-radio.mjs`, `plugin-radio-core.css`, `plugin-radio-theme.css`. |
+| `dist/text/` | Text-only build: `zidan-text.js`, `zidan-text.mjs`, `plugin-text-core.css`, `plugin-text-theme.css`. |
+| `dist/phone/` | Standalone phone utilities: `zidan-phone.js`, `zidan-phone.mjs`, TypeScript declarations. No CSS, no form runtime. |
 | `index.html`, `demo.css`, `demo.js` | The tabbed demo / theme showcase plus the controls reference section (not shipped logic). |
 | `advanced.html`, `advanced.css`, `advanced.js` | Advanced reference: init and precedence, async paging, Promise validation, uploads, events, RTL and TypeScript, with copyable HTML/JS examples (not shipped logic). |
 | `playground.html`, `playground.css`, `playground.js` | Per-field option builder with live preview and copyable HTML / JS output (not shipped logic). |
@@ -277,17 +309,26 @@ Copyable URLs for the published files (pin the version in production):
 The demo page loads these same four files from the repository root, so it always exercises the
 exact code that ships.
 
-### Select-only and file-only builds
+### Select-only, file-only, checkbox-only, radio-only and text-only builds
 
 Only need one control family? Load a trimmed bundle instead of the full library. Each bundle
 ships matching structure and theme stylesheets and keeps the five preset themes, the layouts and
 the Bootstrap, Tailwind, Bulma and Foundation adapters, so theme and framework attributes behave
 exactly like the full build.
 
+All five subset bundles are built from the real ESM graph in `src/` — shared core, the field
+registry, `ZidanFieldBase`, shared phone helpers, the control and a shared runtime. Their classic
+`.js` and static `.mjs` outputs both come from that graph; the `.mjs` is not a wrapper around the
+classic script, and neither output contains sibling control constructors. The root full bundle is
+still hand-maintained and will move onto the same graph separately.
+
 | Build | JS | ESM | Core CSS | Theme CSS |
 | --- | --- | --- | --- | --- |
 | Select / combobox / tags | `dist/select/zidan-select.js` | `dist/select/zidan-select.mjs` | `dist/select/plugin-select-core.css` | `dist/select/plugin-select-theme.css` |
 | File upload | `dist/file/zidan-file.js` | `dist/file/zidan-file.mjs` | `dist/file/plugin-file-core.css` | `dist/file/plugin-file-theme.css` |
+| Checkbox / switch | `dist/checkbox/zidan-checkbox.js` | `dist/checkbox/zidan-checkbox.mjs` | `dist/checkbox/plugin-checkbox-core.css` | `dist/checkbox/plugin-checkbox-theme.css` |
+| Radio group | `dist/radio/zidan-radio.js` | `dist/radio/zidan-radio.mjs` | `dist/radio/plugin-radio-core.css` | `dist/radio/plugin-radio-theme.css` |
+| Text / number / phone / date / range / textarea | `dist/text/zidan-text.js` | `dist/text/zidan-text.mjs` | `dist/text/plugin-text-core.css` | `dist/text/plugin-text-theme.css` |
 
 Copyable CDN URLs (pin the version):
 
@@ -305,8 +346,29 @@ Copyable CDN URLs (pin the version):
 - `plugin-file-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.min.css>
 - `plugin-file-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css>
 - `plugin-file-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.min.css>
+- `zidan-checkbox.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js>
+- `zidan-checkbox.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.min.js>
+- `zidan-checkbox.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.mjs>
+- `plugin-checkbox-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css>
+- `plugin-checkbox-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.min.css>
+- `plugin-checkbox-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css>
+- `plugin-checkbox-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.min.css>
+- `zidan-radio.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js>
+- `zidan-radio.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.min.js>
+- `zidan-radio.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.mjs>
+- `plugin-radio-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css>
+- `plugin-radio-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.min.css>
+- `plugin-radio-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css>
+- `plugin-radio-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.min.css>
+- `zidan-text.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js>
+- `zidan-text.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.min.js>
+- `zidan-text.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.mjs>
+- `plugin-text-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css>
+- `plugin-text-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.min.css>
+- `plugin-text-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css>
+- `plugin-text-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.min.css>
 
-Select / combobox / tags only (≈153 kB raw / ≈87 kB minified JS, ≈13 → 10 kB core CSS,
+Select / combobox / tags only (≈125 kB raw / ≈77 kB minified JS, ≈13 → 10 kB core CSS,
 ≈34 → 29 kB theme CSS):
 
 ```html
@@ -320,7 +382,7 @@ Select / combobox / tags only (≈153 kB raw / ≈87 kB minified JS, ≈13 → 1
 </script>
 ```
 
-File upload only (≈122 kB raw / ≈71 kB minified JS, ≈10 → 7 kB core CSS,
+File upload only (≈109 kB raw / ≈65 kB minified JS, ≈10 → 7 kB core CSS,
 ≈40 → 34 kB theme CSS):
 
 ```html
@@ -332,16 +394,56 @@ File upload only (≈122 kB raw / ≈71 kB minified JS, ≈10 → 7 kB core CSS,
 </script>
 ```
 
+Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈11 → 9 kB core CSS,
+≈36 → 31 kB theme CSS):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js"></script>
+<script>
+  zidanField('#terms', { variant: 'switch' });
+</script>
+```
+
+Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈7 → 5 kB core CSS,
+≈36 → 31 kB theme CSS):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js"></script>
+<script>
+  zidanField('#plan', { variant: 'inline' });
+</script>
+```
+
+Text, phone, date, range and textarea only (≈112 kB raw / ≈65 kB minified JS, ≈18 → 13 kB core CSS,
+≈36 → 31 kB theme CSS):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js"></script>
+<script>
+  zidanField('#phone', { phone: true, phoneCountry: 'US', mask: '(###) ###-####' });
+  zidanField('#notes', { autogrow: 180 });
+</script>
+```
+
 Framework and theme options are unchanged: `data-zidan-framework="bootstrap|tailwind|bulma|foundation"`,
 `data-zidan-theme`, `data-zidan-layout` and the framework adapter CSS all ship in each subset.
 Load a subset **instead of** `zidan-form.js`, not together with it — the guard keeps the first
-initialised copy. If one page needs select *and* file upload, use the full build. The select
-bundle exposes `ZidanSelect`, `zidanSelect`, `initZidanSelects`; the file bundle exposes
-`ZidanFileUpload`, `zidanField`, `initZidanForms`.
+initialised copy. If one page needs controls from more than one subset, use the full build. The
+select bundle exposes `ZidanSelect`, `zidanSelect`, `initZidanSelects`; the file bundle exposes
+`ZidanFileUpload`, `zidanField`, `initZidanForms`; the checkbox bundle exposes `ZidanCheckbox`,
+`zidanField`, `initZidanForms`; the radio bundle exposes `ZidanRadioGroup`, `zidanField`,
+`initZidanForms`; the text bundle exposes `ZidanTextField`, `zidanField`, `formatPhone`,
+`detectPhoneCountry`, `initZidanForms`.
 
-Declarative init ships in both subsets too: `class="zidan-select"` (or a `zidan-form` wrapper)
+Declarative init ships in every subset too: `class="zidan-select"` (or a `zidan-form` wrapper)
 works with no JS in the select build, and `class="zidan-field"` / a `zidan-form` wrapper works
-with no JS in the file build. The same [`window.ZIDAN_FORM_CONFIG`](#no-javascript-init-ids-classes--json-cms-friendly)
+with no JS in the file, checkbox, radio and text builds. The same [`window.ZIDAN_FORM_CONFIG`](#no-javascript-init-ids-classes--json-cms-friendly)
 targets apply.
 
 ---
@@ -657,6 +759,10 @@ Supported types: `text`, `email`, `password`, `number`, `tel`, `url`, `search`, 
 <input type="url" data-zidan="input" data-zidan-icon="link"
        data-zidan-icon-position="right" data-zidan-icon-clickable="true"
        data-zidan-icon-label="Open website">
+
+<!-- icon fonts: load the font CSS, then pass its classes -->
+<input type="email" data-zidan="input" data-zidan-font-icon="fa-solid fa-envelope">
+<input type="search" data-zidan="input" data-zidan-icon="font:bi bi-search">
 ```
 
 ```js
@@ -669,6 +775,13 @@ zidanField('#brand', {
   iconClickable: true,
   iconLabel: 'Pick a brand colour'
 });
+
+// Font Awesome, Bootstrap Icons, Tabler Icons, … only need their classes
+zidanField('#email', { fontIcon: 'fa-solid fa-envelope' });
+zidanField('#search', { icon: 'font:bi bi-search' });
+
+// register a font icon once, then reuse the name
+ZidanForm.registerIcon('mail-fa', 'font:fa-solid fa-envelope');
 ```
 
 Built-in names: `text`, `mail`, `phone`, `user`, `lock`, `search`, `calendar`, `clock`, `link`,
@@ -678,6 +791,11 @@ Built-in names: `text`, `mail`, `phone`, `user`, `lock`, `search`, `calendar`, `
 
 Works for `text`, `email`, `password`, `number`, `tel`, `url`, `search`, all date/time types
 and `range`. `data-zidan-validation-icon="true"` adds check/alert glyphs.
+
+Icon fonts are not bundled or loaded by the library: include the font's stylesheet, then use
+`fontIcon` / `data-zidan-font-icon` (input icon) or the `font:` prefix in `icon`, `pickerIcon`,
+`uploadIcon` and `registerIcon()`. Classes are applied with `className` (no HTML parsing); the
+glyph gets `zs-font-icon` for sizing and `aria-hidden="true"` when it is decorative.
 
 ### Number stepper
 
@@ -778,7 +896,7 @@ per field; clickable icons call `input.showPicker()` when available.
 | `prefix` / `suffix` | `data-zidan-prefix` / `-suffix` | string | — | Static adornments. |
 | `counter` | `data-zidan-counter` | number | `maxlength` | Character limit for the counter; overrides `maxlength`. |
 | `output` | `data-zidan-output` | selector | — | Range display value (formatted when `rangeFormat` is set) is mirrored into this element. |
-| `autoIcon` / `icon` | `data-zidan-auto-icon` / `data-zidan-icon` | boolean / string | `false` / — | Type-based or custom input icon (any registered name). |
+| `autoIcon` / `icon` / `fontIcon` | `data-zidan-auto-icon` / `data-zidan-icon` / `data-zidan-font-icon` | boolean / string / string | `false` / — / — | Type-based, custom or icon-font input icon (`fontIcon` wins). |
 | `iconPosition` / `iconClickable` | `data-zidan-icon-position` / `-icon-clickable` | `left`\|`right` / boolean | `left` / `false` | Side and behaviour of the icon. |
 | `validationIcon` | `data-zidan-validation-icon` | boolean | `false` | Check/alert glyphs tied to validation state. |
 | `stepper` | `data-zidan-stepper` | boolean \| `stacked`\|`split`\|`inline` | `false` | Number − / + controls. |
@@ -1172,7 +1290,7 @@ The repo is dependency-free and works from source; `npm run build` only assemble
 
 ```bash
 npm run dev     # static server → http://localhost:4173
-npm test        # syntax + split-CSS + API + playground/docs checks (no browser, no deps)
+npm test        # syntax + split-CSS + API + DOM checks
 npm run lint    # node --check on every script, playground.js included
 npm run build   # dist/ (+ local .min files when esbuild is installed)
 npm run sizes   # sync the byte sizes quoted in the docs with dist/
@@ -1181,12 +1299,12 @@ npm run sizes   # sync the byte sizes quoted in the docs with dist/
 | Command | What it does |
 | --- | --- |
 | `scripts/serve.mjs` | No-dependency demo server on port 4173 (`PORT=8080 npm run dev`). |
-| `scripts/build.mjs` | Cleans `dist/`, copies the core/theme CSS, emits the select-only and file-only bundles with declarations, and minifies every JS/CSS output with esbuild. Runs automatically on `npm install` (`prepare`) so git installs resolve `./select` and `./file`. |
-| `scripts/test.mjs` | Verifies syntax, that core CSS carries no colour literals, that all presets/adapters exist, the public API is exported, the build artifacts ship, and the playground, README, demo and cookbook stay wired to each other — then runs 93 DOM tests. |
+| `scripts/build.mjs` | Cleans `dist/`, copies the core/theme CSS, emits the per-control bundles with declarations, and minifies every JS/CSS output with esbuild. Runs automatically on `npm install` (`prepare`) so git installs resolve `./select`, `./file` and `./checkbox`. |
+| `scripts/test.mjs` | Verifies syntax, that core CSS carries no colour literals, that all presets/adapters exist, the public API is exported, the build artifacts ship, and the playground, README, demo and cookbook stay wired to each other — then runs 96 DOM tests. |
 | `scripts/dom/run.mjs` | jsdom suites for select, fields, uploads, async validation, pagination, RTL, teardown, and the select-only/file-only/minified bundles. |
 | `scripts/exa-search.mjs` | Exa web search for docs and release research: `npm run search -- "your question"` (`--num 10` for more results). Reads `EXA_API_KEY`; copy `.env.example` to `.env` (git-ignored) and add a key from https://dashboard.exa.ai/api-keys. |
 | `scripts/sizes.mjs` | Rewrites the byte sizes quoted in `docs/build.md`, `README.md`, `index.html` and `advanced.html` from `dist/`, so the docs cannot drift (`npm run sizes`). |
-| `scripts/pack-check.mjs` | Packs the tarball, unpacks it into a temporary consumer and proves every `exports` subpath resolves for CJS and ESM, that the shipped declarations compile under bundler and node16 resolution, and that a dependency-free copy can rebuild `dist/` (`npm run pack:check`). Also fails if the tarball ships generated HTML or grows past its 600 kB budget. |
+| `scripts/pack-check.mjs` | Packs the tarball, unpacks it into a temporary consumer and proves every `exports` subpath resolves for CJS and ESM, and that the shipped declarations compile under bundler and node16 resolution (`npm run pack:check`). Also fails if the tarball ships generated HTML or grows past its 720 kB budget. |
 | `scripts/release.mjs` | One-command release: `npm run release -- patch --note "what changed"` bumps every version site, rolls `CHANGELOG.md`, runs the checks, commits and tags `vX.Y.Z`. |
 
 `exa-js` is a dev dependency only, so the published bundle stays dependency-free.
@@ -1300,7 +1418,7 @@ Contributor setup, test commands and pull-request rules are in
 - **Scoped teardown and framework guides** — `ZidanForm.destroy(root)` and
   `ZidanSelect.destroy(root)` restore one component subtree, with full React 18/19, Next.js,
   Vue/Nuxt, Svelte/SvelteKit and Angular guides in `docs/frameworks.md`.
-- **Automated behaviour tests** — `npm test` builds the subsets and runs 93 DOM tests
+- **Automated behaviour tests** — `npm test` builds the subsets and runs 96 DOM tests
   covering select, fields, uploads, async validation, pagination, RTL, scoped teardown and both
   subset bundles (including their minified copies).
 
@@ -1325,11 +1443,11 @@ Contributor setup, test commands and pull-request rules are in
 
 **2.1–2.2** added:
 
-- **Subset builds** — select-only and file-only JS bundles with matching core/theme CSS in
+- **Subset builds** — select-only, file-only, checkbox-only, radio-only and text-only JS bundles with matching core/theme CSS in
   `dist/select/` and `dist/file/`; themes, layouts and framework adapters included.
 - **No-JS init** — `zidan-select` / `zidan-field` marker classes, `zidan-form` wrapper scopes,
   `data-zidan-options` JSON and `window.ZIDAN_FORM_CONFIG` targets for ID/CSS-selector setup in
-  CMS builds. Works in the full build and both subsets.
+  CMS builds. Works in the full build and every subset.
 - **Input icons** — `data-zidan-auto-icon`, `data-zidan-icon`, left/right placement,
   clickable icons and `ZidanForm.registerIcon()` for custom artwork.
 - **Number stepper** — stacked, split and inline − / + controls with hold-to-repeat,

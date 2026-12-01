@@ -224,7 +224,8 @@ Supports `text`, `email`, `password`, `number`, `tel`, `url`, `search`, `date`, 
 | JS option | Data attribute | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `autoIcon` | `data-zidan-auto-icon` | boolean | `false` | Uses the built-in icon for the input type (`mail`, `phone`, `calendar`, `clock`, `search`, `link`, `hash`, `palette`). |
-| `icon` | `data-zidan-icon` | string | — | Any registered name, a raw `<path>`/SVG string, or `"auto"` (same as `autoIcon`). |
+| `icon` | `data-zidan-icon` | string | — | Any registered name, a raw `<path>`/SVG string, `"auto"` (same as `autoIcon`), or `"font:fa-solid fa-envelope"` for an icon font. |
+| `fontIcon` | `data-zidan-font-icon` | string | — | Icon-font classes such as `fa-solid fa-envelope` (Font Awesome) or `bi bi-envelope` (Bootstrap Icons). Wins over `icon` and `autoIcon`. |
 | `iconPosition` | `data-zidan-icon-position` | `left`  /  `right` | `left` | Right icons sit after suffix/actions. |
 | `iconClickable` | `data-zidan-icon-clickable` | boolean | `false` | Renders a `<button>` and emits `zidan:icon-click`. Date/time pickers are always clickable. |
 | `iconLabel` | `data-zidan-icon-label` | string | — | Accessible name for a decorative/custom icon. |
@@ -238,6 +239,11 @@ Supports `text`, `email`, `password`, `number`, `tel`, `url`, `search`, `date`, 
 <input type="url" data-zidan="input" data-zidan-icon="link"
        data-zidan-icon-position="right" data-zidan-icon-clickable="true"
        data-zidan-icon-label="Open website">
+
+<!-- icon font: load the font's CSS, then pass its classes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<input type="email" data-zidan="input" data-zidan-font-icon="fa-solid fa-envelope">
+<input type="search" data-zidan="input" data-zidan-icon="font:bi bi-search">
 ```
 
 ```js
@@ -253,6 +259,14 @@ zidanField('#brand', {
   iconClickable: true,
   iconLabel: 'Pick a brand colour'
 });
+
+// icon-font classes are rendered on a sized <span class="zs-font-icon …">
+zidanField('#email', { fontIcon: 'fa-solid fa-envelope' });
+zidanField('#search', { icon: 'font:bi bi-search', iconPosition: 'left' });
+
+// font classes also work anywhere an icon name is accepted
+ZidanForm.registerIcon('mail-fa', 'font:fa-solid fa-envelope');
+zidanField('#newsletter', { icon: 'mail-fa' });
 ```
 
 Built-in names: `text`, `mail`, `phone`, `user`, `lock`, `search`, `calendar`, `clock`, `link`,
@@ -260,7 +274,19 @@ Built-in names: `text`, `mail`, `phone`, `user`, `lock`, `search`, `calendar`, `
 `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `alert`, `info`, `globe`,
 `map-pin`, `image`, `refresh`, `trash`. `icon` also accepts raw `<path>` or `<svg>` markup.
 
-Icons are sanitised with `DOMParser`: only SVG shape elements and safe attributes survive.
+**Icon fonts.** Load the icon font's stylesheet yourself, then pass the classes it expects. The
+library renders a `<span class="zs-font-icon …">` (aria-hidden, 16 px box) and does not bundle or
+load any font. `fontIcon` / `data-zidan-font-icon` is the shorthand for the input icon; the
+`font:` prefix also works in `icon`, `pickerIcon`, `uploadIcon` and `registerIcon()`:
+
+```js
+zidanField('#date', { pickerIcon: 'font:fa-regular fa-calendar' });
+zidanField('#avatar', { uploadIcon: 'font:bi bi-cloud-arrow-up' });
+```
+
+SVG icons are sanitised with `DOMParser`: only SVG shape elements and safe attributes survive.
+Font classes are assigned as a plain class attribute (never parsed as HTML), so user-supplied
+classes cannot inject markup.
 
 ## Masks and textarea autogrow
 
@@ -415,7 +441,7 @@ formatted value.
 | JS option | Data attribute | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `pickerButton` | `data-zidan-picker-button` | boolean | `false` | Adds a picker button when no icon is present. |
-| `pickerIcon` | `data-zidan-picker-icon` | string | per type | Any registered icon (default `calendar`/`clock`). |
+| `pickerIcon` | `data-zidan-picker-icon` | string | per type | Any registered icon or `font:` classes (default `calendar`/`clock`). |
 | `pickerLabel` | — | string | `Open <type> picker` | Aria-label for the picker button. |
 | `disableWeekends` | `data-zidan-disable-weekends` | boolean | `false` | Sat/Sun fail validation with `messages.weekend`. |
 | `disabledDates` | `data-zidan-disabled-dates` | list  /  function | — | Comma-separated ISO dates, array, or `(value, date, field) => true` in JS. |
@@ -449,7 +475,7 @@ Variants are set with `fileVariant` / `data-zidan-file-variant` (defaults to `dr
 | JS option | Data attribute | Type | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `fileVariant` | `data-zidan-file-variant` | string | `dropzone` | `dropzone`, `button`, `avatar`, `gallery`, `compact`. |
-| `uploadIcon` | `data-zidan-upload-icon` | string | `upload` | Icon in the drop target (any registered name or `icon`). |
+| `uploadIcon` | `data-zidan-upload-icon` | string | `upload` | Icon in the drop target (registered name, SVG markup, or `font:` classes). |
 | `upload` / `uploadHandler` | — | function | — | Custom uploader, see contract below. |
 | `minFiles` | `data-zidan-min-files` | number | `0` | Minimum selection before the field reports an error; checked only after files exist. |
 | `maxFiles` | `data-zidan-max-files` | number | `0` | Extra files are dropped when the list is already full. |
@@ -1334,7 +1360,7 @@ This index is the exhaustive type/default view behind the task-oriented tables a
 | `virtual` | `boolean  /  'auto'  /  number` | `'auto'` | true  /  false  /  auto |
 | `virtualThreshold` | `number` | `150` | number |
 
-### Field, text, file and form options (149)
+### Field, text, file and form options (150)
 
 | Option | Type | Default | Supported values / notes |
 | --- | --- | --- | --- |
@@ -1365,6 +1391,7 @@ This index is the exhaustive type/default view behind the task-oriented tables a
 | `dropHint` | `string` | `'Drag & drop or browse'` | string (free-form) |
 | `failedLabel` | `string` | `'Upload failed'` | string (free-form) |
 | `fileVariant` | `string` | `not stated` | string (free-form) |
+| `fontIcon` | `string` | `not stated` | string (free-form) |
 | `framework` | `string  /  Framework` | `'auto'` | auto  /  none  /  vanilla  /  bootstrap  /  tailwind  /  bulma  /  foundation |
 | `headers` | `Record<string, string  /  string[]>  /  ((file: File, field: ZidanFileUpload) => Record<string` | `not stated` | array |
 | `hidePasswordLabel` | `string` | `not stated` | string (free-form) |

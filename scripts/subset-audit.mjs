@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Audits the select-only and file-only bundles against the full build.
+ * Audits the select-only, file-only and checkbox-only bundles against the full build.
  *
  * A subset is a standalone build, not an add-on, so it must be complete on its
  * own: the JavaScript it ships, the CSS it ships, the options it documents and

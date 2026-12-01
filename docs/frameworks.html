@@ -83,12 +83,112 @@
       </div>
     </section>
     <div class="docs-content">
-<h2 id="framework-integration">Framework integration</h2>
 <p>ZidanForm is framework-agnostic: it enhances native form controls and never replaces the framework's state. There is no React/Vue/Svelte component package to keep in sync. Every integration follows the same four-step contract:</p>
 <ol><li>initialise after the DOM exists (mounted, hydrated or <code>ngAfterViewInit</code>),</li><li>push external state down with <code>setValue()</code>, <code>setIndeterminate()</code> or <code>setPhoneCountry()</code>,</li><li>read user changes from <code>onChange</code>, <code>zidan:change</code> or the native <code>change</code> event,</li><li>tear down with <code>destroy()</code> before the framework removes the nodes.</li></ol>
 <p>The sections below cover React 18/19, Next.js App and Pages Router, Vue 3/Nuxt, Svelte 5 and SvelteKit, Angular standalone/reactive forms/SSR, plus shared lifecycle, events, upload and validation patterns. CSS-framework adapters (Bootstrap, Tailwind, Bulma, Foundation) are a separate feature; see <a href="#css-frameworks-are-separate">CSS frameworks are separate</a>.</p>
+<h2 id="live-framework-demo">Live framework demo</h2>
+<p>This is a real form, not a screenshot: the fields below are enhanced by the full build while the tabs switch between the React, Next.js, Vue, Svelte and Angular lifecycle patterns. Edit a field to see the <code>zidan:change</code> payload, then compare how each framework mounts, reads and tears down the same native markup. The framework runtimes themselves are not loaded on this page, so the code panels are integration guidance rather than a framework sandbox.</p>
+<div class="fw-demo" data-fw-demo>
+  <div class="fw-demo-head">
+    <div>
+      <p class="fw-demo-kicker">Live integration demo</p>
+      <h3>One enhanced account form, five framework lifecycles</h3>
+      <p>Edit the fields, then switch tabs to compare the exact mount, state and teardown pattern. The form runs the real full build; the framework runtimes themselves are not loaded on this docs page.</p>
+    </div>
+    <span class="fw-demo-status" data-fw-status>Starting demo…</span>
+  </div>
+
+  <div class="fw-demo-tabs" role="tablist" aria-label="Framework integration examples">
+    <button type="button" role="tab" id="fw-tab-react" aria-controls="fw-panel" aria-selected="true" data-fw="react">React 19</button>
+    <button type="button" role="tab" id="fw-tab-next" aria-controls="fw-panel" aria-selected="false" tabindex="-1" data-fw="next">Next.js 15</button>
+    <button type="button" role="tab" id="fw-tab-vue" aria-controls="fw-panel" aria-selected="false" tabindex="-1" data-fw="vue">Vue 3</button>
+    <button type="button" role="tab" id="fw-tab-svelte" aria-controls="fw-panel" aria-selected="false" tabindex="-1" data-fw="svelte">Svelte 5</button>
+    <button type="button" role="tab" id="fw-tab-angular" aria-controls="fw-panel" aria-selected="false" tabindex="-1" data-fw="angular">Angular 17+</button>
+  </div>
+
+  <div class="fw-demo-grid">
+    <form class="card fw-demo-form" data-fw-form novalidate>
+      <div>
+        <h3>Account settings</h3>
+        <p class="fw-demo-lead">Native controls, enhanced in place. Values still live in the form.</p>
+      </div>
+
+      <div class="fw-demo-two">
+        <div class="fw-demo-field">
+          <label for="fw-name">Full name</label>
+          <input id="fw-name" name="name" type="text" value="Ada Lovelace" autocomplete="name" required
+            data-zidan="input" data-zidan-icon="user" data-zidan-clear="true">
+        </div>
+        <div class="fw-demo-field">
+          <label for="fw-email">Email</label>
+          <input id="fw-email" name="email" type="email" value="ada@example.com" autocomplete="email" required
+            data-zidan="input" data-zidan-icon="mail" data-zidan-validation-icon="true">
+        </div>
+      </div>
+
+      <div class="fw-demo-field">
+        <label for="fw-plan">Plan</label>
+        <select id="fw-plan" name="plan" required data-zidan-select="combobox" data-zidan-searchable="true" data-zidan-clearable="true">
+          <option value="">Choose a plan</option>
+          <option value="starter">Starter — $9 / month</option>
+          <option value="pro" selected>Pro — $29 / month</option>
+          <option value="scale">Scale — $79 / month</option>
+        </select>
+      </div>
+
+      <div class="fw-demo-field">
+        <label for="fw-seats">Seats</label>
+        <input id="fw-seats" name="seats" type="number" value="5" min="1" max="50" step="1"
+          data-zidan="input" data-zidan-stepper="true">
+      </div>
+
+      <div class="fw-demo-choice">
+        <input id="fw-updates" name="updates" type="checkbox" checked
+          data-zidan="checkbox" data-zidan-variant="switch" data-zidan-switch-style="ios"
+          data-zidan-label="Product updates">
+      </div>
+
+      <div class="fw-demo-event">
+        <span>Last event</span>
+        <code data-fw-event>No event yet — edit a field.</code>
+      </div>
+
+      <div class="fw-demo-actions">
+        <button class="btn btn-primary" type="submit">Validate &amp; save</button>
+        <span class="fw-demo-form-status" data-fw-form-status role="status" aria-live="polite">Demo only — no request is sent.</span>
+      </div>
+    </form>
+
+    <div class="card fw-demo-code">
+      <div class="fw-demo-code-head">
+        <div>
+          <strong data-fw-title>React 19</strong>
+          <span data-fw-version>useEffect + ref</span>
+        </div>
+        <a data-fw-docs href="#react">Framework notes</a>
+      </div>
+      <div class="fw-demo-code-body" id="fw-panel" role="tabpanel" aria-labelledby="fw-tab-react" tabindex="0">
+        <pre><code data-fw-code>Select a framework tab to load the mount, state and teardown code.</code></pre>
+        <div class="fw-demo-points">
+          <h4>What to notice</h4>
+          <ul data-fw-points>
+            <li>Initialise after the native markup exists, then destroy on cleanup.</li>
+          </ul>
+        </div>
+        <p class="fw-demo-links">
+          <a href="../playground.html">Open the playground</a>
+          <span aria-hidden="true">·</span>
+          <a href="options.html">Full options reference</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="framework-support-at-a-glance">Framework support at a glance</h3>
+<div class="table-wrap"><table><thead><tr><th>Framework</th><th>Mount</th><th>Read changes</th><th>Push external state</th><th>Cleanup</th></tr></thead><tbody><tr><td>React 18/19</td><td><code>useEffect</code> + ref</td><td><code>onChange</code> / <code>zidan:change</code></td><td><code>instance.setValue(value, { silent: true })</code></td><td><code>ZidanForm.destroy(root)</code></td></tr><tr><td>Next.js App Router</td><td>client component + <code>useEffect</code></td><td><code>zidan:change</code></td><td>instance setter after mount</td><td>effect cleanup</td></tr><tr><td>Next.js Pages Router</td><td><code>useEffect</code></td><td><code>zidan:change</code></td><td>instance setter after mount</td><td>effect cleanup</td></tr><tr><td>Vue 3 / Nuxt</td><td><code>onMounted</code></td><td><code>zidan:change</code> or <code>onChange</code></td><td>instance setter, not <code>v-model</code></td><td><code>onBeforeUnmount</code></td></tr><tr><td>Svelte 5 / SvelteKit</td><td><code>onMount</code> or action</td><td><code>zidan:change</code></td><td>instance setter after mount</td><td><code>onDestroy</code> / action cleanup</td></tr><tr><td>Angular 17+</td><td><code>ngAfterViewInit</code></td><td><code>zidan:change</code> or reactive forms</td><td>instance setter / <code>ControlValueAccessor</code></td><td><code>ngOnDestroy</code></td></tr></tbody></table></div>
+<p>Each tab in the live demo shows the concrete mount and cleanup code, plus the one detail that usually bites in that framework. The sections below expand the same patterns for forms, validation, uploads, SSR and TypeScript.</p>
 <h2 id="contents">Contents</h2>
-<ul><li><a href="#install-once">Install once</a></li><li><a href="#the-shared-mount-contract">The shared mount contract</a></li><li><a href="#state-events-and-cleanup">State, events and cleanup</a></li><li><a href="#forms-validation-and-uploads">Forms, validation and uploads</a></li><li><a href="#react">React</a></li><li><a href="#nextjs">Next.js</a></li><li><a href="#vue-3">Vue 3</a></li><li><a href="#svelte">Svelte</a></li><li><a href="#angular">Angular</a></li><li><a href="#ssr-and-hydration-matrix">SSR and hydration matrix</a></li><li><a href="#typescript">TypeScript</a></li><li><a href="#css-frameworks-are-separate">CSS frameworks are separate</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+<ul><li><a href="#live-framework-demo">Live framework demo</a></li><li><a href="#install-once">Install once</a></li><li><a href="#the-shared-mount-contract">The shared mount contract</a></li><li><a href="#state-events-and-cleanup">State, events and cleanup</a></li><li><a href="#forms-validation-and-uploads">Forms, validation and uploads</a></li><li><a href="#react">React</a></li><li><a href="#nextjs">Next.js</a></li><li><a href="#vue-3">Vue 3</a></li><li><a href="#svelte">Svelte</a></li><li><a href="#angular">Angular</a></li><li><a href="#ssr-and-hydration-matrix">SSR and hydration matrix</a></li><li><a href="#typescript">TypeScript</a></li><li><a href="#css-frameworks-are-separate">CSS frameworks are separate</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
 <h2 id="install-once">Install once</h2>
 <pre><code class="language-bash">npm install zidan-select</code></pre>
 <pre><code class="language-js">import { ZidanForm, ZidanSelect, zidanField, zidanSelect, initZidanForms, initZidanSelects } from 'zidan-select';
@@ -123,7 +223,7 @@ export function mountZidan(root, options = {}) {
 <p><code>ZidanForm.destroy()</code> with no argument means the whole document, like <code>destroyAll()</code>, but it returns a count instead of the <code>ZidanForm</code> object. Calling it twice is safe; already restored controls are simply not counted again.</p>
 <h2 id="state-events-and-cleanup">State, events and cleanup</h2>
 <p>The native control is the source of truth. The plugin only owns the visible chrome, so <code>FormData</code>, <code>form.reset()</code>, <code>required</code>, <code>:invalid</code>, browser autofill and framework form libraries keep working without a hidden mirror.</p>
-<div class="table-wrap"><table><thead><tr><th>Need</th><th>API</th></tr></thead><tbody><tr><td>Read a field/select value</td><td><code>getValue()</code>, <code>getFiles()</code>, <code>getUploadState()</code></td></tr><tr><td>Write an external value</td><td><code>setValue(value, { silent: true })</code> for select/field/radio/range</td></tr><tr><td>Step or phone-specific state</td><td><code>stepUp()</code>, <code>stepDown()</code>, <code>setPhoneCountry()</code>, <code>setPhoneFormat()</code></td></tr><tr><td>File selection</td><td><code>addFiles()</code>, <code>replaceFiles()</code>, <code>removeFile()</code>, <code>removeFiles()</code></td></tr><tr><td>Start/cancel uploads</td><td><code>uploadAll()</code>, <code>uploadFile()</code>, <code>cancelUpload()</code>, <code>cancelAll()</code>, <code>retryUpload()</code>, <code>retryAll()</code></td></tr><tr><td>Wait for the queue</td><td><code>await field.whenUploaded()</code></td></tr><tr><td>Validation state</td><td>`setValidation('valid' \</td><td>'invalid' \</td><td>null)`</td></tr><tr><td>Re-sync native attributes</td><td><code>update()</code>; full re-render with <code>refresh()</code></td></tr><tr><td>New nodes appended by the UI</td><td><code>ZidanForm.observe(root)</code> or call the init functions again</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>API</th></tr></thead><tbody><tr><td>Read a field/select value</td><td><code>getValue()</code>, <code>getFiles()</code>, <code>getUploadState()</code></td></tr><tr><td>Write an external value</td><td><code>setValue(value, { silent: true })</code> for select/field/radio/range</td></tr><tr><td>Step or phone-specific state</td><td><code>stepUp()</code>, <code>stepDown()</code>, <code>setPhoneCountry()</code>, <code>setPhoneFormat()</code></td></tr><tr><td>File selection</td><td><code>addFiles()</code>, <code>replaceFiles()</code>, <code>removeFile()</code>, <code>removeFiles()</code></td></tr><tr><td>Start/cancel uploads</td><td><code>uploadAll()</code>, <code>uploadFile()</code>, <code>cancelUpload()</code>, <code>cancelAll()</code>, <code>retryUpload()</code>, <code>retryAll()</code></td></tr><tr><td>Wait for the queue</td><td><code>await field.whenUploaded()</code></td></tr><tr><td>Validation state</td><td><code>setValidation('valid' | 'invalid' | null)</code></td></tr><tr><td>Re-sync native attributes</td><td><code>update()</code>; full re-render with <code>refresh()</code></td></tr><tr><td>New nodes appended by the UI</td><td><code>ZidanForm.observe(root)</code> or call the init functions again</td></tr></tbody></table></div>
 <p>Use <code>{ silent: true }</code> when state is pushed <em>from</em> the framework. It updates the native control and the rendered chrome without firing <code>zidan:change</code>/calling <code>onChange</code>, so a two-way binding does not echo the same value back.</p>
 <div class="table-wrap"><table><thead><tr><th>Event</th><th>Detail</th></tr></thead><tbody><tr><td><code>zidan:change</code></td><td><code>{ instance, kind, value }</code>, <code>{ checked }</code> or <code>{ files }</code></td></tr><tr><td><code>zidan:validation</code></td><td><code>{ instance, state, message? }</code></td></tr><tr><td><code>zidan:async-validation</code></td><td><code>{ valid, message }</code> when a Promise rule settles</td></tr><tr><td><code>zidan:upload-start</code> / <code>-progress</code> / <code>-success</code> / <code>-error</code> / <code>-cancel</code></td><td>File, progress, result or error payload</td></tr><tr><td><code>zidan:upload-queued</code> / <code>zidan:upload-retry</code></td><td>Queue position or retry attempt/delay</td></tr><tr><td><code>zidan:select</code> / <code>zidan:remove</code> / <code>zidan:clear</code></td><td>Selection and file/field clearing</td></tr><tr><td><code>zidan:load-more</code></td><td><code>{ page, query }</code> for remote select pagination</td></tr><tr><td><code>zidan:step</code>, <code>zidan:phone-country</code>, <code>zidan:phone-format</code>, <code>zidan:picker</code></td><td>Specialised control events</td></tr><tr><td><code>zidan:init</code> / <code>zidan:destroy</code> / <code>zidan:error</code></td><td>Lifecycle and caught callback/upload errors</td></tr></tbody></table></div>
 <p>All events bubble from the enhanced root, so one listener on the form can handle a whole subtree:</p>
@@ -161,7 +261,7 @@ const states = await field.whenUploaded();
 console.log(states.filter(state =&gt; state.status === 'done').length, 'uploaded');</code></pre>
 <p>Use a custom <code>upload(file, context)</code> handler when the server needs a completely custom request. <code>context.signal</code> aborts with <code>cancelUpload()</code>; call <code>context.complete(result)</code> or <code>context.fail(error)</code> when the request settles. The complete option list is in <a href="options.html#file-upload-variants-uploading-and-rendering">options.md</a>.</p>
 <h2 id="react">React</h2>
-<p>React must not re-render the enhanced native subtree while the plugin owns it. Keep the markup stable, initialise in <code>useEffect</code>, and capture the root before returning cleanup.</p>
+<p>React must not re-render the enhanced native subtree while the plugin owns it. Keep the markup stable, initialise in <code>useEffect</code>, and capture the root before returning cleanup. The <a href="#live-framework-demo">live demo above</a> has a React tab with the same mount and cleanup shape.</p>
 <pre><code class="language-jsx">import { useEffect, useRef, useState } from 'react';
 import { ZidanForm, ZidanSelect, initZidanForms, initZidanSelects } from 'zidan-select';
 import 'zidan-select/css/core';
@@ -240,7 +340,7 @@ export function useZidanForm(options = {}) {
 }</code></pre>
 <p>The ref keeps callbacks current without re-initialising. If the <em>markup</em> changes, key the component and let the effect run for the new root.</p>
 <h2 id="nextjs">Next.js</h2>
-<p>Next.js is React plus a server/client boundary. Only the component that touches the DOM needs <code>'use client'</code>; the page can stay a server component.</p>
+<p>Next.js is React plus a server/client boundary. Only the component that touches the DOM needs <code>'use client'</code>; the page can stay a server component. The <a href="#live-framework-demo">live demo</a> shows the client-side mount and cleanup next to the other frameworks.</p>
 <h3 id="app-router">App Router</h3>
 <p>Put the stylesheets in the root layout, before the component renders:</p>
 <pre><code class="language-js">// app/layout.js
@@ -320,7 +420,7 @@ export async function POST(request) {
 <h3 id="hydration-checklist">Hydration checklist</h3>
 <ul><li>Keep server-rendered markup identical to the first client render. The plugin adds chrome in an effect, after hydration.</li><li>Do not branch markup on <code>typeof window</code> during render; use an effect or <code>next/dynamic</code>.</li><li>Import CSS once in the root layout/<code>_app</code>, not in every form component.</li><li>If client navigation unmounts the form, the effect cleanup must call <code>ZidanForm.destroy(root)</code>.</li></ul>
 <h2 id="vue-3">Vue 3</h2>
-<p>Use <code>onMounted</code> for initialisation, <code>onBeforeUnmount</code> for cleanup and <code>watch</code> for external model changes. The native select remains the form value; the instance is the presentation layer.</p>
+<p>Use <code>onMounted</code> for initialisation, <code>onBeforeUnmount</code> for cleanup and <code>watch</code> for external model changes. The native select remains the form value; the instance is the presentation layer. The <a href="#live-framework-demo">live Vue tab</a> demonstrates the same <code>onMounted</code> / <code>onBeforeUnmount</code> pair.</p>
 <pre><code class="language-vue">&lt;script setup&gt;
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { ZidanForm, ZidanSelect, initZidanForms, initZidanSelects } from 'zidan-select';
@@ -393,7 +493,7 @@ export default defineNuxtConfig({
 <h3 id="options-api">Options API</h3>
 <p>The lifecycle is the same: <code>mounted()</code> runs after the template exists, <code>beforeUnmount()</code> runs before Vue removes it. Capture <code>this.$refs.host</code> in a local variable for cleanup and call <code>ZidanForm.destroy(root)</code>.</p>
 <h2 id="svelte">Svelte</h2>
-<p>Actions are the cleanest fit: the action runs when the node mounts and its <code>destroy()</code> runs when Svelte removes it.</p>
+<p>Actions are the cleanest fit: the action runs when the node mounts and its <code>destroy()</code> runs when Svelte removes it. The <a href="#live-framework-demo">live Svelte tab</a> shows the <code>onMount</code> variant and the cleanup that keeps it safe.</p>
 <pre><code class="language-js">// lib/zidan.js
 import { ZidanForm, initZidanForms, initZidanSelects } from 'zidan-select';
 
@@ -471,7 +571,7 @@ $effect(() =&gt; {
 });</code></pre>
 <ul><li>Do not wrap the enhanced form in <code>{#key}</code> on every keystroke; that destroys the instance. Key on a route/id, not on the form value.</li></ul>
 <h2 id="angular">Angular</h2>
-<p>Angular's lifecycle maps directly to the contract: <code>ngAfterViewInit</code> after the template exists, <code>ngOnDestroy</code> before Angular removes it.</p>
+<p>Angular's lifecycle maps directly to the contract: <code>ngAfterViewInit</code> after the template exists, <code>ngOnDestroy</code> before Angular removes it. The <a href="#live-framework-demo">live Angular tab</a> mirrors that pair with <code>ViewChild</code> and <code>ZidanForm.destroy()</code>.</p>
 <pre><code class="language-ts">import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { ZidanForm, initZidanForms, initZidanSelects } from 'zidan-select';
 import 'zidan-select/css/core';
@@ -634,5 +734,7 @@ field.root.addEventListener('zidan:validation', event =&gt; {
     </div>
   </footer>
   <script src="../nav.js"></script>
+  <script src="../zidan-form.js"></script>
+  <script src="frameworks-demo.js"></script>
 </body>
 </html>

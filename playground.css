@@ -529,6 +529,27 @@
   color: #6a4b0f;
 }
 
+/* Desktop: keep the live preview and its code visible while the long option
+   list scrolls. The right column owns its own scrollbar so its full contents
+   stay reachable on short screens. Mobile stays a single normal document flow. */
+@media (min-width: 981px) {
+  .pg-grid {
+    align-items: start;
+  }
+
+  .pg-column {
+    position: sticky;
+    top: 150px;
+    max-height: calc(100vh - 168px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+    padding-right: 2px;
+    padding-bottom: 2px;
+  }
+}
+
 @media (max-width: 980px) {
   .pg-grid {
     grid-template-columns: 1fr;

@@ -14,8 +14,35 @@ SvelteKit, Angular standalone/reactive forms/SSR, plus shared lifecycle, events,
 validation patterns. CSS-framework adapters (Bootstrap, Tailwind, Bulma, Foundation) are a
 separate feature; see [CSS frameworks are separate](#css-frameworks-are-separate).
 
+## Live framework demo
+
+This is a real form, not a screenshot: the fields below are enhanced by the full build while
+the tabs switch between the React, Next.js, Vue, Svelte and Angular lifecycle patterns. Edit a
+field to see the `zidan:change` payload, then compare how each framework mounts, reads and tears
+down the same native markup. The framework runtimes themselves are not loaded on this page, so
+the code panels are integration guidance rather than a framework sandbox.
+
+~~~demo frameworks
+~~~
+
+### Framework support at a glance
+
+| Framework | Mount | Read changes | Push external state | Cleanup |
+| --- | --- | --- | --- | --- |
+| React 18/19 | `useEffect` + ref | `onChange` / `zidan:change` | `instance.setValue(value, { silent: true })` | `ZidanForm.destroy(root)` |
+| Next.js App Router | client component + `useEffect` | `zidan:change` | instance setter after mount | effect cleanup |
+| Next.js Pages Router | `useEffect` | `zidan:change` | instance setter after mount | effect cleanup |
+| Vue 3 / Nuxt | `onMounted` | `zidan:change` or `onChange` | instance setter, not `v-model` | `onBeforeUnmount` |
+| Svelte 5 / SvelteKit | `onMount` or action | `zidan:change` | instance setter after mount | `onDestroy` / action cleanup |
+| Angular 17+ | `ngAfterViewInit` | `zidan:change` or reactive forms | instance setter / `ControlValueAccessor` | `ngOnDestroy` |
+
+Each tab in the live demo shows the concrete mount and cleanup code, plus the one detail that
+usually bites in that framework. The sections below expand the same patterns for forms,
+validation, uploads, SSR and TypeScript.
+
 ## Contents
 
+- [Live framework demo](#live-framework-demo)
 - [Install once](#install-once)
 - [The shared mount contract](#the-shared-mount-contract)
 - [State, events and cleanup](#state-events-and-cleanup)
@@ -184,7 +211,8 @@ request. `context.signal` aborts with `cancelUpload()`; call `context.complete(r
 ## React
 
 React must not re-render the enhanced native subtree while the plugin owns it. Keep the markup
-stable, initialise in `useEffect`, and capture the root before returning cleanup.
+stable, initialise in `useEffect`, and capture the root before returning cleanup. The
+[live demo above](#live-framework-demo) has a React tab with the same mount and cleanup shape.
 
 ~~~jsx
 import { useEffect, useRef, useState } from 'react';
@@ -287,7 +315,8 @@ component and let the effect run for the new root.
 ## Next.js
 
 Next.js is React plus a server/client boundary. Only the component that touches the DOM needs
-`'use client'`; the page can stay a server component.
+`'use client'`; the page can stay a server component. The [live demo](#live-framework-demo)
+shows the client-side mount and cleanup next to the other frameworks.
 
 ### App Router
 
@@ -411,6 +440,8 @@ multipart body; do not add a JSON `Content-Type` header by hand.
 
 Use `onMounted` for initialisation, `onBeforeUnmount` for cleanup and `watch` for external model
 changes. The native select remains the form value; the instance is the presentation layer.
+The [live Vue tab](#live-framework-demo) demonstrates the same `onMounted` / `onBeforeUnmount`
+pair.
 
 ~~~vue
 <script setup>
@@ -511,7 +542,8 @@ before Vue removes it. Capture `this.$refs.host` in a local variable for cleanup
 ## Svelte
 
 Actions are the cleanest fit: the action runs when the node mounts and its `destroy()` runs when
-Svelte removes it.
+Svelte removes it. The [live Svelte tab](#live-framework-demo) shows the `onMount` variant and
+the cleanup that keeps it safe.
 
 ~~~js
 // lib/zidan.js
@@ -618,7 +650,8 @@ $effect(() => {
 ## Angular
 
 Angular's lifecycle maps directly to the contract: `ngAfterViewInit` after the template exists,
-`ngOnDestroy` before Angular removes it.
+`ngOnDestroy` before Angular removes it. The [live Angular tab](#live-framework-demo) mirrors
+that pair with `ViewChild` and `ZidanForm.destroy()`.
 
 ~~~ts
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';

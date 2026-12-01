@@ -26,7 +26,7 @@ const add = (check) => runData.checks.push(makeCheck(check.id, check.name, check
 
 /* ---------------- version and changelog ---------------- */
 const runtime = fs.readFileSync(path.join(root, 'zidan-form.js'), 'utf8');
-const runtimeVersion = (runtime.match(/var VERSION = '([^']+)'/) || [])[1];
+const runtimeVersion = (runtime.match(/var VERSION = ['"]([^'"]+)['"]/) || [])[1];
 const pins = [...new Set([...docsText.matchAll(/zidan-select@([0-9][\w.-]*)/g)].map((m) => m[1]))];
 const exactPins = pins.filter((pin) => pin === version);
 const rangePins = pins.filter((pin) => pin !== version);

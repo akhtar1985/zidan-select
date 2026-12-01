@@ -86,11 +86,13 @@ data. Labs never rewrite a failed command into a pass.
 
 Baseline after the report follow-up fixes (see the latest report for the exact run):
 
-- Testing Lab: **PASS**, 108 checks. New regressions cover BUG-031 (opening on the selected
+- Testing Lab: **PASS**, 116 checks. New regressions cover BUG-031 (opening on the selected
   value) and BUG-032 (`zidanField()` returning the existing instance).
-- Demo Lab: **PASS**, 34 pass / 0 fail / 0 inconclusive. `ZS-DEMO-SELECT-KEYBOARD` now keeps
-  React selected, `ZS-DEMO-A11Y-NAMES` finds the CMS tags named, and `ZS-DEMO-MOBILE-TYPE`
-  measures 16px at 390px.
+- Demo Lab: **PASS**, 47 pass / 0 fail / 0 inconclusive. The real-browser ESM matrix loads all
+  six public entries plus five import-order combinations, checks exact exports, auto-init
+  isolation and no double-enhanced controls. `ZS-DEMO-SELECT-KEYBOARD` keeps React selected,
+  `ZS-DEMO-A11Y-NAMES` finds the CMS tags named, and `ZS-DEMO-MOBILE-TYPE` measures 16px at
+  390px.
 - Bug Finder Lab: **PASS**, 9 pass / 0 fail / 2 inconclusive.
   - Security sinks are enumerated but not exploited; they remain `INCONCLUSIVE` for human
     review. The BUGS.md regression gap is also `INCONCLUSIVE` because unnamed tests may still

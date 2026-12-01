@@ -11,6 +11,68 @@ heading, bumps every version site in the repository, commits and tags. See
 
 ## [Unreleased]
 
+### Added
+
+- The full `zidan-form.js` and `zidan-form.mjs` entries are now generated from the same ESM
+  graph as the subset builds. `src/runtime/full-runtime.mjs` composes select plus checkbox,
+  radio, file and text controls; `src/entries/full-classic.mjs` and `full-esm.mjs` expose the
+  complete API. Scoped `ZidanForm.destroy()` and `destroyAll()` tear down select instances as
+  well as field instances.
+- `zidan-select/text` is a text/number/phone/date/range/textarea-only ESM and CommonJS build
+  with matching core/theme CSS. It carries icons, masks, phone formatting, steppers, autogrow,
+  validation and declarative init, but not select, checkbox, radio or file code.
+- `zidan-select/radio` is a radio-group-only ESM and CommonJS build with matching core/theme
+  CSS. It carries the field base, validation, variants and declarative init, but not select,
+  checkbox, file or text code. Importing it does not register select globals.
+- `zidan-select/checkbox` is a checkbox/switch-only ESM and CommonJS build with matching
+  core/theme CSS. It carries the field base, validation, variants and declarative init, but not
+  select, radio, file or text code. Importing it does not register select globals.
+- `zidan-select/pure` exposes the full API without auto-initialising the document. It uses a
+  one-shot `autoInit` suppression that is restored before the runtime's first scan, so SSR,
+  tests and manually initialised apps can import the runtime without mutating the page. The
+  default `zidan-select` entry keeps auto-init.
+- `zidan-select/phone` is a standalone ESM/CJS module for `formatPhone` and
+  `detectPhoneCountry`. It exports only the phone helpers (about 8 kB when bundled),
+  does not load the form runtime, and ships its own TypeScript declarations and
+  `window.ZidanPhone` classic fallback.
+
+### Changed
+
+- The standalone phone distribution is now bundled from `src/core/phone.mjs` and dedicated
+  `src/entries/phone-classic.mjs` / `phone-esm.mjs` entries; the classic global and CommonJS object
+  are unchanged.
+- The no-esbuild build fallback has been removed. `npm run build` now always bundles from `src/`
+  and fails with an actionable message when esbuild is missing. `src/legacy/zidan-form.js`,
+  `ZIDAN_NO_ESBUILD` and the fallback smoke test were deleted, so there is one source of truth.
+- `zidan-form.pure.mjs` now imports the static full ESM entry instead of the classic script, so
+  the ESM family shares one runtime while still suppressing the initial document scan.
+- The checkbox, radio and text distributions are now bundled from a real ESM graph under `src/`
+  (`core/shared.mjs`, `core/registry.mjs`, `core/fields.mjs`, `core/phone.mjs`, `controls/*.mjs`,
+  `runtime/field-runtime.mjs` and three small adapters). The shared field runtime owns registry,
+  serialization, validation, auto-init and lifecycle; each adapter imports only its own control.
+  esbuild writes a true static `.mjs` from a dedicated ESM entry, so the subset ESM files no longer
+  import or wrap the classic IIFE.
+- The text distribution now shares `src/core/phone.mjs` with the standalone phone utilities and
+  imports `ZidanFieldBase` from the same `src/core/fields.mjs` as checkbox and radio. It exports
+  `formatPhone` / `detectPhoneCountry` and keeps `ZidanForm.mask` / `ZidanForm.unmask`.
+- The file distribution is now built from `src/controls/file.mjs` and a small `file-runtime.mjs`
+  adapter. The modular entries also guard `window.ZidanForm`, so a bundle loaded after the full
+  runtime no longer replaces it.
+- The select distribution is now built from `src/controls/select.mjs` and
+  `src/runtime/select-runtime.mjs`, completing the move of all five subset bundles onto the ESM
+  graph. Its factory, explicit targets, form-scope scan and `ZidanSelect` statics stay the same;
+  the field API is not added to the select-only `ZidanForm.api`.
+  A modularity test asserts that the checkbox bundle contains no radio/file/text/select APIs and
+  the radio bundle contains no checkbox/file/text/select APIs. Builds without esbuild still fall
+  back to the historic marker slices.
+
+### Fixed
+
+- The `.mjs` entry points now read the API from `window.ZidanForm.api` instead of the
+  `window.ZidanForm` namespace object, so native browser imports and browser-targeted
+  bundles no longer throw `core script did not expose an API`. A regression test imports
+  the root, select-only and file-only entries with a browser window present.
+
 ## [2.6.0] - 2026-11-28
 
 ### Added

@@ -4,7 +4,7 @@
     "name": "zidan-select",
     "version": "2.6.0"
   },
-  "sourceHash": "872993a4ec3a11fbf0165fce5b7c14e11c7f3db0700b73cb8d9c036fc6f0c07d",
+  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
   "methods": [
     {
       "id": "ZS-SELECT-METHOD-addTag",
@@ -14,7 +14,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2530
+        "line": 5703
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -30,7 +30,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1155
+          "line": 1181
         }
       },
       "status": "unverified",
@@ -44,7 +44,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3424
+        "line": 6560
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -57,7 +57,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1158
+          "line": 1184
         }
       },
       "status": "unverified",
@@ -71,7 +71,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2589
+        "line": 5751
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -86,7 +86,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 78
+          "line": 84
         }
       },
       "status": "unverified",
@@ -100,7 +100,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3411
+        "line": 6548
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -109,6 +109,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -122,7 +123,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -136,7 +137,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3245
+        "line": 6392
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -153,7 +154,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 378
+          "line": 480
         }
       },
       "status": "unverified",
@@ -167,7 +168,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2272
+        "line": 5462
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -184,7 +185,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 888
+          "line": 1006
         }
       },
       "status": "unverified",
@@ -198,7 +199,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2155
+        "line": 5359
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -214,7 +215,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 927
+          "line": 1045
         }
       },
       "status": "unverified",
@@ -228,7 +229,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2580
+        "line": 5744
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -243,7 +244,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 78
+          "line": 84
         }
       },
       "status": "unverified",
@@ -257,7 +258,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3438
+        "line": 6573
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -280,7 +281,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -294,7 +295,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3311
+        "line": 6453
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -307,7 +308,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 750
+          "line": 868
         }
       },
       "status": "unverified",
@@ -321,7 +322,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2623
+        "line": 5795
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -336,7 +337,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1281
+          "line": 1399
         }
       },
       "status": "unverified",
@@ -350,7 +351,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3394
+        "line": 6532
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -365,7 +366,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -379,7 +380,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3305
+        "line": 6448
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -392,7 +393,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 928
+          "line": 1046
         }
       },
       "status": "unverified",
@@ -406,7 +407,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2421
+        "line": 5602
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -425,7 +426,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 888
+          "line": 1006
         }
       },
       "status": "unverified",
@@ -439,7 +440,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2562
+        "line": 5728
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -454,7 +455,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 78
+          "line": 84
         }
       },
       "status": "unverified",
@@ -468,7 +469,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2558
+        "line": 5723
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -498,7 +499,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3215
+        "line": 6360
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -518,7 +519,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -532,7 +533,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2417
+        "line": 5599
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -551,7 +552,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 887
+          "line": 1005
         }
       },
       "status": "unverified",
@@ -565,7 +566,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3485
+        "line": 6612
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -580,7 +581,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 927
+          "line": 1045
         }
       },
       "status": "unverified",
@@ -594,7 +595,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2411
+        "line": 5594
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -615,7 +616,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 887
+          "line": 1005
         }
       },
       "status": "unverified",
@@ -629,7 +630,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2597
+        "line": 5762
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -644,7 +645,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1281
+          "line": 1399
         }
       },
       "status": "unverified",
@@ -658,7 +659,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3375
+        "line": 6511
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -671,7 +672,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 555
+          "line": 657
         }
       },
       "status": "unverified",
@@ -685,7 +686,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3367
+        "line": 6504
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -716,7 +717,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2109
+        "line": 5317
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -734,7 +735,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 174
+          "line": 180
         }
       },
       "status": "unverified",
@@ -748,7 +749,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3489
+        "line": 6615
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -763,7 +764,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -777,7 +778,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2432
+        "line": 5612
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -796,7 +797,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 888
+          "line": 1006
         }
       },
       "status": "unverified",
@@ -810,7 +811,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2536
+        "line": 5706
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -823,7 +824,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1155
+          "line": 1181
         }
       },
       "status": "unverified",
@@ -837,7 +838,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2570
+        "line": 5733
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -852,7 +853,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 78
+          "line": 84
         }
       },
       "status": "unverified",
@@ -866,7 +867,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3332
+        "line": 6472
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -882,7 +883,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -896,7 +897,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3318
+        "line": 6459
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -912,7 +913,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -926,7 +927,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3265
+        "line": 6411
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -943,7 +944,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 497
+          "line": 599
         }
       },
       "status": "unverified",
@@ -957,7 +958,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3350
+        "line": 6489
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -972,7 +973,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -986,7 +987,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 1431
+        "line": 4717
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1003,7 +1004,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -1017,7 +1018,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3361
+        "line": 6499
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1033,7 +1034,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -1047,7 +1048,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 3222
+        "line": 6368
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1066,7 +1067,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -1080,7 +1081,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2177
+        "line": 5380
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1094,7 +1095,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 927
+          "line": 1045
         }
       },
       "status": "unverified",
@@ -1108,7 +1109,7 @@
       "owner": "ZidanSelect",
       "source": {
         "file": "zidan-form.js",
-        "line": 2584
+        "line": 5747
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1123,7 +1124,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 78
+          "line": 84
         }
       },
       "status": "unverified",
@@ -1137,7 +1138,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3576
+        "line": 644
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1146,6 +1147,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -1159,7 +1161,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -1173,7 +1175,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3576
+        "line": 644
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1182,6 +1184,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -1195,7 +1198,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -1209,7 +1212,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3576
+        "line": 644
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1218,6 +1221,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -1231,7 +1235,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -1245,7 +1249,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3576
+        "line": 644
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1254,6 +1258,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -1267,7 +1272,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -1281,7 +1286,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3576
+        "line": 644
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1290,6 +1295,7 @@
       "references": {
         "tests": [
           "scripts/dom/run.mjs",
+          "scripts/test.mjs",
           "scripts/subset-audit.mjs",
           "scripts/types/usage.ts"
         ],
@@ -1303,7 +1309,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 402
+          "line": 504
         }
       },
       "status": "unverified",
@@ -1317,7 +1323,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3773
+        "line": 823
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1331,7 +1337,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1130
+          "line": 1156
         }
       },
       "status": "unverified",
@@ -1345,7 +1351,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3773
+        "line": 823
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1359,7 +1365,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1130
+          "line": 1156
         }
       },
       "status": "unverified",
@@ -1373,7 +1379,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3773
+        "line": 823
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1387,7 +1393,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1130
+          "line": 1156
         }
       },
       "status": "unverified",
@@ -1401,7 +1407,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3773
+        "line": 823
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1415,7 +1421,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1130
+          "line": 1156
         }
       },
       "status": "unverified",
@@ -1429,7 +1435,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3773
+        "line": 823
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1443,7 +1449,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1130
+          "line": 1156
         }
       },
       "status": "unverified",
@@ -1457,7 +1463,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3851
+        "line": 897
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1474,7 +1480,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -1488,7 +1494,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3851
+        "line": 897
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1505,7 +1511,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -1519,7 +1525,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3851
+        "line": 897
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1536,7 +1542,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -1550,7 +1556,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3851
+        "line": 897
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1567,7 +1573,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -1581,7 +1587,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3851
+        "line": 897
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1598,7 +1604,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -1612,7 +1618,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4012
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1635,7 +1641,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -1649,7 +1655,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4012
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1672,7 +1678,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -1686,7 +1692,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4012
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1709,7 +1715,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -1723,7 +1729,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4012
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1746,7 +1752,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -1760,7 +1766,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4012
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1783,7 +1789,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -1797,7 +1803,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3565
+        "line": 633
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1812,7 +1818,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -1826,7 +1832,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3565
+        "line": 633
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1841,7 +1847,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -1855,7 +1861,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3565
+        "line": 633
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1870,7 +1876,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -1884,7 +1890,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3565
+        "line": 633
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1899,7 +1905,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -1913,7 +1919,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3565
+        "line": 633
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1928,7 +1934,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 656
+          "line": 758
         }
       },
       "status": "unverified",
@@ -1942,7 +1948,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3953
+        "line": 990
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1957,7 +1963,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -1971,7 +1977,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3953
+        "line": 990
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -1986,7 +1992,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -2000,7 +2006,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3953
+        "line": 990
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2015,7 +2021,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -2029,7 +2035,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3953
+        "line": 990
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2044,7 +2050,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -2058,7 +2064,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3953
+        "line": 990
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2073,7 +2079,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -2087,7 +2093,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3961
+        "line": 996
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2107,7 +2113,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -2121,7 +2127,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3961
+        "line": 996
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2141,7 +2147,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -2155,7 +2161,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3961
+        "line": 996
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2175,7 +2181,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -2189,7 +2195,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3961
+        "line": 996
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2209,7 +2215,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -2223,7 +2229,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3961
+        "line": 996
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2243,7 +2249,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -2257,7 +2263,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3957
+        "line": 993
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2274,7 +2280,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1132
+          "line": 1158
         }
       },
       "status": "unverified",
@@ -2288,7 +2294,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3957
+        "line": 993
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2305,7 +2311,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1132
+          "line": 1158
         }
       },
       "status": "unverified",
@@ -2319,7 +2325,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3957
+        "line": 993
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2336,7 +2342,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1132
+          "line": 1158
         }
       },
       "status": "unverified",
@@ -2350,7 +2356,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3957
+        "line": 993
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2367,7 +2373,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1132
+          "line": 1158
         }
       },
       "status": "unverified",
@@ -2381,7 +2387,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3957
+        "line": 993
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2398,7 +2404,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1132
+          "line": 1158
         }
       },
       "status": "unverified",
@@ -2412,7 +2418,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3558
+        "line": 627
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2443,7 +2449,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3558
+        "line": 627
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2474,7 +2480,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3558
+        "line": 627
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2505,7 +2511,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3558
+        "line": 627
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2536,7 +2542,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3558
+        "line": 627
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2567,7 +2573,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4008
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2582,7 +2588,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -2596,7 +2602,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4008
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2611,7 +2617,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -2625,7 +2631,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4008
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2640,7 +2646,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -2654,7 +2660,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4008
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2669,7 +2675,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -2683,7 +2689,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4008
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2698,7 +2704,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -2712,7 +2718,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3828
+        "line": 875
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2730,7 +2736,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -2744,7 +2750,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3828
+        "line": 875
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2762,7 +2768,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -2776,7 +2782,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3828
+        "line": 875
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2794,7 +2800,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -2808,7 +2814,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3828
+        "line": 875
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2826,7 +2832,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -2840,7 +2846,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3828
+        "line": 875
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2858,7 +2864,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1129
+          "line": 1155
         }
       },
       "status": "unverified",
@@ -2872,7 +2878,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3622
+        "line": 688
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2888,7 +2894,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -2902,7 +2908,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3622
+        "line": 688
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2918,7 +2924,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -2932,7 +2938,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3622
+        "line": 688
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2948,7 +2954,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -2962,7 +2968,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3622
+        "line": 688
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -2978,7 +2984,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -2992,7 +2998,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3622
+        "line": 688
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3008,7 +3014,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3022,7 +3028,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3634
+        "line": 699
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3038,7 +3044,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3052,7 +3058,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3634
+        "line": 699
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3068,7 +3074,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3082,7 +3088,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3634
+        "line": 699
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3098,7 +3104,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3112,7 +3118,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3634
+        "line": 699
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3128,7 +3134,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3142,7 +3148,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3634
+        "line": 699
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3158,7 +3164,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 929
+          "line": 1047
         }
       },
       "status": "unverified",
@@ -3172,7 +3178,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3604
+        "line": 671
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3189,7 +3195,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -3203,7 +3209,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3604
+        "line": 671
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3220,7 +3226,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -3234,7 +3240,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3604
+        "line": 671
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3251,7 +3257,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -3265,7 +3271,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3604
+        "line": 671
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3282,7 +3288,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -3296,7 +3302,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3604
+        "line": 671
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3313,7 +3319,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 936
+          "line": 1054
         }
       },
       "status": "unverified",
@@ -3327,7 +3333,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3930
+        "line": 969
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3343,7 +3349,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -3357,7 +3363,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3930
+        "line": 969
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3373,7 +3379,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -3387,7 +3393,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3930
+        "line": 969
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3403,7 +3409,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -3417,7 +3423,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3930
+        "line": 969
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3433,7 +3439,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -3447,7 +3453,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3930
+        "line": 969
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3463,7 +3469,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 824
+          "line": 942
         }
       },
       "status": "unverified",
@@ -3477,7 +3483,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3975
+        "line": 1012
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3496,7 +3502,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -3510,7 +3516,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3975
+        "line": 1012
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3529,7 +3535,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -3543,7 +3549,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3975
+        "line": 1012
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3562,7 +3568,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -3576,7 +3582,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3975
+        "line": 1012
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3595,7 +3601,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -3609,7 +3615,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3975
+        "line": 1012
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3628,7 +3634,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -3642,7 +3648,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4002
+        "line": 1038
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3659,7 +3665,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -3673,7 +3679,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4002
+        "line": 1038
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3690,7 +3696,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -3704,7 +3710,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4002
+        "line": 1038
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3721,7 +3727,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -3735,7 +3741,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4002
+        "line": 1038
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3752,7 +3758,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -3766,7 +3772,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 4002
+        "line": 1038
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3783,7 +3789,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -3797,7 +3803,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3819,7 +3825,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -3833,7 +3839,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3855,7 +3861,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -3869,7 +3875,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3891,7 +3897,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -3905,7 +3911,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3927,7 +3933,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -3941,7 +3947,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3963,7 +3969,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -3977,7 +3983,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3646
+        "line": 710
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -3993,7 +3999,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1126
+          "line": 1152
         }
       },
       "status": "unverified",
@@ -4007,7 +4013,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3646
+        "line": 710
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4023,7 +4029,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1126
+          "line": 1152
         }
       },
       "status": "unverified",
@@ -4037,7 +4043,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3646
+        "line": 710
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4053,7 +4059,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1126
+          "line": 1152
         }
       },
       "status": "unverified",
@@ -4067,7 +4073,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3646
+        "line": 710
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4083,7 +4089,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1126
+          "line": 1152
         }
       },
       "status": "unverified",
@@ -4097,7 +4103,7 @@
       "owner": "ZidanFieldBase",
       "source": {
         "file": "zidan-form.js",
-        "line": 3646
+        "line": 710
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4113,7 +4119,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1126
+          "line": 1152
         }
       },
       "status": "unverified",
@@ -4127,7 +4133,7 @@
       "owner": "ZidanCheckbox",
       "source": {
         "file": "zidan-form.js",
-        "line": 4204
+        "line": 1362
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4142,7 +4148,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 937
+          "line": 1055
         }
       },
       "status": "unverified",
@@ -4156,7 +4162,7 @@
       "owner": "ZidanCheckbox",
       "source": {
         "file": "zidan-form.js",
-        "line": 4197
+        "line": 1356
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4172,7 +4178,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 1136
+          "line": 1162
         }
       },
       "status": "unverified",
@@ -4186,7 +4192,7 @@
       "owner": "ZidanCheckbox",
       "source": {
         "file": "zidan-form.js",
-        "line": 4192
+        "line": 1352
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4200,7 +4206,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 539
+          "line": 641
         }
       },
       "status": "unverified",
@@ -4214,7 +4220,7 @@
       "owner": "ZidanRadioGroup",
       "source": {
         "file": "zidan-form.js",
-        "line": 4383
+        "line": 1521
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4234,7 +4240,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 487
+          "line": 589
         }
       },
       "status": "unverified",
@@ -4248,7 +4254,7 @@
       "owner": "ZidanRadioGroup",
       "source": {
         "file": "zidan-form.js",
-        "line": 4390
+        "line": 1527
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4267,7 +4273,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 488
+          "line": 590
         }
       },
       "status": "unverified",
@@ -4281,7 +4287,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4891
+        "line": 2030
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4297,7 +4303,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 940
+          "line": 1058
         }
       },
       "status": "unverified",
@@ -4311,7 +4317,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5759
+        "line": 2906
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4324,7 +4330,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -4338,7 +4344,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5712
+        "line": 2862
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4352,7 +4358,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -4366,7 +4372,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4948
+        "line": 2090
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4383,7 +4389,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 378
+          "line": 480
         }
       },
       "status": "unverified",
@@ -4397,7 +4403,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4846
+        "line": 1981
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4412,7 +4418,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 616
+          "line": 718
         }
       },
       "status": "unverified",
@@ -4426,7 +4432,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4813
+        "line": 1951
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4445,7 +4451,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 940
+          "line": 1058
         }
       },
       "status": "unverified",
@@ -4459,7 +4465,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4817
+        "line": 1954
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4476,7 +4482,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 94
         }
       },
       "status": "unverified",
@@ -4490,7 +4496,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5388
+        "line": 2509
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4505,7 +4511,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 941
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -4519,7 +4525,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4915
+        "line": 2055
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4532,7 +4538,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 941
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -4546,7 +4552,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4935
+        "line": 2074
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4561,7 +4567,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 94
         }
       },
       "status": "unverified",
@@ -4575,7 +4581,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 4911
+        "line": 2052
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4588,7 +4594,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 940
+          "line": 1058
         }
       },
       "status": "unverified",
@@ -4602,7 +4608,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5799
+        "line": 2950
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4615,7 +4621,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -4629,7 +4635,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5807
+        "line": 2957
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4643,7 +4649,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -4657,7 +4663,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5315
+        "line": 2441
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4670,7 +4676,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 942
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4684,7 +4690,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5306
+        "line": 2433
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4697,7 +4703,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 942
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4711,7 +4717,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5280
+        "line": 2409
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4724,7 +4730,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 942
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4738,7 +4744,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5265
+        "line": 2393
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4751,7 +4757,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 941
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -4765,7 +4771,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5344
+        "line": 2467
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4783,7 +4789,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 942
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4797,7 +4803,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5435
+        "line": 2556
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4810,7 +4816,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 942
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4824,7 +4830,7 @@
       "owner": "ZidanFileUpload",
       "source": {
         "file": "zidan-form.js",
-        "line": 5390
+        "line": 2512
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4840,7 +4846,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 94
         }
       },
       "status": "unverified",
@@ -4854,7 +4860,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6889
+        "line": 3986
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4862,6 +4868,7 @@
       },
       "references": {
         "tests": [
+          "scripts/test.mjs",
           "scripts/types/package.ts"
         ],
         "demos": [
@@ -4870,7 +4877,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 709
+          "line": 254
         }
       },
       "status": "unverified",
@@ -4884,7 +4891,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6859
+        "line": 3959
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4899,7 +4906,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 938
+          "line": 1056
         }
       },
       "status": "unverified",
@@ -4913,7 +4920,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6787
+        "line": 3894
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4928,7 +4935,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 281
+          "line": 307
         }
       },
       "status": "unverified",
@@ -4942,7 +4949,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6842
+        "line": 3944
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4956,7 +4963,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 939
+          "line": 1057
         }
       },
       "status": "unverified",
@@ -4970,7 +4977,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6783
+        "line": 3891
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -4983,7 +4990,7 @@
         ],
         "docs": {
           "file": "docs/options.md",
-          "line": 288
+          "line": 314
         }
       },
       "status": "unverified",
@@ -4997,7 +5004,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6863
+        "line": 3962
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5011,7 +5018,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 938
+          "line": 1056
         }
       },
       "status": "unverified",
@@ -5025,7 +5032,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6877
+        "line": 3975
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5042,7 +5049,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 939
+          "line": 1057
         }
       },
       "status": "unverified",
@@ -5056,7 +5063,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6835
+        "line": 3938
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5070,7 +5077,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 693
+          "line": 811
         }
       },
       "status": "unverified",
@@ -5084,7 +5091,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6855
+        "line": 3956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5098,7 +5105,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 758
+          "line": 876
         }
       },
       "status": "unverified",
@@ -5112,7 +5119,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6831
+        "line": 3935
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5126,7 +5133,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 693
+          "line": 811
         }
       },
       "status": "unverified",
@@ -5140,7 +5147,7 @@
       "owner": "ZidanTextField",
       "source": {
         "file": "zidan-form.js",
-        "line": 6827
+        "line": 3932
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5154,7 +5161,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 693
+          "line": 811
         }
       },
       "status": "unverified",
@@ -5168,7 +5175,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.js",
-        "line": 3438
+        "line": 1046
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5191,7 +5198,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -5205,7 +5212,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.js",
-        "line": 7321
+        "line": 6703
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5219,7 +5226,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 909
+          "line": 1027
         }
       },
       "status": "unverified",
@@ -5233,7 +5240,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.js",
-        "line": 7302
+        "line": 6685
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5253,7 +5260,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 905
+          "line": 1023
         }
       },
       "status": "unverified",
@@ -5267,7 +5274,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 862
+        "line": 866
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5285,7 +5292,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 257
+          "line": 226
         }
       },
       "status": "unverified",
@@ -5299,7 +5306,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 868
+        "line": 872
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5315,7 +5322,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 907
+          "line": 1025
         }
       },
       "status": "unverified",
@@ -5329,7 +5336,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.js",
-        "line": 3489
+        "line": 1043
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5344,7 +5351,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -5358,7 +5365,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 769
+        "line": 773
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5375,7 +5382,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 663
+          "line": 769
         }
       },
       "status": "unverified",
@@ -5389,7 +5396,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 878
+        "line": 882
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5407,7 +5414,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 79
+          "line": 85
         }
       },
       "status": "unverified",
@@ -5421,7 +5428,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.js",
-        "line": 3916
+        "line": 956
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5443,7 +5450,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -5455,10 +5462,7 @@
       "kind": "static-member",
       "name": "api",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7257
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.api"
@@ -5468,7 +5472,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 155
+          "line": 161
         }
       },
       "status": "unverified",
@@ -5482,7 +5486,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 691
+        "line": 695
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5505,7 +5509,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 81
+          "line": 87
         }
       },
       "status": "unverified",
@@ -5519,7 +5523,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 777
+        "line": 781
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5533,7 +5537,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 909
+          "line": 1027
         }
       },
       "status": "unverified",
@@ -5546,21 +5550,23 @@
       "name": "detectPhoneCountry",
       "owner": "ZidanForm",
       "source": {
-        "file": "zidan-form.js",
-        "line": 7266
+        "file": "zidan-form.d.ts",
+        "line": 938
       },
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.detectPhoneCountry"
       },
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/test.mjs"
+        ],
         "demos": [
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 709
+          "line": 259
         }
       },
       "status": "unverified",
@@ -5573,8 +5579,8 @@
       "name": "downscaleImage",
       "owner": "ZidanForm",
       "source": {
-        "file": "zidan-form.js",
-        "line": 7279
+        "file": "zidan-form.d.ts",
+        "line": 936
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5589,7 +5595,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 90
+          "line": 96
         }
       },
       "status": "unverified",
@@ -5617,7 +5623,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 41
+          "line": 44
         }
       },
       "status": "unverified",
@@ -5629,10 +5635,7 @@
       "kind": "static-member",
       "name": "fieldLayouts",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7288
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.fieldLayouts"
@@ -5642,7 +5645,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 919
+          "line": 1037
         }
       },
       "status": "unverified",
@@ -5654,10 +5657,7 @@
       "kind": "static-member",
       "name": "fields",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7226
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.fields"
@@ -5680,8 +5680,8 @@
       "name": "formatPhone",
       "owner": "ZidanForm",
       "source": {
-        "file": "zidan-form.js",
-        "line": 7265
+        "file": "zidan-form.d.ts",
+        "line": 835
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5689,6 +5689,7 @@
       },
       "references": {
         "tests": [
+          "scripts/test.mjs",
           "scripts/types/package.ts"
         ],
         "demos": [
@@ -5697,7 +5698,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 709
+          "line": 254
         }
       },
       "status": "unverified",
@@ -5719,7 +5720,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 82
+          "line": 88
         }
       },
       "status": "unverified",
@@ -5733,7 +5734,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 774
+        "line": 778
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5753,7 +5754,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 905
+          "line": 1023
         }
       },
       "status": "unverified",
@@ -5765,10 +5766,7 @@
       "kind": "static-member",
       "name": "icons",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7261
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.icons"
@@ -5778,7 +5776,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 72
+          "line": 78
         }
       },
       "status": "unverified",
@@ -5792,7 +5790,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 862
+        "line": 866
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5810,7 +5808,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 257
+          "line": 226
         }
       },
       "status": "unverified",
@@ -5832,7 +5830,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 68
+          "line": 74
         }
       },
       "status": "unverified",
@@ -5844,24 +5842,22 @@
       "kind": "static-member",
       "name": "mask",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7271
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.mask"
       },
       "references": {
         "tests": [
-          "scripts/dom/run.mjs"
+          "scripts/dom/run.mjs",
+          "scripts/test.mjs"
         ],
         "demos": [
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 708
+          "line": 429
         }
       },
       "status": "unverified",
@@ -5873,10 +5869,7 @@
       "kind": "static-member",
       "name": "messages",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7268
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.messages"
@@ -5900,7 +5893,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 868
+        "line": 872
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5916,7 +5909,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 907
+          "line": 1025
         }
       },
       "status": "unverified",
@@ -5928,10 +5921,7 @@
       "kind": "static-member",
       "name": "phoneCountries",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7263
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.phoneCountries"
@@ -5941,7 +5931,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 788
+          "line": 906
         }
       },
       "status": "unverified",
@@ -5953,10 +5943,7 @@
       "kind": "static-member",
       "name": "phoneFormats",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7264
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.phoneFormats"
@@ -5966,7 +5953,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1101
+          "line": 1127
         }
       },
       "status": "unverified",
@@ -5980,7 +5967,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 690
+        "line": 694
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -5995,7 +5982,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 676
+          "line": 789
         }
       },
       "status": "unverified",
@@ -6008,8 +5995,8 @@
       "name": "registerIcon",
       "owner": "ZidanForm",
       "source": {
-        "file": "zidan-form.js",
-        "line": 7260
+        "file": "zidan-form.d.ts",
+        "line": 773
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -6026,7 +6013,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 663
+          "line": 769
         }
       },
       "status": "unverified",
@@ -6040,7 +6027,7 @@
       "owner": "ZidanForm",
       "source": {
         "file": "zidan-form.d.ts",
-        "line": 878
+        "line": 882
       },
       "declaration": {
         "file": "zidan-form.d.ts",
@@ -6058,7 +6045,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 79
+          "line": 85
         }
       },
       "status": "unverified",
@@ -6070,10 +6057,7 @@
       "kind": "static-member",
       "name": "stepperModes",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7287
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.stepperModes"
@@ -6083,7 +6067,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 1100
+          "line": 1126
         }
       },
       "status": "unverified",
@@ -6105,7 +6089,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 63
+          "line": 69
         }
       },
       "status": "unverified",
@@ -6117,24 +6101,22 @@
       "kind": "static-member",
       "name": "unmask",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7274
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.unmask"
       },
       "references": {
         "tests": [
-          "scripts/dom/run.mjs"
+          "scripts/dom/run.mjs",
+          "scripts/test.mjs"
         ],
         "demos": [
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 1278
+          "line": 1396
         }
       },
       "status": "unverified",
@@ -6170,7 +6152,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 80
+          "line": 86
         }
       },
       "status": "unverified",
@@ -6182,10 +6164,7 @@
       "kind": "static-member",
       "name": "variants",
       "owner": "ZidanForm",
-      "source": {
-        "file": "zidan-form.js",
-        "line": 7281
-      },
+      "source": null,
       "declaration": {
         "file": "zidan-form.d.ts",
         "symbol": "ZidanForm.variants"
@@ -6195,7 +6174,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 114
+          "line": 120
         }
       },
       "status": "unverified",
@@ -6217,7 +6196,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 265
+          "line": 297
         }
       },
       "status": "unverified",

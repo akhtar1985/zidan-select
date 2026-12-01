@@ -4,7 +4,7 @@
     "name": "zidan-select",
     "version": "2.6.0"
   },
-  "sourceHash": "872993a4ec3a11fbf0165fce5b7c14e11c7f3db0700b73cb8d9c036fc6f0c07d",
+  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
   "css": [
     {
       "id": "ZS-CSS-CLASS-zs-arrow",
@@ -35,7 +35,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 995
+          "line": 1113
         }
       },
       "status": "unverified",
@@ -313,7 +313,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1015
+          "line": 1133
         }
       },
       "status": "unverified",
@@ -448,7 +448,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1015
+          "line": 1133
         }
       },
       "status": "unverified",
@@ -468,7 +468,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1310
+          "line": 1428
         }
       },
       "status": "unverified",
@@ -513,7 +513,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1015
+          "line": 1133
         }
       },
       "status": "unverified",
@@ -728,7 +728,9 @@
       "name": "zs-file-icon",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -742,7 +744,9 @@
       "name": "zs-file-icon-svg",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -984,6 +988,25 @@
       "verifiedBy": null
     },
     {
+      "id": "ZS-CSS-CLASS-zs-font-icon",
+      "component": "all",
+      "kind": "style-class",
+      "name": "zs-font-icon",
+      "source": null,
+      "references": {
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
+        "demos": [],
+        "docs": {
+          "file": "README.md",
+          "line": 798
+        }
+      },
+      "status": "unverified",
+      "verifiedBy": null
+    },
+    {
       "id": "ZS-CSS-CLASS-zs-form-grid",
       "component": "all",
       "kind": "style-class",
@@ -996,7 +1019,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1008
+          "line": 1126
         }
       },
       "status": "unverified",
@@ -1015,7 +1038,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1008
+          "line": 1126
         }
       },
       "status": "unverified",
@@ -1034,7 +1057,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 946
+          "line": 972
         }
       },
       "status": "unverified",
@@ -1053,7 +1076,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 946
+          "line": 972
         }
       },
       "status": "unverified",
@@ -1067,6 +1090,7 @@
       "source": null,
       "references": {
         "tests": [
+          "scripts/dom/run.mjs",
           "scripts/test.mjs"
         ],
         "demos": [
@@ -1117,7 +1141,9 @@
       "name": "zs-input-icon",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/dom/run.mjs"
+        ],
         "demos": [
           "lab.js"
         ],
@@ -1317,7 +1343,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 911
+          "line": 937
         }
       },
       "status": "unverified",
@@ -1369,7 +1395,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1043
+          "line": 1161
         }
       },
       "status": "unverified",
@@ -1808,7 +1834,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 743
+          "line": 861
         }
       },
       "status": "unverified",
@@ -1873,7 +1899,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 404
+          "line": 430
         }
       },
       "status": "unverified",
@@ -1908,7 +1934,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 403
+          "line": 429
         }
       },
       "status": "unverified",
@@ -1943,7 +1969,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 403
+          "line": 429
         }
       },
       "status": "unverified",
@@ -1990,7 +2016,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 743
+          "line": 861
         }
       },
       "status": "unverified",
@@ -2009,7 +2035,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 743
+          "line": 861
         }
       },
       "status": "unverified",
@@ -2029,7 +2055,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 743
+          "line": 861
         }
       },
       "status": "unverified",
@@ -2078,7 +2104,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 743
+          "line": 861
         }
       },
       "status": "unverified",
@@ -2533,7 +2559,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1064
+          "line": 1182
         }
       },
       "status": "unverified",
@@ -2593,7 +2619,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1064
+          "line": 1182
         }
       },
       "status": "unverified",
@@ -2697,7 +2723,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 995
+          "line": 1113
         }
       },
       "status": "unverified",
@@ -2717,7 +2743,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 996
+          "line": 1114
         }
       },
       "status": "unverified",
@@ -3106,7 +3132,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 993
+          "line": 1111
         }
       },
       "status": "unverified",
@@ -3345,7 +3371,7 @@
         "demos": [],
         "docs": {
           "file": "docs/options.md",
-          "line": 911
+          "line": 937
         }
       },
       "status": "unverified",
@@ -3668,7 +3694,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 991
+          "line": 1109
         }
       },
       "status": "unverified",
@@ -3710,7 +3736,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 992
+          "line": 1110
         }
       },
       "status": "unverified",
@@ -3792,7 +3818,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 994
+          "line": 1112
         }
       },
       "status": "unverified",
@@ -3836,7 +3862,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1318
+          "line": 1436
         }
       },
       "status": "unverified",

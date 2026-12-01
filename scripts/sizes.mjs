@@ -25,7 +25,16 @@ const BASE = [
     theme: 'dist/select/plugin-select-theme.css', themeMin: 'dist/select/plugin-select-theme.min.css' },
   { id: 'file', label: 'File-only', title: 'File-only', raw: 'dist/file/zidan-file.js', min: 'dist/file/zidan-file.min.js',
     core: 'dist/file/plugin-file-core.css', coreMin: 'dist/file/plugin-file-core.min.css',
-    theme: 'dist/file/plugin-file-theme.css', themeMin: 'dist/file/plugin-file-theme.min.css' }
+    theme: 'dist/file/plugin-file-theme.css', themeMin: 'dist/file/plugin-file-theme.min.css' },
+  { id: 'checkbox', label: 'Checkbox-only', title: 'Checkbox-only', raw: 'dist/checkbox/zidan-checkbox.js', min: 'dist/checkbox/zidan-checkbox.min.js',
+    core: 'dist/checkbox/plugin-checkbox-core.css', coreMin: 'dist/checkbox/plugin-checkbox-core.min.css',
+    theme: 'dist/checkbox/plugin-checkbox-theme.css', themeMin: 'dist/checkbox/plugin-checkbox-theme.min.css', pages: false },
+  { id: 'radio', label: 'Radio-only', title: 'Radio-only', raw: 'dist/radio/zidan-radio.js', min: 'dist/radio/zidan-radio.min.js',
+    core: 'dist/radio/plugin-radio-core.css', coreMin: 'dist/radio/plugin-radio-core.min.css',
+    theme: 'dist/radio/plugin-radio-theme.css', themeMin: 'dist/radio/plugin-radio-theme.min.css', pages: false },
+  { id: 'text', label: 'Text-only', title: 'Text-only', raw: 'dist/text/zidan-text.js', min: 'dist/text/zidan-text.min.js',
+    core: 'dist/text/plugin-text-core.css', coreMin: 'dist/text/plugin-text-core.min.css',
+    theme: 'dist/text/plugin-text-theme.css', themeMin: 'dist/text/plugin-text-theme.min.css', pages: false }
 ];
 
 const builds = BASE.map((b) => ({
@@ -61,6 +70,7 @@ docs.set('docs/build.md', out);
 
 let index = read('index.html');
 for (const b of builds) {
+  if (b.pages === false) continue;
   const card = new RegExp('<h3>' + b.title + ' <span class="build-size">≈\\d+ kB · ≈\\d+ kB min</span></h3>');
   index = must(b.title + ' card', index, card, () => '<h3>' + b.title + ' <span class="build-size">≈' + b.rawKb + ' kB · ≈' + b.minKb + ' kB min</span></h3>');
   const pick = new RegExp('(href="#build-' + b.id + '"[\\s\\S]*?<em>)≈\\d+ kB JS · ≈\\d+ kB minified(</em>)');
@@ -70,6 +80,7 @@ docs.set('index.html', index);
 
 let advanced = read('advanced.html');
 for (const b of builds) {
+  if (b.pages === false) continue;
   const re = new RegExp('(<code>' + b.raw + '</code><br>)\\d+ kB raw · \\d+ kB min');
   advanced = must(b.raw + ' row', advanced, re, (match, before) => before + b.rawKb + ' kB raw · ' + b.minKb + ' kB min');
   const cssRe = new RegExp('(<code>' + escapeRe(basename(b.core)) + '</code> )\\d+( → )\\d+( kB<br><code>' + escapeRe(basename(b.theme)) + '</code> )\\d+( → )\\d+( kB)');
@@ -90,7 +101,11 @@ for (const b of builds) {
   const cdnRe = new RegExp('^\\| ' + escapeRe(b.label) + ' \\| \\[[^\\]]+\\]\\([^)]*\\) — ≈\\d+ kB \\| \\[[^\\]]+\\]\\([^)]*\\) — ≈\\d+ kB \\+ \\[[^\\]]+\\]\\([^)]*\\) — ≈\\d+ kB \\|$', 'm');
   readmeText = must(b.label + ' README CDN row', readmeText, cdnRe, () => cdnRow);
 
-  const intro = b.id === 'select' ? 'Select / combobox / tags only' : (b.id === 'file' ? 'File upload only' : '');
+  const intro = b.id === 'select' ? 'Select / combobox / tags only'
+    : b.id === 'file' ? 'File upload only'
+    : b.id === 'checkbox' ? 'Checkbox / switch only'
+    : b.id === 'radio' ? 'Radio group only'
+    : b.id === 'text' ? 'Text, phone, date, range and textarea only' : '';
   if (!intro) continue;
   const proseRe = new RegExp('(' + escapeRe(intro) + ' \\(≈)\\d+( kB raw / ≈)\\d+( kB minified JS, ≈)\\d+( → )\\d+( kB core CSS,\\n≈)\\d+( → )\\d+( kB theme CSS\\))');
   readmeText = must(intro + ' README prose', readmeText, proseRe, (match, p1, p2, p3, p4, p5, p6, p7) => p1 + b.rawKb + p2 + b.minKb + p3 + b.coreKb + p4 + b.coreMinKb + p5 + b.themeKb + p6 + b.themeMinKb + p7);

@@ -372,7 +372,7 @@
   function textDefaults(type) {
     return {
       type: type, label: '', placeholder: '', hint: '', theme: 'default', framework: 'none', layout: '',
-      autoIcon: false, icon: '', iconPosition: 'left', iconClickable: false, iconLabel: '',
+      autoIcon: false, fontIcon: '', icon: '', iconPosition: 'left', iconClickable: false, iconLabel: '',
       validationIcon: false, prefix: '', suffix: '', clearable: false, reveal: false,
       counter: '', rows: 4, maxlength: '', minlength: '',
       mask: '', autogrow: false, autogrowMax: '',
@@ -404,11 +404,12 @@
         title: 'Icons & add-ons',
         fields: [
           bool('autoIcon', 'Icon from input type', false, null, true),
-          choice('icon', 'Custom icon', ICON_OPTIONS, '', function (s) { return !s.autoIcon; }),
+          text('fontIcon', 'Font icon classes', ''),
+          choice('icon', 'Custom icon', ICON_OPTIONS, '', function (s) { return !s.autoIcon && !s.fontIcon; }),
           choice('iconPosition', 'Icon position', [['left', 'Left'], ['right', 'Right']], 'left',
-            function (s) { return !!(s.icon || s.autoIcon); }),
-          bool('iconClickable', 'Clickable icon', false, function (s) { return !!(s.icon || s.autoIcon); }, true),
-          text('iconLabel', 'Icon label', '', function (s) { return !!(s.icon || s.autoIcon); }),
+            function (s) { return !!(s.icon || s.autoIcon || s.fontIcon); }),
+          bool('iconClickable', 'Clickable icon', false, function (s) { return !!(s.icon || s.autoIcon || s.fontIcon); }, true),
+          text('iconLabel', 'Icon label', '', function (s) { return !!(s.icon || s.autoIcon || s.fontIcon); }),
           bool('validationIcon', 'Validation icon', false),
           text('prefix', 'Prefix', '', function (s) { return s.type !== 'range'; }),
           text('suffix', 'Suffix', '', function (s) { return s.type !== 'range'; }),
@@ -695,6 +696,10 @@
     return '\n  ' + name + '="' + escapeAttr(value) + '"';
   }
 
+  /* Bare attributes are only read as true by presence-based options.
+     Options parsed through readBoolAttr (autoIcon, validationIcon, autogrow,
+     pickerButton, deselectable, reorderable, editable, clearable,
+     rangeTickLabels) need an explicit value — use attr(name, 'true'). */
   function flag(name, on) {
     return on ? '\n  ' + name : '';
   }
@@ -719,13 +724,13 @@
       attrs += attr('data-zidan-label', s.label);
       if (s.mode !== 'tags') attrs += attr('data-zidan-placeholder', s.placeholder);
       if (s.mode === 'select') attrs += attr('data-zidan-searchable', s.searchable ? 'true' : 'false');
-      if (s.clearable) attrs += flag('data-zidan-clearable', 'true');
+      if (s.clearable) attrs += attr('data-zidan-clearable', 'true');
       if (s.mode === 'tags') {
         attrs += attr('data-zidan-max-tags', s.maxTags);
         attrs += attr('data-zidan-min-tag-length', s.minTagLength);
         attrs += attr('data-zidan-max-tag-length', s.maxTagLength);
-        if (s.reorderable) attrs += flag('data-zidan-reorderable', true);
-        if (s.editable) attrs += flag('data-zidan-editable', true);
+        if (s.reorderable) attrs += attr('data-zidan-reorderable', 'true');
+        if (s.editable) attrs += attr('data-zidan-editable', 'true');
         attrs += attr('data-zidan-allow-free-text', s.allowFreeText ? 'true' : 'false');
       }
       attrs += attr('data-zidan-validation', s.validation);
@@ -816,7 +821,7 @@
       attrs += themeAttrs(s);
       attrs += attr('data-zidan-hint', s.hint);
       attrs += attr('data-zidan-validation', s.validation);
-      if (s.deselectable) attrs += flag('data-zidan-deselectable', true);
+      if (s.deselectable) attrs += attr('data-zidan-deselectable', 'true');
     }
     if (s.disabled) attrs += flag('disabled', true);
     var lines = ['<fieldset' + attrs + '\n>', '  <legend>' + escapeText(s.legend) + '</legend>'];
@@ -850,14 +855,18 @@
       attrs += attr('data-zidan-label', s.label);
       attrs += attr('data-zidan-hint', s.hint);
       attrs += attr('data-zidan-validation', s.validation);
-      if (s.autoIcon) attrs += flag('data-zidan-auto-icon', 'true');
-      if (!s.autoIcon && s.icon) attrs += attr('data-zidan-icon', s.icon);
-      if (s.icon || s.autoIcon) {
+      if (s.fontIcon) {
+        attrs += attr('data-zidan-font-icon', s.fontIcon);
+      } else {
+        if (s.autoIcon) attrs += attr('data-zidan-auto-icon', 'true');
+        if (!s.autoIcon && s.icon) attrs += attr('data-zidan-icon', s.icon);
+      }
+      if (s.icon || s.autoIcon || s.fontIcon) {
         attrs += attr('data-zidan-icon-position', s.iconPosition);
         attrs += attr('data-zidan-icon-clickable', s.iconClickable ? 'true' : '');
         attrs += attr('data-zidan-icon-label', s.iconLabel);
       }
-      if (s.validationIcon) attrs += flag('data-zidan-validation-icon', 'true');
+      if (s.validationIcon) attrs += attr('data-zidan-validation-icon', 'true');
       attrs += attr('data-zidan-prefix', s.prefix);
       attrs += attr('data-zidan-suffix', s.suffix);
       if (s.clearable) attrs += flag('data-zidan-clear', true);
@@ -865,7 +874,7 @@
       attrs += attr('data-zidan-counter', s.counter);
       attrs += attr('data-zidan-mask', s.mask);
       if (s.autogrow) {
-        attrs += flag('data-zidan-autogrow', 'true');
+        attrs += attr('data-zidan-autogrow', 'true');
         attrs += attr('data-zidan-autogrow-max', s.autogrowMax);
       }
       if (type === 'number') {
@@ -895,14 +904,14 @@
         attrs += attr('data-zidan-range-fill', s.rangeFill ? 'true' : 'false');
         attrs += attr('data-zidan-range-minmax', s.rangeMinMax ? 'true' : 'false');
         attrs += attr('data-zidan-range-ticks', s.rangeTicks);
-        if (s.rangeTickLabels) attrs += flag('data-zidan-range-tick-labels', 'true');
+        if (s.rangeTickLabels) attrs += attr('data-zidan-range-tick-labels', 'true');
         attrs += attr('data-zidan-range-min-label', s.rangeMinLabel);
         attrs += attr('data-zidan-range-max-label', s.rangeMaxLabel);
         attrs += attr('data-zidan-range-format', s.rangeFormat);
         attrs += attr('data-zidan-output', '#pg-' + kind + '-output');
       }
       if (isPicker) {
-        if (s.pickerButton) attrs += flag('data-zidan-picker-button', true);
+        if (s.pickerButton) attrs += attr('data-zidan-picker-button', 'true');
         attrs += attr('data-zidan-picker-icon', s.pickerButton ? s.pickerIcon : '');
         if (/^date|datetime/.test(type)) {
           attrs += attr('data-zidan-disable-weekends', s.disableWeekends ? 'true' : '');
@@ -1050,9 +1059,12 @@
       add('layout', s.layout);
       add('label', s.label);
       add('hint', s.hint);
-      if (s.autoIcon) add('autoIcon', true);
-      if (!s.autoIcon && s.icon) add('icon', s.icon);
-      if (s.icon || s.autoIcon) {
+      if (s.fontIcon) add('fontIcon', s.fontIcon);
+      else {
+        if (s.autoIcon) add('autoIcon', true);
+        if (!s.autoIcon && s.icon) add('icon', s.icon);
+      }
+      if (s.icon || s.autoIcon || s.fontIcon) {
         add('iconPosition', s.iconPosition);
         if (s.iconClickable) add('iconClickable', true);
         add('iconLabel', s.iconLabel);

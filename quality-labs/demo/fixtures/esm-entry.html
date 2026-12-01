@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Lab · ESM entry matrix</title>
+  <link rel="stylesheet" href="../../../plugin-core.css">
+  <link rel="stylesheet" href="../../../plugin-theme.css">
+</head>
+<body>
+  <main>
+    <h1>ESM entry matrix fixture</h1>
+    <form id="esm-form" class="zidan-form">
+      <label for="esm-select">Plan</label>
+      <select id="esm-select" name="plan" data-zidan-select>
+        <option value="starter">Starter</option>
+        <option value="pro">Pro</option>
+      </select>
+      <label><input id="esm-checkbox" name="accept" type="checkbox" data-zidan-checkbox> Accept</label>
+      <fieldset id="esm-radio" data-zidan="radio-group">
+        <legend>Choice</legend>
+        <label><input type="radio" name="choice" value="one" checked> One</label>
+        <label><input type="radio" name="choice" value="two"> Two</label>
+      </fieldset>
+      <label for="esm-text">Name</label>
+      <input id="esm-text" name="name" type="text" class="zidan-field">
+      <label for="esm-file">Upload</label>
+      <input id="esm-file" name="upload" type="file" data-zidan-file>
+    </form>
+  </main>
+  <script type="module">
+    const files = {
+      full: '/zidan-form.mjs',
+      select: '/dist/select/zidan-select.mjs',
+      checkbox: '/dist/checkbox/zidan-checkbox.mjs',
+      radio: '/dist/radio/zidan-radio.mjs',
+      text: '/dist/text/zidan-text.mjs',
+      file: '/dist/file/zidan-file.mjs'
+    };
+    const params = new URLSearchParams(location.search);
+    const order = (params.get('order') || params.get('entry') || 'full').split(',').filter(Boolean);
+    const mods = {};
+    try {
+      for (const name of order) {
+        if (!files[name]) throw new Error('unknown entry: ' + name);
+        mods[name] = await import(files[name] + '?lab=' + encodeURIComponent(order.join('-') + '-' + name));
+      }
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      const fieldOwners = order.filter((name) => name !== 'select' && mods[name].ZidanForm && Array.isArray(mods[name].ZidanForm.fields));
+      const fieldArrays = fieldOwners.map((name) => mods[name].ZidanForm.fields);
+      const selectOwners = order.filter((name) => mods[name].ZidanSelect);
+      const selectClasses = selectOwners.map((name) => mods[name].ZidanSelect);
+      const first = mods[order[0]];
+      const globalNames = [
+        'ZidanForm', 'ZidanSelect', 'zidanSelect', 'initZidanSelects',
+        'ZidanCheckbox', 'ZidanRadioGroup', 'ZidanFileUpload', 'ZidanTextField',
+        'zidanField', 'initZidanForms', 'registerZidanIcon', 'formatPhone',
+        'detectPhoneCountry', 'downscaleImage'
+      ];
+      window.__esm = {
+        order,
+        exports: Object.fromEntries(order.map((name) => [name, Object.keys(mods[name]).sort()])),
+        defaults: Object.fromEntries(order.map((name) => [name, mods[name].default === mods[name].ZidanForm])),
+        globals: Object.fromEntries(globalNames.map((name) => [name, typeof window[name]])),
+        globalApi: !!(window.ZidanForm && window.ZidanForm.api),
+        globalIsFirst: window.ZidanForm === first.ZidanForm,
+        selectClassShared: selectClasses.length > 1 ? selectClasses.every((value) => value === selectClasses[0]) : null,
+        selectInstances: selectClasses.length ? selectClasses[0].instances.length : null,
+        selectInstancesBy: Object.fromEntries(selectOwners.map((name) => [name, mods[name].ZidanSelect.instances.length])),
+        fieldsShared: fieldArrays.length > 1 ? fieldArrays.every((value) => value === fieldArrays[0]) : null,
+        fieldsTotal: Array.from(new Set(fieldArrays)).reduce((sum, value) => sum + value.length, 0),
+        fieldsBy: Object.fromEntries(fieldOwners.map((name) => [name, mods[name].ZidanForm.fields.length])),
+        enhanced: {
+          select: !!document.querySelector('#esm-select').__zidanSelect,
+          checkbox: !!document.querySelector('#esm-checkbox').__zidanField,
+          radio: !!document.querySelector('#esm-radio').__zidanField,
+          text: !!document.querySelector('#esm-text').__zidanField,
+          file: !!document.querySelector('#esm-file').__zidanField
+        },
+        roots: document.querySelectorAll('.zs-root').length
+      };
+    } catch (error) {
+      window.__esm = { order, error: (error && error.stack) || String(error) };
+    }
+  </script>
+</body>
+</html>

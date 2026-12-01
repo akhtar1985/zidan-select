@@ -32,6 +32,65 @@ const PAGES = [
   ['docs-wordpress', 'docs/html-and-wordpress.html']
 ];
 
+const ESM_FIXTURE = 'quality-labs/demo/fixtures/esm-entry.html';
+const ESM_ENTRIES = [
+  {
+    id: 'full',
+    exports: ['ZidanCheckbox', 'ZidanFileUpload', 'ZidanForm', 'ZidanRadioGroup', 'ZidanSelect', 'ZidanTextField', 'default', 'detectPhoneCountry', 'downscaleImage', 'formatPhone', 'initZidanForms', 'initZidanSelects', 'registerIcon', 'zidanField', 'zidanSelect'],
+    globals: ['ZidanForm', 'ZidanSelect', 'zidanSelect', 'initZidanSelects', 'zidanField', 'initZidanForms', 'registerZidanIcon'],
+    enhanced: { select: true, checkbox: true, radio: true, text: true, file: true },
+    selectInstances: 1,
+    fieldsAtLeast: 4
+  },
+  {
+    id: 'select',
+    exports: ['ZidanForm', 'ZidanSelect', 'default', 'initZidanSelects', 'registerIcon', 'zidanSelect'],
+    globals: ['ZidanForm', 'ZidanSelect', 'zidanSelect', 'initZidanSelects', 'registerZidanIcon'],
+    enhanced: { select: true, checkbox: false, radio: false, text: false, file: false },
+    selectInstances: 1,
+    fieldsAtLeast: null
+  },
+  {
+    id: 'checkbox',
+    exports: ['ZidanCheckbox', 'ZidanForm', 'default', 'initZidanForms', 'registerIcon', 'zidanField'],
+    globals: ['ZidanForm', 'ZidanCheckbox', 'zidanField', 'initZidanForms', 'registerZidanIcon'],
+    enhanced: { select: false, checkbox: true, radio: false, text: false, file: false },
+    selectInstances: null,
+    fieldsAtLeast: 1
+  },
+  {
+    id: 'radio',
+    exports: ['ZidanForm', 'ZidanRadioGroup', 'default', 'initZidanForms', 'registerIcon', 'zidanField'],
+    globals: ['ZidanForm', 'ZidanRadioGroup', 'zidanField', 'initZidanForms', 'registerZidanIcon'],
+    enhanced: { select: false, checkbox: false, radio: true, text: false, file: false },
+    selectInstances: null,
+    fieldsAtLeast: 1
+  },
+  {
+    id: 'text',
+    exports: ['ZidanForm', 'ZidanTextField', 'default', 'detectPhoneCountry', 'formatPhone', 'initZidanForms', 'registerIcon', 'zidanField'],
+    globals: ['ZidanForm', 'ZidanTextField', 'zidanField', 'initZidanForms', 'registerZidanIcon', 'formatPhone', 'detectPhoneCountry'],
+    enhanced: { select: false, checkbox: false, radio: false, text: true, file: false },
+    selectInstances: null,
+    fieldsAtLeast: 1
+  },
+  {
+    id: 'file',
+    exports: ['ZidanFileUpload', 'ZidanForm', 'default', 'downscaleImage', 'initZidanForms', 'registerIcon', 'zidanField'],
+    globals: ['ZidanForm', 'ZidanFileUpload', 'zidanField', 'initZidanForms', 'registerZidanIcon', 'downscaleImage'],
+    enhanced: { select: false, checkbox: false, radio: false, text: false, file: true },
+    selectInstances: null,
+    fieldsAtLeast: 1
+  }
+];
+const ESM_ORDERS = [
+  { id: 'select-full', order: ['select', 'full'], enhanced: ['select', 'checkbox', 'radio', 'text', 'file'], selectTotal: 1, fieldsTotal: 4, roots: 1 },
+  { id: 'full-select', order: ['full', 'select'], enhanced: ['select', 'checkbox', 'radio', 'text', 'file'], selectTotal: 1, fieldsTotal: 4, roots: 1 },
+  { id: 'checkbox-file', order: ['checkbox', 'file'], enhanced: ['checkbox', 'file'], selectTotal: null, fieldsTotal: 2, roots: 0 },
+  { id: 'file-checkbox', order: ['file', 'checkbox'], enhanced: ['checkbox', 'file'], selectTotal: null, fieldsTotal: 2, roots: 0 },
+  { id: 'full-checkbox', order: ['full', 'checkbox'], enhanced: ['select', 'checkbox', 'radio', 'text', 'file'], selectTotal: 1, fieldsTotal: 4, roots: 1 }
+];
+
 const runData = createRun('demo', {
   options: { chrome: !!process.env.CHROME_PATH },
   limitations: [
@@ -116,6 +175,60 @@ try {
         add(makeCheck('ZS-DEMO-' + id.toUpperCase(), 'Load ' + file, 'FAIL', { evidence: error.stack || error.message }));
         try { await browser.screenshot(path.join(screenshotDir, id + '-error.png')); } catch (shotError) { /* ignore */ }
         pageResults.push({ id, file, loaded: false, error: error.message });
+      }
+    }
+
+    /* ---------- ESM entry matrix ---------- */
+    for (const entry of ESM_ENTRIES) {
+      const started = Date.now();
+      try {
+        await browser.navigate(server.url + ESM_FIXTURE + '?entry=' + entry.id);
+        const result = await browser.evaluate('window.__esm || null');
+        const classified = classify(browser.diagnostics, server.url);
+        const localErrors = classified.exceptions.length + classified.consoleErrors.length + classified.localRequests.length + classified.localHttp.length;
+        const keys = result && result.exports && result.exports[entry.id] ? result.exports[entry.id] : [];
+        const keysOk = JSON.stringify(keys) === JSON.stringify(entry.exports);
+        const defaultsOk = !!result && Object.values(result.defaults).every(Boolean);
+        const globalsOk = !!result && entry.globals.every((name) => result.globals[name] !== 'undefined');
+        const enhancedOk = !!result && Object.entries(entry.enhanced).every(([name, expected]) => result.enhanced[name] === expected);
+        const selectOk = entry.selectInstances == null || (!!result && result.selectInstances === entry.selectInstances);
+        const fieldsOk = entry.fieldsAtLeast == null || (!!result && result.fieldsBy[entry.id] >= entry.fieldsAtLeast);
+        const passed = !!result && !result.error && keysOk && defaultsOk && globalsOk && enhancedOk && selectOk && fieldsOk && localErrors === 0;
+        add(makeCheck('ZS-ESM-ENTRY-' + entry.id.toUpperCase(), 'Real browser imports the ' + entry.id + ' ESM entry with only its own API', passed ? 'PASS' : 'FAIL', {
+          durationMs: Date.now() - started,
+          evidence: (result && result.error ? result.error + ' · ' : '') + JSON.stringify({ keys, defaultsOk, globalsOk, enhanced: result && result.enhanced, selectInstances: result && result.selectInstances, fieldsBy: result && result.fieldsBy, localErrors }) + ' · ' + diagnosticsText(classified)
+        }));
+        if (!passed) await browser.screenshot(path.join(screenshotDir, 'esm-entry-' + entry.id + '.png'));
+      } catch (error) {
+        add(makeCheck('ZS-ESM-ENTRY-' + entry.id.toUpperCase(), 'Real browser imports the ' + entry.id + ' ESM entry with only its own API', 'FAIL', { evidence: error.stack || error.message }));
+        try { await browser.screenshot(path.join(screenshotDir, 'esm-entry-' + entry.id + '-error.png')); } catch (shotError) { /* ignore */ }
+      }
+    }
+
+    for (const scenario of ESM_ORDERS) {
+      const started = Date.now();
+      try {
+        await browser.navigate(server.url + ESM_FIXTURE + '?order=' + scenario.order.join(','));
+        const result = await browser.evaluate('window.__esm || null');
+        const classified = classify(browser.diagnostics, server.url);
+        const localErrors = classified.exceptions.length + classified.consoleErrors.length + classified.localRequests.length + classified.localHttp.length;
+        const enhancedOk = !!result && ['select', 'checkbox', 'radio', 'text', 'file'].every((name) => result.enhanced[name] === scenario.enhanced.includes(name));
+        const selectCounts = result && result.selectInstancesBy ? Object.values(result.selectInstancesBy) : [];
+        const selectTotal = selectCounts.reduce((sum, count) => sum + count, 0);
+        const selectTotalOk = scenario.selectTotal == null ? selectCounts.length === 0 : selectTotal === scenario.selectTotal;
+        const fieldsTotalOk = !!result && result.fieldsTotal === scenario.fieldsTotal;
+        const rootsOk = !!result && result.roots === scenario.roots;
+        const defaultsOk = !!result && Object.values(result.defaults).every(Boolean);
+        const globalsOk = !!result && result.globalIsFirst === true && result.globalApi === true;
+        const passed = !!result && !result.error && enhancedOk && selectTotalOk && fieldsTotalOk && rootsOk && defaultsOk && globalsOk && localErrors === 0;
+        add(makeCheck('ZS-ESM-ORDER-' + scenario.id.toUpperCase(), 'Import order ' + scenario.order.join(' then ') + ' does not double-enhance controls and keeps the first global facade', passed ? 'PASS' : 'FAIL', {
+          durationMs: Date.now() - started,
+          evidence: (result && result.error ? result.error + ' · ' : '') + JSON.stringify({ order: result && result.order, enhanced: result && result.enhanced, selectInstancesBy: result && result.selectInstancesBy, selectTotal, fieldsTotal: result && result.fieldsTotal, roots: result && result.roots, globalIsFirst: result && result.globalIsFirst, globalApi: result && result.globalApi, localErrors }) + ' · ' + diagnosticsText(classified)
+        }));
+        if (!passed) await browser.screenshot(path.join(screenshotDir, 'esm-order-' + scenario.id + '.png'));
+      } catch (error) {
+        add(makeCheck('ZS-ESM-ORDER-' + scenario.id.toUpperCase(), 'Import order ' + scenario.order.join(' then ') + ' does not double-enhance controls and keeps the first global facade', 'FAIL', { evidence: error.stack || error.message }));
+        try { await browser.screenshot(path.join(screenshotDir, 'esm-order-' + scenario.id + '-error.png')); } catch (shotError) { /* ignore */ }
       }
     }
 

@@ -1,15 +1,16 @@
 # Build & publish
 
-The repository is deliberately tool-free: `zidan-form.js` is already a UMD-compatible classic
-script, `zidan-form.mjs` is its ESM wrapper, and the CSS is shipped as authored. There is no
-bundler step between source and browser.
+The repository ships no runtime dependency. The full classic script `zidan-form.js`, the static
+ES module `zidan-form.mjs`, every subset and the phone helpers are all bundled from the ESM graph
+under `src/`; the CSS is shipped as authored. esbuild is the only build dependency, so run
+`npm ci` before `npm run build`.
 
 ## Layout
 
 ```
 zidan-select/
-├─ zidan-form.js        # all controls, classic script (UMD-ish)
-├─ zidan-form.mjs       # ESM wrapper re-exporting the same API
+├─ zidan-form.js        # all controls, generated classic script
+├─ zidan-form.mjs       # all controls, generated static ES module
 ├─ plugin-core.css      # structure only
 ├─ plugin-theme.css     # tokens, presets, layouts, framework adapters
 ├─ index.html           # tabbed demo + theme showcase
@@ -24,7 +25,7 @@ zidan-select/
 ├─ package.json         # npm metadata + scripts
 ├─ scripts/
 │  ├─ serve.mjs         # dependency-free dev server (port 4173)
-│  ├─ build.mjs         # assembles dist/ and the select/file subset bundles
+│  ├─ build.mjs         # bundles the full and subset entries, then assembles dist/
 │  ├─ test.mjs          # syntax / split-CSS / API checks
 │  ├─ pack-check.mjs    # packs the tarball and proves every export resolves
 │  └─ release.mjs       # one-command version bump, changelog roll, commit and tag
@@ -39,7 +40,10 @@ zidan-select/
 
 **You do not have to load everything.** If the page only needs one control, load only that
 build; the complete form bundle is only for forms that enhance several inputs at once. A subset
-is a standalone build, not an add-on, so never load it together with the full bundle.
+is a standalone build, not an add-on, so never load it together with the full bundle. Every
+classic or ESM entry is a self-contained bundle with its own runtime and registries; loading two
+entries on one page is additive rather than deduplicated, and the first entry owns the global
+`window.ZidanForm` facade. Use one entry per page.
 
 | If the page only needs… | Load |
 | --- | --- |
@@ -48,7 +52,7 @@ is a standalone build, not an add-on, so never load it together with the full bu
 | Every input at once | `zidan-form.js` plus `plugin-core.css` and `plugin-theme.css`; one `initZidanForms()` call enhances text fields, selects, file uploads, checkboxes and radios together. |
 
 Snippets and ESM variants for each row are under
-[Select-only and file-only builds](#select-only-and-file-only-builds); the demo shows all three
+[Select-only, file-only, checkbox-only, radio-only and text-only builds](#select-only-file-only-checkbox-only-radio-only-and-text-only-builds); the demo shows subset builds
 side by side at the [builds section](https://akhtar1985.github.io/zidan-select/#builds).
 
 ## Scripts
@@ -56,12 +60,12 @@ side by side at the [builds section](https://akhtar1985.github.io/zidan-select/#
 | Command | Effect |
 | --- | --- |
 | `npm run dev` | Serves the repo at <http://localhost:4173> (`PORT=8080 npm run dev`). No dependency needed. |
-| `npm test` | `node --check` on every script (shared with `npm run lint`), asserts `plugin-core.css` has no colour literals, checks all presets/adapters, the exported API, and that the documented asset sizes match `dist/`. |
+| `npm test` | `node --check` on every script (shared with `npm run lint`), asserts `plugin-core.css` has no colour literals, checks all presets/adapters, the exported API and that the documented asset sizes match `dist/`. |
 | `npm run lint` | Syntax-checks every first-party `.js`/`.mjs` file (root, `scripts/`, `quality-labs/`) through `scripts/lint.mjs`; `npm test` imports the same list. |
-| `npm run build` | Cleans `dist/`, copies the core/theme CSS, generates the select-only and file-only bundles, and minifies **if** esbuild is installed. The full JS entry stays at the package root, so the package never ships the same file twice. |
-| `npm install` | Runs `prepare`, so a git install (`npm i user/repo`) builds `dist/` and its `./select` and `./file` subpaths resolve. Minified subpaths need esbuild, which the tarball already contains. |
+| `npm run build` | Cleans `dist/`, copies the core/theme CSS, generates the full classic/ESM entries, the five subset bundles and the standalone phone module from `src/`, then minifies every JS/CSS output with esbuild. Requires `npm ci` first. |
+| `npm install` | Runs `prepare`, so a git install (`npm i user/repo`) builds `dist/` from source and its `./select`, `./file`, `./checkbox`, `./radio` and `./text` subpaths resolve. The published tarball ships those outputs prebuilt. |
 | `npm run sizes` | Rewrites the byte sizes quoted in `docs/build.md`, `README.md`, `index.html` and `advanced.html` from the built files. Run it after `npm run build`; `npm test` fails when they drift. |
-| `npm run pack:check` | Packs the tarball, unpacks it into a temporary consumer, resolves every `exports` subpath for CJS and ESM, compiles the shipped declarations under bundler and node16 resolution, and rebuilds `dist/` from a copy with no `node_modules`. `package.yml` runs it on every pull request. |
+| `npm run pack:check` | Packs the tarball, unpacks it into a temporary consumer, resolves every `exports` subpath for CJS and ESM, and compiles the shipped declarations under bundler and node16 resolution. `package.yml` runs it on every pull request. |
 | `npm run release -- patch` | Bumps every version site, rolls `CHANGELOG.md`, runs the checks, commits and tags `vX.Y.Z`. |
 
 There is no watch task: the JS and CSS are the distributables, so edit and reload. `npm run
@@ -91,8 +95,8 @@ npm i -D esbuild
 npm run build
 ```
 
-Without esbuild the build still succeeds and prints that minification was skipped. Add
-`dist/` to `.gitignore`; it is regenerated at publish time.
+`npm run build` fails with an actionable message when esbuild is missing; it never falls back to a
+prebuilt monolith. Add `dist/` to `.gitignore`; it is regenerated at publish time.
 
 ### Minified files
 
@@ -100,53 +104,108 @@ Without esbuild the build still succeeds and prints that minification was skippe
 
 | Build | JavaScript | Core CSS | Theme CSS |
 | --- | --- | --- | --- |
-| Full | `/dist/zidan-form.min.js` — ≈173 kB | `/dist/plugin-core.min.css` — ≈33 kB | `/dist/plugin-theme.min.css` — ≈44 kB |
-| Select-only | `/dist/select/zidan-select.min.js` — ≈87 kB | `/dist/select/plugin-select-core.min.css` — ≈10 kB | `/dist/select/plugin-select-theme.min.css` — ≈29 kB |
-| File-only | `/dist/file/zidan-file.min.js` — ≈71 kB | `/dist/file/plugin-file-core.min.css` — ≈7 kB | `/dist/file/plugin-file-theme.min.css` — ≈34 kB |
+| Full | `/dist/zidan-form.min.js` — ≈174 kB | `/dist/plugin-core.min.css` — ≈33 kB | `/dist/plugin-theme.min.css` — ≈44 kB |
+| Select-only | `/dist/select/zidan-select.min.js` — ≈77 kB | `/dist/select/plugin-select-core.min.css` — ≈10 kB | `/dist/select/plugin-select-theme.min.css` — ≈29 kB |
+| File-only | `/dist/file/zidan-file.min.js` — ≈65 kB | `/dist/file/plugin-file-core.min.css` — ≈7 kB | `/dist/file/plugin-file-theme.min.css` — ≈34 kB |
+| Checkbox-only | `/dist/checkbox/zidan-checkbox.min.js` — ≈33 kB | `/dist/checkbox/plugin-checkbox-core.min.css` — ≈9 kB | `/dist/checkbox/plugin-checkbox-theme.min.css` — ≈31 kB |
+| Radio-only | `/dist/radio/zidan-radio.min.js` — ≈33 kB | `/dist/radio/plugin-radio-core.min.css` — ≈5 kB | `/dist/radio/plugin-radio-theme.min.css` — ≈31 kB |
+| Text-only | `/dist/text/zidan-text.min.js` — ≈65 kB | `/dist/text/plugin-text-core.min.css` — ≈13 kB | `/dist/text/plugin-text-theme.min.css` — ≈31 kB |
 
 Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.0` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
 Use these package files rather than relying on a CDN's auto-minification.
 Check the three you use with `curl -I` before changing a version, then update the URLs in the
 README, the demo build cards and the playground in the same commit.
 
-## Select-only and file-only builds
+## Select-only, file-only, checkbox-only, radio-only and text-only builds
 
-`scripts/build.mjs` slices the single source into two smaller distributables. The sections in
-`zidan-form.js`, `plugin-core.css` and `plugin-theme.css` are marked with
-`/* @zidan-build:name */` comments; the builder keeps only the sections each variant needs and
-writes the matching ESM wrapper. Edit the shared files, never the generated outputs.
+`scripts/build.mjs` produces five smaller distributables. All five are bundled from the real ESM
+module graph under `src/`; the CSS is assembled from the shared marker sections in
+`plugin-core.css` and `plugin-theme.css`. Edit the shared files, never the generated outputs.
 
 | Build | JS | ESM | Core CSS | Theme CSS | Contains |
 | --- | --- | --- | --- | --- | --- |
 | Select | `dist/select/zidan-select.js` | `.mjs` | `plugin-select-core.css` | `plugin-select-theme.css` | Select, combobox, tags; icons, layouts, scrollbars |
 | File | `dist/file/zidan-file.js` | `.mjs` | `plugin-file-core.css` | `plugin-file-theme.css` | File upload variants, previews, progress, validation |
+| Checkbox | `dist/checkbox/zidan-checkbox.js` | `.mjs` | `plugin-checkbox-core.css` | `plugin-checkbox-theme.css` | Checkbox and switch variants, validation, field layouts |
+| Radio | `dist/radio/zidan-radio.js` | `.mjs` | `plugin-radio-core.css` | `plugin-radio-theme.css` | Radio group variants, validation, field layouts |
+| Text | `dist/text/zidan-text.js` | `.mjs` | `plugin-text-core.css` | `plugin-text-theme.css` | Text, number, phone, date, range and textarea, icons, masks, steps |
 
-Both theme stylesheets keep the token set, the five preset themes (`default`, `modern`,
+All five theme stylesheets keep the token set, the five preset themes (`default`, `modern`,
 `minimal`, `dark`, `glass`), the field layouts and the Bootstrap, Tailwind, Bulma and Foundation
 adapters, so `data-zidan-theme`, `data-zidan-layout` and `data-zidan-framework` behave the same
 as in the full build.
+
+### Modular source
+
+Both full entries, all five subset distributions and the standalone phone module are generated
+from real modules:
+
+- `src/core/shared.mjs` — DOM, icon, validation and theme helpers
+- `src/core/registry.mjs` — the live field registry shared by controls and `ZidanForm`
+- `src/core/fields.mjs` — `ZidanFieldBase`, variants and field constants
+- `src/core/phone.mjs` — phone formatting and country detection
+- `src/controls/select.mjs`, `src/controls/checkbox.mjs`, `src/controls/radio.mjs`,
+  `src/controls/text.mjs`, `src/controls/file.mjs` — the controls
+- `src/runtime/field-runtime.mjs` — the shared form facade, serialization, validation and lifecycle
+- `src/runtime/select-core.mjs` — select factory, auto-init helpers and `ZidanSelect` statics
+- `src/runtime/select-runtime.mjs` — the select-only facade
+- `src/runtime/full-runtime.mjs` — the full facade, all five controls and combined auto-init
+- `src/runtime/checkbox-runtime.mjs`, `src/runtime/radio-runtime.mjs`,
+  `src/runtime/text-runtime.mjs`, `src/runtime/file-runtime.mjs` — field control adapters
+- `src/entries/*-classic.mjs` — classic/CJS entries
+- `src/entries/*-esm.mjs` — static ESM entries (default export stays `ZidanForm`)
+- `src/entries/phone-classic.mjs`, `src/entries/phone-esm.mjs` — the standalone phone entries
+
+Each entry imports only its own control; the phone entries import only `src/core/phone.mjs`.
+esbuild writes both outputs from that graph: `dist/{select,checkbox,radio,text,file}/*.js` as
+classic IIFE bundles, and the matching `.mjs` files as real static ES modules. The `.mjs` files
+no longer import or wrap the classic script; they export the API directly and contain no sibling
+control constructors. The build requires esbuild; no source fallback exists.
+
+`src/entries/full-classic.mjs` and `src/entries/full-esm.mjs` compose select plus every field
+control. They write `zidan-form.js` and `zidan-form.mjs` at the package root. The classic output
+is a single self-contained file, so the `<script>` and CommonJS paths still need no module loader.
+
+### Pure and auto-init entries
+
+`zidan-select` keeps the classic drop-in behaviour: importing it scans and enhances matching
+controls. `zidan-select/pure` exports the same API but suppresses that first scan, for SSR,
+tests and apps that call `initZidanForms()` themselves. Both entries use the same runtime and
+the same TypeScript declarations; only the initial DOM scan differs.
+
+### Standalone phone utilities
+
+`dist/phone/` is a separate ES module and CommonJS module, exposed as `zidan-select/phone`. It
+is bundled from `src/core/phone.mjs` and contains `formatPhone()` and `detectPhoneCountry()` only,
+imports no form runtime, and needs no stylesheet. Importing it does not register `window.ZidanForm`
+or scan the document.
 
 Measured current source sizes, including Unreleased fixes (1 kB = 1,024 bytes; readable → minified).
 Regenerate them with `npm run build` followed by `npm run sizes`; `npm test` fails when they drift:
 
 | Build | JavaScript | Core CSS | Theme CSS |
 | --- | --- | --- | --- |
-| Full | 310,366 B (≈303 kB) → 177,082 B (≈173 kB) | 44,449 B (≈43 kB) → 33,969 B (≈33 kB) | 53,325 B (≈52 kB) → 44,803 B (≈44 kB) |
-| Select-only | 156,291 B (≈153 kB) → 89,414 B (≈87 kB) | 13,441 B (≈13 kB) → 10,199 B (≈10 kB) | 34,793 B (≈34 kB) → 29,397 B (≈29 kB) |
-| File-only | 125,206 B (≈122 kB) → 72,524 B (≈71 kB) | 10,512 B (≈10 kB) → 7,434 B (≈7 kB) | 40,492 B (≈40 kB) → 34,719 B (≈34 kB) |
+| Full | 299,781 B (≈293 kB) → 178,483 B (≈174 kB) | 44,793 B (≈44 kB) → 34,193 B (≈33 kB) | 53,325 B (≈52 kB) → 44,803 B (≈44 kB) |
+| Select-only | 128,112 B (≈125 kB) → 78,918 B (≈77 kB) | 13,441 B (≈13 kB) → 10,199 B (≈10 kB) | 34,793 B (≈34 kB) → 29,397 B (≈29 kB) |
+| File-only | 111,552 B (≈109 kB) → 66,759 B (≈65 kB) | 10,512 B (≈10 kB) → 7,434 B (≈7 kB) | 40,492 B (≈40 kB) → 34,719 B (≈34 kB) |
+| Checkbox-only | 55,541 B (≈54 kB) → 33,592 B (≈33 kB) | 11,763 B (≈11 kB) → 8,770 B (≈9 kB) | 37,235 B (≈36 kB) → 31,831 B (≈31 kB) |
+| Radio-only | 56,606 B (≈55 kB) → 34,187 B (≈33 kB) | 7,655 B (≈7 kB) → 5,186 B (≈5 kB) | 37,223 B (≈36 kB) → 31,819 B (≈31 kB) |
+| Text-only | 114,577 B (≈112 kB) → 66,697 B (≈65 kB) | 18,939 B (≈18 kB) → 13,816 B (≈13 kB) | 37,219 B (≈36 kB) → 31,815 B (≈31 kB) |
 
 A page should load **one** flavour: a subset **or** the full build. The `__zidanFormGuard`
 check keeps the first initialised copy, so loading two flavours together does not merge their
-APIs — use the full build when a page needs both select and file upload.
+APIs — use the full build when a page needs controls from more than one subset.
 
-Declarative init comes along in both subsets because the marker scan and the factory live in the
-shared/factory sections every variant keeps. `class="zidan-select"`, `data-zidan-options` JSON
-and `window.ZIDAN_FORM_CONFIG` targets all work without a JS call; a `zidan-form` scope enhances
-every select in the select bundle and every file input in the file bundle. The select-only bundle
+Declarative init comes along in every build. `src/runtime/select-core.mjs` keeps the select scan,
+explicit targets and form-scope behavior for select-only; `src/runtime/full-runtime.mjs` combines
+that with field init; the field variants get the same behavior from
+`src/runtime/field-runtime.mjs`. `class="zidan-select"`, `data-zidan-options` JSON and
+`window.ZIDAN_FORM_CONFIG` targets all work without a JS call; a `zidan-form` scope enhances every
+supported control in its subset. The select-only bundle
 also contains the complete AJAX/pagination implementation — `fetchUrl`, `fetchOptions`,
 `fetchPageSize`, `loadMore()`, `refreshOptions()`, `getAsyncState()` and cache clearing — because
-those sections are part of its build. The file-only bundle intentionally excludes select APIs;
-it keeps the shared validation, theming, declarative-init and upload features.
+those sections are part of its build. The file, checkbox, radio and text bundles intentionally exclude
+select APIs; they keep the shared validation, theming, declarative-init and field features.
 
 Build-time safety: every generated JS file is passed through `node --check`, and missing sections
 abort the build instead of producing a partial bundle.

@@ -4,7 +4,7 @@
     "name": "zidan-select",
     "version": "2.6.0"
   },
-  "sourceHash": "872993a4ec3a11fbf0165fce5b7c14e11c7f3db0700b73cb8d9c036fc6f0c07d",
+  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
   "demos": [
     {
       "id": "ZS-DEMO-index-html",
@@ -142,7 +142,7 @@
       "file": "docs/options.html",
       "exists": true,
       "title": "Options &amp; data attributes — ZidanForm docs",
-      "controls": 247,
+      "controls": 253,
       "scripts": [
         "../nav.js"
       ],
@@ -159,9 +159,11 @@
       "file": "docs/frameworks.html",
       "exists": true,
       "title": "Framework integration — ZidanForm docs",
-      "controls": 31,
+      "controls": 46,
       "scripts": [
-        "../nav.js"
+        "../nav.js",
+        "../zidan-form.js",
+        "frameworks-demo.js"
       ],
       "styles": [
         "../plugin-core.css",

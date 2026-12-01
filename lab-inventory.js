@@ -315,6 +315,7 @@ window.ZIDAN_LAB_INVENTORY = {
       "dropHint",
       "failedLabel",
       "fileVariant",
+      "fontIcon",
       "framework",
       "headers",
       "hidePasswordLabel",
@@ -536,6 +537,7 @@ window.ZIDAN_LAB_INVENTORY = {
       "counter",
       "disableWeekends",
       "disabledDates",
+      "fontIcon",
       "icon",
       "iconPosition",
       "mask",
@@ -563,25 +565,9 @@ window.ZIDAN_LAB_INVENTORY = {
       "validateDate"
     ],
     "callbacks": [
-      "onChange",
-      "onIconClick",
-      "onInit",
-      "onInput",
       "onLabel",
-      "onPhoneCountry",
-      "onPhoneFormat",
-      "onPicker",
-      "onRemove",
-      "onStep",
-      "onUpload",
-      "onUploadCancel",
-      "onUploadError",
-      "onUploadProgress",
       "onUploadQueued",
-      "onUploadRetry",
-      "onUploadStart",
-      "onUploadSuccess",
-      "onValidation"
+      "onUploadRetry"
     ],
     "methods": [
       "addFiles",
@@ -708,69 +694,14 @@ window.ZIDAN_LAB_INVENTORY = {
       "stepUp"
     ],
     "variants": {
-      "checkbox": [
-        "button",
-        "card",
-        "default",
-        "minimal",
-        "switch"
-      ],
-      "switch": [
-        "icon",
-        "ios",
-        "labeled",
-        "material",
-        "square"
-      ],
-      "radio": [
-        "button",
-        "card",
-        "inline",
-        "stacked",
-        "tile"
-      ],
-      "file": [
-        "avatar",
-        "button",
-        "compact",
-        "dropzone",
-        "gallery"
-      ],
-      "range": [
-        "default",
-        "gradient",
-        "minimal",
-        "stepped"
-      ],
-      "stepper": [
-        "inline",
-        "split",
-        "stacked"
-      ],
-      "fieldLayouts": [
-        "card",
-        "compact",
-        "floating",
-        "inline",
-        "outlined",
-        "stacked"
-      ],
-      "textTypes": [
-        "color",
-        "date",
-        "datetime-local",
-        "email",
-        "month",
-        "number",
-        "password",
-        "range",
-        "search",
-        "tel",
-        "text",
-        "time",
-        "url",
-        "week"
-      ]
+      "checkbox": [],
+      "switch": [],
+      "radio": [],
+      "file": [],
+      "range": [],
+      "stepper": [],
+      "fieldLayouts": [],
+      "textTypes": []
     }
   },
   "form": {
@@ -817,39 +748,7 @@ window.ZIDAN_LAB_INVENTORY = {
     ]
   },
   "events": [
-    "async-validation",
-    "change",
-    "clear",
-    "close",
-    "deselect",
-    "destroy",
-    "error",
-    "icon-click",
-    "init",
-    "input",
-    "load-more",
-    "no-results",
-    "open",
-    "phone-country",
-    "phone-format",
-    "picker",
-    "remove",
-    "reveal",
-    "select",
-    "step",
-    "tag-add",
-    "tag-edit",
-    "tag-move",
-    "tag-remove",
-    "upload-cancel",
-    "upload-error",
-    "upload-progress",
-    "upload-queued",
-    "upload-retry",
-    "upload-start",
-    "upload-success",
-    "validate",
-    "validation"
+    "validate"
   ],
   "css": {
     "classes": [
@@ -918,6 +817,7 @@ window.ZIDAN_LAB_INVENTORY = {
       "zs-file-status--success",
       "zs-file-thumb",
       "zs-file-upload-state",
+      "zs-font-icon",
       "zs-form-grid",
       "zs-full",
       "zs-group",

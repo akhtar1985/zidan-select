@@ -107,6 +107,7 @@ form?.addEventListener('zidan:validate', (event) => {
 
 const rich = zidanField('#rich', {
   autoIcon: true,
+  fontIcon: 'fa-solid fa-envelope',
   iconClickable: true,
   stepperPosition: 'left',
   stepperDelay: 300,

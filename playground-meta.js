@@ -62,6 +62,7 @@
     legend: "Group legend for the radio set.",
     deselectable: "Allow the selected radio to be clicked again to clear it.",
     autoIcon: "Choose an icon automatically from the input type.",
+    fontIcon: "Icon-font classes (Font Awesome, Bootstrap Icons, …) shown inside the field; overrides auto and custom SVG icons.",
     icon: "Registered icon name shown inside the field.",
     iconPosition: "Place the icon before or after the input.",
     iconClickable: "Expose the icon as a clickable button.",

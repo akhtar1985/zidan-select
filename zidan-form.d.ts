@@ -483,7 +483,7 @@ export interface FieldOptions extends FieldCallbacks {
   phoneCountryEmptyText?: string;
   /** Add a picker button when no icon is present */
   pickerButton?: boolean;
-  /** Registered icon name for the picker button (default calendar/clock) */
+  /** Registered icon name, markup, or "font:..." classes for the picker button (default calendar/clock) */
   pickerIcon?: string;
   pickerLabel?: string;  uploadUrl?: UploadUrl;
   uploadHandler?: UploadHandler;
@@ -593,6 +593,7 @@ export interface FileFieldOptions extends FieldOptions {
   upload?: UploadHandler;
   /** Upload target variant: dropzone, button, avatar, gallery, compact */
   fileVariant?: string;
+  /** Icon name, markup, or "font:..." classes for the upload glyph */
   uploadIcon?: string;
   /** Dropzone headline (default Choose a file) */
   title?: string;
@@ -601,7 +602,10 @@ export interface FileFieldOptions extends FieldOptions {
   renderFile?(item: HTMLElement, context: { file: File; index: number; state: UploadState; field: ZidanFileUpload }): void;}
 
 export interface TextFieldOptions extends FieldOptions {
+  /** SVG icon name, raw SVG markup, or "font:fa-solid fa-envelope" for an icon font */
   icon?: string;
+  /** Icon-font classes for the input glyph, e.g. "fa-solid fa-envelope" (wins over icon and autoIcon) */
+  fontIcon?: string;
   iconPosition?: 'left' | 'right';
   prefix?: string;
   suffix?: string;

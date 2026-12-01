@@ -76,7 +76,7 @@ check('public API is exported', () => {
   for (const name of ['ZidanForm', 'ZidanSelect', 'ZidanCheckbox', 'ZidanRadioGroup', 'ZidanFileUpload', 'ZidanTextField', 'zidanField', 'initZidanForms']) {
     assert(
       new RegExp('window\\.' + name + '\\s*=').test(js) ||
-        js.includes('api.' + name + ' = ' + name) ||
+        new RegExp('api\\d*\\.' + name + ' = ' + name).test(js) ||
         js.includes(name + ': ' + name),
       'missing export ' + name
     );
@@ -84,7 +84,7 @@ check('public API is exported', () => {
 });
 
 check('native inputs stay reachable', () => {
-  assert(/'zs-native-input'/.test(js), 'native input class missing');
+  assert(/['"]zs-native-input['"]/.test(js), 'native input class missing');
   const nativeRule = core.split('.zs-native-input {')[1];
   assert(nativeRule, '.zs-native-input rule missing');
   const declarations = nativeRule.split('}')[0];
@@ -124,8 +124,8 @@ check('docs and demo reference the current files', () => {
 check('version metadata and release tooling agree', () => {
   const pkg = JSON.parse(read('package.json'));
   const js = read('zidan-form.js');
-  assert(js.includes('ZidanForm v' + pkg.version), 'zidan-form.js banner is behind package.json');
-  assert(js.includes("var VERSION = '" + pkg.version + "'"), 'zidan-form.js VERSION is behind package.json');
+  assert(new RegExp('ZidanForm(?: [A-Za-z ]+)? v' + pkg.version.replace(/\./g, '\\.')).test(js), 'zidan-form.js banner is behind package.json');
+  assert(new RegExp('var VERSION = [\'"]' + pkg.version.replace(/\./g, '\\.') + '[\'"]').test(js), 'zidan-form.js VERSION is behind package.json');
   for (const css of ['plugin-core.css', 'plugin-theme.css']) {
     assert(read(css).includes('ZidanForm v' + pkg.version), css + ' banner is behind package.json');
   }
@@ -214,7 +214,7 @@ check('AJAX / remote data is supported and demoed', () => {
   for (const option of ['fetchUrl', 'fetchItemsPath', 'fetchTotalPath', 'fetchSkipParam', 'fetchHasMorePath', 'createRemoteFetcher']) {
     assert(library.includes(option), 'library is missing the AJAX option ' + option);
   }
-  assert(library.includes("fetchMethod: 'GET'"), 'fetchUrl must default to GET');
+  assert(/fetchMethod: ['"]GET['"]/.test(library), 'fetchUrl must default to GET');
   const page = read('ajax.html');
   assert(page.includes('data-zidan-fetch-url="https://dummyjson.com/products/search"'), 'AJAX demo must exercise the declarative fetchUrl');
   assert(page.includes('data-zidan-fetch-items-path="products"'), 'AJAX demo must map the JSON rows');
@@ -242,8 +242,8 @@ check('API request options and the request lab are supported', () => {
   assert(library.includes('fetchBody: null'), 'DEFAULTS is missing fetchBody');
   assert(library.includes("data-zidan-fetch-params"), 'fetchParams data attribute is not normalised');
   assert(library.includes("d.zidanFetchBody"), 'fetchBody data attribute is not normalised');
-  assert(library.includes("method !== 'GET' && method !== 'HEAD'"), 'fetchBody must be ignored for GET and HEAD');
-  assert(library.includes("headers['Content-Type'] = 'application/json'"), 'object bodies must add a JSON content type');
+  assert(/method !== ['"]GET['"] && method !== ['"]HEAD['"]/.test(library), 'fetchBody must be ignored for GET and HEAD');
+  assert(new RegExp('headers\\[[\'"]Content-Type[\'"]\\] = [\'"]application/json[\'"]').test(library), 'object bodies must add a JSON content type');
 
   const page = read('api.html');
   for (const needle of [
@@ -423,11 +423,21 @@ check('TypeScript declarations ship', () => {
   assert(pkg.exports['./select'].require.types === './dist/select/zidan-select.d.ts', 'exports map missing select CJS types');
   assert(pkg.exports['./file'].import.types === './dist/file/zidan-file.d.mts', 'exports map missing file ESM types');
   assert(pkg.exports['./file'].require.types === './dist/file/zidan-file.d.ts', 'exports map missing file CJS types');
+  assert(pkg.exports['./checkbox'].import.types === './dist/checkbox/zidan-checkbox.d.mts', 'exports map missing checkbox ESM types');
+  assert(pkg.exports['./checkbox'].require.types === './dist/checkbox/zidan-checkbox.d.ts', 'exports map missing checkbox CJS types');
+  assert(pkg.exports['./radio'].import.types === './dist/radio/zidan-radio.d.mts', 'exports map missing radio ESM types');
+  assert(pkg.exports['./radio'].require.types === './dist/radio/zidan-radio.d.ts', 'exports map missing radio CJS types');
+  assert(pkg.exports['./text'].import.types === './dist/text/zidan-text.d.mts', 'exports map missing text ESM types');
+  assert(pkg.exports['./text'].require.types === './dist/text/zidan-text.d.ts', 'exports map missing text CJS types');
+  assert(pkg.exports['./pure'].import.types === './zidan-form.d.mts', 'exports map missing pure ESM types');
+  assert(pkg.exports['./pure'].require.types === './zidan-form.d.ts', 'exports map missing pure CJS types');
+  assert(pkg.exports['./phone'].import.types === './dist/phone/zidan-phone.d.mts', 'exports map missing phone ESM types');
+  assert(pkg.exports['./phone'].require.types === './dist/phone/zidan-phone.d.ts', 'exports map missing phone CJS types');
   assert(fs.existsSync(path.join(root, 'zidan-form.d.mts')), 'root ESM declaration missing');
   assert(pkg.scripts.types && pkg.scripts.types.includes('tsc'), 'missing types script');
   assert(fs.existsSync(path.join(root, 'tsconfig.types.json')), 'tsconfig.types.json missing');
   assert(fs.existsSync(path.join(root, 'tsconfig.types.node16.json')), 'NodeNext type-check config missing');
-  for (const file of ['dist/select/zidan-select.d.ts', 'dist/file/zidan-file.d.ts']) {
+  for (const file of ['dist/select/zidan-select.d.ts', 'dist/file/zidan-file.d.ts', 'dist/checkbox/zidan-checkbox.d.ts', 'dist/radio/zidan-radio.d.ts', 'dist/text/zidan-text.d.ts']) {
     assert(fs.existsSync(path.join(root, file)), file + ' missing');
     assert(read(file).includes("'../../zidan-form.js'"), file + ' needs an explicit .js re-export for NodeNext consumers');
   }
@@ -449,6 +459,241 @@ check('ES module entries import without a browser', () => {
     "}"
   ].join('\n');
   execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('ES module entries import with a browser window', () => {
+  const version = JSON.parse(read('package.json')).version;
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const root = await import('./zidan-form.mjs');",
+    "const select = await import('./dist/select/zidan-select.mjs');",
+    "const file = await import('./dist/file/zidan-file.mjs');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('classic script did not expose the namespaced API');",
+    "for (const [name, mod] of Object.entries({ root, select, file })) {",
+    "  if (!mod.ZidanForm || mod.ZidanForm.version !== " + JSON.stringify(version) + ") throw new Error(name + ' ESM entry did not expose ZidanForm with a browser window');",
+    "}",
+    "if (typeof root.zidanSelect !== 'function' || typeof select.ZidanSelect !== 'function' || typeof file.ZidanFileUpload !== 'function') {",
+    "  throw new Error('a browser-window ESM entry lost its named exports');",
+    "}"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('checkbox-only bundle enhances checkboxes without select code', () => {
+  const file = path.join(root, 'dist/checkbox/zidan-checkbox.js');
+  assert(fs.statSync(file).size < 100 * 1024, 'checkbox-only bundle should stay smaller than the full runtime');
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><label><input type=\"checkbox\" data-zidan-checkbox> Accept</label></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./dist/checkbox/zidan-checkbox.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (typeof mod.ZidanCheckbox !== 'function' || typeof mod.zidanField !== 'function') throw new Error('checkbox entry lost its exports');",
+    "if (mod.default !== mod.ZidanForm) throw new Error('checkbox ESM default must stay ZidanForm');",
+    "if (dom.window.document.querySelectorAll('.zs-field--checkbox').length !== 1) throw new Error('checkbox entry did not enhance the control');",
+    "if (mod.ZidanSelect || dom.window.ZidanSelect) throw new Error('checkbox entry loaded select code');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('checkbox entry did not expose the runtime API');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('modular subset bundles contain no sibling control APIs', () => {
+  const forbidden = {
+    'dist/select/zidan-select.js': ['ZidanCheckbox', 'ZidanRadioGroup', 'ZidanFileUpload', 'ZidanTextField'],
+    'dist/checkbox/zidan-checkbox.js': ['ZidanSelect', 'ZidanRadioGroup', 'ZidanFileUpload', 'ZidanTextField'],
+    'dist/radio/zidan-radio.js': ['ZidanSelect', 'ZidanCheckbox', 'ZidanFileUpload', 'ZidanTextField'],
+    'dist/text/zidan-text.js': ['ZidanSelect', 'ZidanCheckbox', 'ZidanRadioGroup', 'ZidanFileUpload'],
+    'dist/file/zidan-file.js': ['ZidanSelect', 'ZidanCheckbox', 'ZidanRadioGroup', 'ZidanTextField']
+  };
+  for (const [file, names] of Object.entries(forbidden)) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const name of names) {
+      assert(!source.includes(name), file + ' still contains ' + name);
+    }
+    assert(source.includes("from '../core") || source.includes('src/core'), file + ' is not bundled from the module graph');
+  }
+  for (const file of ['src/runtime/field-runtime.mjs', 'src/runtime/select-runtime.mjs', 'src/controls/select.mjs', 'src/controls/checkbox.mjs', 'src/controls/radio.mjs', 'src/controls/text.mjs', 'src/controls/file.mjs', 'src/core/phone.mjs', 'src/entries/phone-classic.mjs', 'src/entries/phone-esm.mjs']) {
+    assert(fs.existsSync(path.join(root, file)), 'missing module ' + file);
+  }
+  for (const [file, classic] of [
+    ['dist/select/zidan-select.mjs', "from './zidan-select.js'"],
+    ['dist/checkbox/zidan-checkbox.mjs', "from './zidan-checkbox.js'"],
+    ['dist/radio/zidan-radio.mjs', "from './zidan-radio.js'"],
+    ['dist/text/zidan-text.mjs', "from './zidan-text.js'"],
+    ['dist/file/zidan-file.mjs', "from './zidan-file.js'"]
+  ]) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    assert(!source.includes(classic), file + ' is still a wrapper around the classic script');
+    assert(/export \{/.test(source), file + ' has no static ESM exports');
+  }
+});
+
+check('full entries are generated from the modular graph', () => {
+  const mjs = read('zidan-form.mjs');
+  assert(!mjs.includes("from './zidan-form.js'"), 'zidan-form.mjs is still a wrapper around the classic script');
+  assert(/export \{/.test(mjs), 'zidan-form.mjs has no static ESM exports');
+  for (const name of ['ZidanForm', 'ZidanSelect', 'ZidanCheckbox', 'ZidanRadioGroup', 'ZidanFileUpload', 'ZidanTextField']) {
+    assert(mjs.includes(name), 'zidan-form.mjs lost ' + name);
+  }
+  for (const file of ['src/runtime/full-runtime.mjs', 'src/runtime/select-core.mjs', 'src/entries/full-classic.mjs', 'src/entries/full-esm.mjs']) {
+    assert(fs.existsSync(path.join(root, file)), 'missing full-runtime module ' + file);
+  }
+  assert(read('zidan-form.js').includes('ZidanFormBundle'), 'zidan-form.js is not bundled from the full entry');
+});
+
+check('select-only bundle enhances selects without field APIs', () => {
+  const file = path.join(root, 'dist/select/zidan-select.js');
+  assert(fs.statSync(file).size < 250 * 1024, 'select-only bundle should stay smaller than the full runtime');
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><select id=\"pick\" data-zidan-select><option value=\"a\">A</option><option value=\"b\">B</option></select><form class=\"zidan-form\"><select id=\"scoped\"><option value=\"x\">X</option></select></form></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./dist/select/zidan-select.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (typeof mod.ZidanSelect !== 'function' || typeof mod.zidanSelect !== 'function' || typeof mod.initZidanSelects !== 'function') throw new Error('select entry lost its exports');",
+    "if (mod.default !== mod.ZidanForm) throw new Error('select ESM default must stay ZidanForm');",
+    "const select = dom.window.document.querySelector('#pick');",
+    "if (!select.__zidanSelect) throw new Error('select entry did not enhance the select');",
+    "if (!mod.ZidanSelect.instances.includes(select.__zidanSelect)) throw new Error('select instance was not registered');",
+    "if (!dom.window.document.querySelector('#scoped').__zidanSelect) throw new Error('select entry did not enhance a form scope');",
+    "if (!mod.ZidanSelect.defaults || !mod.ZidanSelect.layouts.length) throw new Error('select statics are missing');",
+    "if (mod.ZidanForm.api.zidanField || mod.ZidanForm.api.initZidanForms) throw new Error('select entry exposed field APIs');",
+    "if (mod.ZidanCheckbox || mod.ZidanRadioGroup || mod.ZidanFileUpload || mod.ZidanTextField) throw new Error('select entry loaded sibling control code');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('select entry did not expose the runtime API');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('file-only bundle enhances file inputs without sibling controls', () => {
+  const file = path.join(root, 'dist/file/zidan-file.js');
+  assert(fs.statSync(file).size < 150 * 1024, 'file-only bundle should stay smaller than the full runtime');
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><input id=\"upload\" type=\"file\" data-zidan-file></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./dist/file/zidan-file.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (typeof mod.ZidanFileUpload !== 'function' || typeof mod.zidanField !== 'function' || typeof mod.downscaleImage !== 'function') throw new Error('file entry lost its exports');",
+    "if (mod.default !== mod.ZidanForm) throw new Error('file ESM default must stay ZidanForm');",
+    "const input = dom.window.document.querySelector('#upload');",
+    "if (!input.__zidanField) throw new Error('file entry did not enhance the input');",
+    "if (!mod.ZidanForm.variants.file.includes('dropzone')) throw new Error('file entry lost file variants');",
+    "if (mod.ZidanSelect || dom.window.ZidanSelect || mod.ZidanTextField || mod.ZidanCheckbox) throw new Error('file entry loaded sibling control code');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('file entry did not expose the runtime API');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('text-only bundle enhances text inputs without select code', () => {
+  const file = path.join(root, 'dist/text/zidan-text.js');
+  assert(fs.statSync(file).size < 150 * 1024, 'text-only bundle should stay smaller than the full runtime');
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><input id=\"name\" type=\"text\" class=\"zidan-field\"><input id=\"phone\" type=\"tel\" class=\"zidan-field\"></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./dist/text/zidan-text.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (typeof mod.ZidanTextField !== 'function' || typeof mod.zidanField !== 'function' || typeof mod.formatPhone !== 'function') throw new Error('text entry lost its exports');",
+    "if (mod.default !== mod.ZidanForm) throw new Error('text ESM default must stay ZidanForm');",
+    "const input = dom.window.document.querySelector('#name');",
+    "if (!input.__zidanField) throw new Error('text entry did not enhance the input');",
+    "if (mod.formatPhone('2025550123', 'US', 'national') !== '(202) 555-0123') throw new Error('text entry lost phone formatting');",
+    "if (mod.ZidanForm.mask('123456', '###-###') !== '123-456') throw new Error('text entry lost mask helpers');",
+    "if (mod.ZidanForm.unmask('123-456') !== '123456') throw new Error('text entry lost unmask');",
+    "if (!mod.ZidanForm.phoneCountries.US || !mod.ZidanForm.variants.range) throw new Error('text entry lost phone metadata or range variants');",
+    "if (!mod.ZidanForm.stepperModes.includes('inline')) throw new Error('text entry lost stepper modes');",
+    "if (mod.ZidanSelect || dom.window.ZidanSelect || mod.ZidanCheckbox || mod.ZidanRadioGroup) throw new Error('text entry loaded select, checkbox or radio code');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('text entry did not expose the runtime API');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('radio-only bundle enhances radio groups without select code', () => {
+  const file = path.join(root, 'dist/radio/zidan-radio.js');
+  assert(fs.statSync(file).size < 100 * 1024, 'radio-only bundle should stay smaller than the full runtime');
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><fieldset data-zidan=\"radio-group\"><label><input type=\"radio\" name=\"p\" value=\"a\" checked> A</label><label><input type=\"radio\" name=\"p\" value=\"b\"> B</label></fieldset></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./dist/radio/zidan-radio.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (typeof mod.ZidanRadioGroup !== 'function' || typeof mod.zidanField !== 'function') throw new Error('radio entry lost its exports');",
+    "const group = dom.window.document.querySelector('fieldset');",
+    "if (!group.__zidanField || !group.classList.contains('zs-radio-group')) throw new Error('radio entry did not enhance the group');",
+    "if (mod.ZidanSelect || dom.window.ZidanSelect) throw new Error('radio entry loaded select code');",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('radio entry did not expose the runtime API');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('pure ESM entry imports without auto-initialising', () => {
+  const script = [
+    "import { JSDOM } from 'jsdom';",
+    "const dom = new JSDOM('<!doctype html><html><body><select data-zidan-select><option>One</option></select></body></html>', { url: 'http://localhost/' });",
+    "for (const key of ['window', 'document', 'HTMLElement', 'HTMLInputElement', 'HTMLSelectElement', 'Node', 'Element', 'Event', 'CustomEvent', 'MouseEvent', 'KeyboardEvent', 'MutationObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame']) {",
+    "  const value = key === 'window' ? dom.window : key === 'document' ? dom.window.document : dom.window[key];",
+    "  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });",
+    "}",
+    "const mod = await import('./zidan-form.pure.mjs');",
+    "await new Promise((resolve) => setTimeout(resolve, 30));",
+    "if (!dom.window.ZidanForm || !dom.window.ZidanForm.api) throw new Error('pure entry did not expose the runtime API');",
+    "if (dom.window.document.querySelector('.zs-root')) throw new Error('pure entry auto-initialised a control');",
+    "if (typeof mod.ZidanSelect !== 'function' || typeof mod.zidanField !== 'function') throw new Error('pure entry lost named exports');",
+    "if (Object.prototype.hasOwnProperty.call(dom.window, 'ZIDAN_FORM_CONFIG')) throw new Error('pure entry left its temporary config behind');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+});
+
+check('phone subpath is a standalone ESM module', () => {
+  const phoneFile = path.join(root, 'dist/phone/zidan-phone.mjs');
+  assert(fs.statSync(phoneFile).size < 20 * 1024, 'phone module should stay a small helper, not pull in the runtime');
+  assert(read('src/entries/phone-esm.mjs').includes("from '../core/phone.mjs'"), 'phone ESM entry is not imported from the module graph');
+  const script = [
+    "const mod = await import('./dist/phone/zidan-phone.mjs');",
+    "if (typeof mod.formatPhone !== 'function' || typeof mod.detectPhoneCountry !== 'function') throw new Error('phone module lost its exports');",
+    "if (Object.keys(mod).length !== 2) throw new Error('phone module leaked extra exports');",
+    "if (mod.formatPhone('2025550123', 'US') !== '(202) 555-0123') throw new Error('phone formatting changed');",
+    "if (mod.detectPhoneCountry('+44 20 7946 0958') !== 'GB') throw new Error('phone country detection changed');",
+    "if (globalThis.ZidanForm || globalThis.ZidanSelect) throw new Error('phone module loaded the full runtime');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8' });
+
+  const commonjs = [
+    "const phone = require('./dist/phone/zidan-phone.js');",
+    "if (typeof phone.formatPhone !== 'function' || typeof phone.detectPhoneCountry !== 'function') throw new Error('phone CommonJS entry lost its exports');",
+    "if (phone.formatPhone('2025550123', 'US') !== '(202) 555-0123') throw new Error('phone CommonJS formatting changed');"
+  ].join('\n');
+  execFileSync(process.execPath, ['-e', commonjs], { cwd: root, encoding: 'utf8' });
+
+  const browser = [
+    "import { JSDOM } from 'jsdom';",
+    "import fs from 'node:fs';",
+    "const dom = new JSDOM('<!doctype html><html><body></body></html>', { runScripts: 'outside-only' });",
+    "dom.window.eval(fs.readFileSync('./dist/phone/zidan-phone.js', 'utf8'));",
+    "if (!dom.window.ZidanPhone || typeof dom.window.ZidanPhone.formatPhone !== 'function') throw new Error('phone classic script did not expose window.ZidanPhone');",
+    "if (dom.window.ZidanPhone.detectPhoneCountry('+44 20 7946 0958') !== 'GB') throw new Error('phone classic detection changed');"
+  ].join('\n');
+  execFileSync(process.execPath, ['--input-type=module', '-e', browser], { cwd: root, encoding: 'utf8' });
 });
 
 check('Pages metadata is complete', () => {
@@ -504,6 +749,18 @@ check('subset builds and minified copies exist', () => {
     'dist/file/plugin-file-core.css', 'dist/file/plugin-file-theme.css',
     'dist/file/plugin-file-core.min.css', 'dist/file/plugin-file-theme.min.css',
     'dist/file/zidan-file.d.ts', 'dist/file/zidan-file.d.mts',
+    'dist/checkbox/zidan-checkbox.js', 'dist/checkbox/zidan-checkbox.mjs', 'dist/checkbox/zidan-checkbox.min.js',
+    'dist/checkbox/plugin-checkbox-core.css', 'dist/checkbox/plugin-checkbox-theme.css',
+    'dist/checkbox/plugin-checkbox-core.min.css', 'dist/checkbox/plugin-checkbox-theme.min.css',
+    'dist/checkbox/zidan-checkbox.d.ts', 'dist/checkbox/zidan-checkbox.d.mts',
+    'dist/radio/zidan-radio.js', 'dist/radio/zidan-radio.mjs', 'dist/radio/zidan-radio.min.js',
+    'dist/radio/plugin-radio-core.css', 'dist/radio/plugin-radio-theme.css',
+    'dist/radio/plugin-radio-core.min.css', 'dist/radio/plugin-radio-theme.min.css',
+    'dist/radio/zidan-radio.d.ts', 'dist/radio/zidan-radio.d.mts',
+    'dist/text/zidan-text.js', 'dist/text/zidan-text.mjs', 'dist/text/zidan-text.min.js',
+    'dist/text/plugin-text-core.css', 'dist/text/plugin-text-theme.css',
+    'dist/text/plugin-text-core.min.css', 'dist/text/plugin-text-theme.min.css',
+    'dist/text/zidan-text.d.ts', 'dist/text/zidan-text.d.mts',
     'dist/zidan-form.min.js', 'dist/plugin-core.min.css', 'dist/plugin-theme.min.css'
   ]) {
     assert(fs.existsSync(path.join(root, file)), 'missing build output ' + file);
@@ -557,7 +814,16 @@ check('documented sizes match the built assets', () => {
       theme: 'dist/select/plugin-select-theme.css', themeMin: 'dist/select/plugin-select-theme.min.css' },
     { label: 'File-only', raw: 'dist/file/zidan-file.js', min: 'dist/file/zidan-file.min.js',
       core: 'dist/file/plugin-file-core.css', coreMin: 'dist/file/plugin-file-core.min.css',
-      theme: 'dist/file/plugin-file-theme.css', themeMin: 'dist/file/plugin-file-theme.min.css' }
+      theme: 'dist/file/plugin-file-theme.css', themeMin: 'dist/file/plugin-file-theme.min.css' },
+    { label: 'Checkbox-only', raw: 'dist/checkbox/zidan-checkbox.js', min: 'dist/checkbox/zidan-checkbox.min.js',
+      core: 'dist/checkbox/plugin-checkbox-core.css', coreMin: 'dist/checkbox/plugin-checkbox-core.min.css',
+      theme: 'dist/checkbox/plugin-checkbox-theme.css', themeMin: 'dist/checkbox/plugin-checkbox-theme.min.css', pages: false },
+    { label: 'Radio-only', raw: 'dist/radio/zidan-radio.js', min: 'dist/radio/zidan-radio.min.js',
+      core: 'dist/radio/plugin-radio-core.css', coreMin: 'dist/radio/plugin-radio-core.min.css',
+      theme: 'dist/radio/plugin-radio-theme.css', themeMin: 'dist/radio/plugin-radio-theme.min.css', pages: false },
+    { label: 'Text-only', raw: 'dist/text/zidan-text.js', min: 'dist/text/zidan-text.min.js',
+      core: 'dist/text/plugin-text-core.css', coreMin: 'dist/text/plugin-text-core.min.css',
+      theme: 'dist/text/plugin-text-theme.css', themeMin: 'dist/text/plugin-text-theme.min.css', pages: false }
   ];
   const sizeBytes = (file) => {
     const buf = fs.readFileSync(path.join(root, file));
@@ -578,15 +844,21 @@ check('documented sizes match the built assets', () => {
     const coreMinKb = sizeKb(b.coreMin);
     const themeKb = sizeKb(b.theme);
     const themeMinKb = sizeKb(b.themeMin);
-    assert(home.includes(`≈${rawKb} kB JS · ≈${minKb} kB minified`), 'home build picker has stale sizes for ' + b.raw);
-    assert(home.includes(`≈${rawKb} kB · ≈${minKb} kB min`), 'home build card has stale sizes for ' + b.raw);
-    assert(advanced.includes(`${rawKb} kB raw · ${minKb} kB min`), 'advanced page has stale JS sizes for ' + b.raw);
-    assert(advanced.includes(`<code>${path.basename(b.core)}</code> ${coreKb} → ${coreMinKb} kB<br><code>${path.basename(b.theme)}</code> ${themeKb} → ${themeMinKb} kB`), 'advanced page has stale CSS sizes for ' + b.label);
+    if (b.pages !== false) {
+      assert(home.includes(`≈${rawKb} kB JS · ≈${minKb} kB minified`), 'home build picker has stale sizes for ' + b.raw);
+      assert(home.includes(`≈${rawKb} kB · ≈${minKb} kB min`), 'home build card has stale sizes for ' + b.raw);
+      assert(advanced.includes(`${rawKb} kB raw · ${minKb} kB min`), 'advanced page has stale JS sizes for ' + b.raw);
+      assert(advanced.includes(`<code>${path.basename(b.core)}</code> ${coreKb} → ${coreMinKb} kB<br><code>${path.basename(b.theme)}</code> ${themeKb} → ${themeMinKb} kB`), 'advanced page has stale CSS sizes for ' + b.label);
+    }
     assert(readme.includes(`≈${rawKb} kB raw · ≈${minKb} kB minified`), 'README has stale raw/min sizes for ' + b.raw);
     const cdnRow = `| ${b.label} | [${path.basename(b.min)}](${cdn}${b.min}) — ≈${minKb} kB | [${path.basename(b.coreMin)}](${cdn}${b.coreMin}) — ≈${coreMinKb} kB + [${path.basename(b.themeMin)}](${cdn}${b.themeMin}) — ≈${themeMinKb} kB |`;
     assert(readme.includes(cdnRow), 'README CDN table has stale minified sizes for ' + b.label);
     if (b.label !== 'Full') {
-      const intro = b.label === 'Select-only' ? 'Select / combobox / tags only' : 'File upload only';
+      const intro = b.label === 'Select-only' ? 'Select / combobox / tags only'
+        : b.label === 'File-only' ? 'File upload only'
+        : b.label === 'Checkbox-only' ? 'Checkbox / switch only'
+        : b.label === 'Radio-only' ? 'Radio group only'
+        : 'Text, phone, date, range and textarea only';
       assert(readme.includes(`${intro} (≈${rawKb} kB raw / ≈${minKb} kB minified JS, ≈${coreKb} → ${coreMinKb} kB core CSS,\n≈${themeKb} → ${themeMinKb} kB theme CSS):`), 'README subset prose has stale sizes for ' + b.label);
     }
   }

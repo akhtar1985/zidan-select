@@ -1,7 +1,7 @@
 {
   "name": "zidan-select",
   "version": "2.6.0",
-  "description": "Zero-dependency form enhancement library: select/combobox/tags, checkboxes, switches, radio groups, drag & drop file upload with progress, text/number/phone/date/range inputs and textarea with input icons and steppers. Split core/theme CSS, 5 themes, 11 layouts, framework adapters. Load only the select-only or file-only build if that is all you need, or the full form bundle to enhance every input at once.",
+  "description": "Zero-dependency form enhancement library: select/combobox/tags, checkboxes, switches, radio groups, drag & drop file upload with progress, text/number/phone/date/range inputs and textarea with input icons and steppers. Split core/theme CSS, 5 themes, 11 layouts, framework adapters. Load only the select-only, file-only, checkbox-only, radio-only or text-only build if that is all you need, or the full form bundle to enhance every input at once.",
   "keywords": [
     "select",
     "combobox",
@@ -52,6 +52,17 @@
       },
       "default": "./zidan-form.js"
     },
+    "./pure": {
+      "import": {
+        "types": "./zidan-form.d.mts",
+        "default": "./zidan-form.pure.mjs"
+      },
+      "require": {
+        "types": "./zidan-form.d.ts",
+        "default": "./zidan-form.pure.js"
+      },
+      "default": "./zidan-form.pure.js"
+    },
     "./select": {
       "import": {
         "types": "./dist/select/zidan-select.d.mts",
@@ -80,10 +91,69 @@
       "default": "./dist/file/zidan-file.js"
     },
     "./file/min": "./dist/file/zidan-file.min.js",
+    "./checkbox": {
+      "import": {
+        "types": "./dist/checkbox/zidan-checkbox.d.mts",
+        "default": "./dist/checkbox/zidan-checkbox.mjs"
+      },
+      "require": {
+        "types": "./dist/checkbox/zidan-checkbox.d.ts",
+        "default": "./dist/checkbox/zidan-checkbox.js"
+      },
+      "default": "./dist/checkbox/zidan-checkbox.js"
+    },
+    "./checkbox/min": "./dist/checkbox/zidan-checkbox.min.js",
+    "./checkbox/css/core": "./dist/checkbox/plugin-checkbox-core.css",
+    "./checkbox/css/theme": "./dist/checkbox/plugin-checkbox-theme.css",
+    "./checkbox/css/core.min": "./dist/checkbox/plugin-checkbox-core.min.css",
+    "./checkbox/css/theme.min": "./dist/checkbox/plugin-checkbox-theme.min.css",
+    "./radio": {
+      "import": {
+        "types": "./dist/radio/zidan-radio.d.mts",
+        "default": "./dist/radio/zidan-radio.mjs"
+      },
+      "require": {
+        "types": "./dist/radio/zidan-radio.d.ts",
+        "default": "./dist/radio/zidan-radio.js"
+      },
+      "default": "./dist/radio/zidan-radio.js"
+    },
+    "./radio/min": "./dist/radio/zidan-radio.min.js",
+    "./radio/css/core": "./dist/radio/plugin-radio-core.css",
+    "./radio/css/theme": "./dist/radio/plugin-radio-theme.css",
+    "./radio/css/core.min": "./dist/radio/plugin-radio-core.min.css",
+    "./radio/css/theme.min": "./dist/radio/plugin-radio-theme.min.css",
+    "./text": {
+      "import": {
+        "types": "./dist/text/zidan-text.d.mts",
+        "default": "./dist/text/zidan-text.mjs"
+      },
+      "require": {
+        "types": "./dist/text/zidan-text.d.ts",
+        "default": "./dist/text/zidan-text.js"
+      },
+      "default": "./dist/text/zidan-text.js"
+    },
+    "./text/min": "./dist/text/zidan-text.min.js",
+    "./text/css/core": "./dist/text/plugin-text-core.css",
+    "./text/css/theme": "./dist/text/plugin-text-theme.css",
+    "./text/css/core.min": "./dist/text/plugin-text-core.min.css",
+    "./text/css/theme.min": "./dist/text/plugin-text-theme.min.css",
     "./file/css/core": "./dist/file/plugin-file-core.css",
     "./file/css/theme": "./dist/file/plugin-file-theme.css",
     "./file/css/core.min": "./dist/file/plugin-file-core.min.css",
     "./file/css/theme.min": "./dist/file/plugin-file-theme.min.css",
+    "./phone": {
+      "import": {
+        "types": "./dist/phone/zidan-phone.d.mts",
+        "default": "./dist/phone/zidan-phone.mjs"
+      },
+      "require": {
+        "types": "./dist/phone/zidan-phone.d.ts",
+        "default": "./dist/phone/zidan-phone.js"
+      },
+      "default": "./dist/phone/zidan-phone.js"
+    },
     "./min": "./dist/zidan-form.min.js",
     "./css/core": "./plugin-core.css",
     "./css/theme": "./plugin-theme.css",
@@ -96,6 +166,9 @@
   "files": [
     "zidan-form.js",
     "zidan-form.mjs",
+    "zidan-form.pure.js",
+    "zidan-form.pure.mjs",
+    "zidan-form.suppress-auto.mjs",
     "zidan-form.d.ts",
     "zidan-form.d.mts",
     "plugin-core.css",
@@ -110,8 +183,12 @@
     "*.css",
     "zidan-form.js",
     "zidan-form.mjs",
+    "zidan-form.pure.js",
+    "zidan-form.pure.mjs",
+    "zidan-form.suppress-auto.mjs",
     "dist/**/*.css",
-    "dist/**/*.js"
+    "dist/**/*.js",
+    "dist/**/*.mjs"
   ],
   "scripts": {
     "dev": "node scripts/serve.mjs",

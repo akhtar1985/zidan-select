@@ -140,10 +140,10 @@ const fieldMethods = uniq([...baseFieldMethods, ...checkboxMethods, ...radioMeth
 
 const optionCallbacks = fieldOptions.filter((name) => /^on[A-Z]/.test(name));
 // FieldBase#call('onSomething') invocations are the callbacks the runtime actually fires.
-// Scan only the field side of the bundle: the select class (before the `fields`
-// build marker) fires its own callbacks, which are tracked from SelectCallbacks
+// Scan only the field side of the bundle: the select class (before ZidanFieldBase)
+// fires its own callbacks, which are tracked from SelectCallbacks
 // and must not be duplicated into the field group where no field can reach them.
-const fieldRegionAt = js.indexOf('/* @zidan-build:fields */');
+const fieldRegionAt = js.indexOf('function ZidanFieldBase');
 const fieldJs = fieldRegionAt >= 0 ? js.slice(fieldRegionAt) : js;
 const runtimeCallbacks = uniq([...fieldJs.matchAll(/\bcall\(\s*'([A-Za-z]+)'/g)].map((m) => m[1]))
   .filter((name) => /^on[A-Z]/.test(name));

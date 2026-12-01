@@ -219,6 +219,74 @@ test('ZidanSelect exposes the shared icon registry in the full build', () => {
   assert.equal(window.ZidanSelect.registerIcon, window.ZidanForm.registerIcon);
 });
 
+test('fontIcon renders icon-font classes and keeps click semantics', () => {
+  const window = boot('<input id="mail" type="email">');
+  const field = window.zidanField('#mail', {
+    fontIcon: 'fa-solid fa-envelope',
+    iconPosition: 'right',
+    iconClickable: true,
+    iconLabel: 'Compose email'
+  });
+  const control = field.root.querySelector('.zs-input-icon');
+  assert.ok(control, 'icon control should render');
+  assert.equal(control.tagName, 'BUTTON');
+  assert.equal(control.getAttribute('aria-label'), 'Compose email');
+  const glyph = control.querySelector('.zs-input-icon-glyph');
+  assert.ok(glyph, 'glyph should render');
+  assert.ok(glyph.classList.contains('zs-font-icon'), 'glyph should be sized by the font-icon class');
+  assert.ok(glyph.classList.contains('fa-solid'));
+  assert.ok(glyph.classList.contains('fa-envelope'));
+  assert.equal(glyph.querySelector('svg'), null, 'font icons should not create an SVG');
+  assert.equal(glyph.getAttribute('aria-hidden'), 'true');
+  assert.ok(field.root.classList.contains('zs-field--icon-right'));
+
+  const events = [];
+  field.root.addEventListener('zidan:icon-click', (event) => events.push(event.detail));
+  control.click();
+  assert.equal(events.length, 1);
+  assert.equal(events[0].icon, 'fa-solid fa-envelope');
+  assert.equal(events[0].position, 'right');
+  field.destroy();
+});
+
+test('font icons work through data attributes, the font: prefix and the registry', () => {
+  const window = boot('<input id="mail" type="email" data-zidan-font-icon="bi bi-envelope" data-zidan-auto-icon="true">');
+  const field = window.zidanField('#mail');
+  let glyph = field.root.querySelector('.zs-input-icon-glyph');
+  assert.ok(glyph.classList.contains('bi') && glyph.classList.contains('bi-envelope'), 'fontIcon should win over autoIcon');
+  field.destroy();
+
+  window.ZidanForm.registerIcon('mail-fa', 'font:fa-solid fa-envelope');
+  const date = window.document.createElement('input');
+  date.type = 'date';
+  date.id = 'date';
+  window.document.body.appendChild(date);
+  const picker = window.zidanField('#date', { pickerButton: true, pickerIcon: 'mail-fa' });
+  glyph = picker.root.querySelector('.zs-input-icon-glyph');
+  assert.ok(glyph.classList.contains('fa-envelope'), 'registered font icons should resolve for picker buttons');
+  picker.destroy();
+
+  const upload = window.document.createElement('input');
+  upload.type = 'file';
+  upload.id = 'avatar';
+  window.document.body.appendChild(upload);
+  const files = window.zidanField('#avatar', { uploadIcon: 'font:bi bi-cloud-arrow-up' });
+  glyph = files.root.querySelector('.zs-file-icon-svg');
+  assert.ok(glyph.classList.contains('zs-font-icon') && glyph.classList.contains('bi-cloud-arrow-up'),
+    'font: prefix should resolve for upload glyphs');
+  files.destroy();
+});
+
+test('font icon classes cannot inject markup or event handlers', () => {
+  const window = boot('<input id="mail" type="email">');
+  const field = window.zidanField('#mail', { fontIcon: 'fa-solid" onmouseover="alert(1)' });
+  const glyph = field.root.querySelector('.zs-input-icon-glyph');
+  assert.ok(glyph, 'glyph should still render');
+  assert.equal(glyph.getAttribute('onmouseover'), null);
+  assert.equal(glyph.children.length, 0, 'class text must not become child markup');
+  field.destroy();
+});
+
 test('a JS label replaces the author label instead of duplicating it', () => {
   const window = boot('<label class="field-label" for="s">Movie</label><select id="s"><option>A</option></select>');
   const authorLabel = window.document.querySelector('.field-label');
@@ -1274,6 +1342,12 @@ test('playground emits supported attributes and complete JavaScript options', ()
   assert.match(markup, /data-zidan-downscale-max-width="1024"/);
   assert.match(markup, /data-zidan-downscale-quality="0.85"/);
   assert.match(window.document.getElementById('pg-js').textContent, /downscale: \{"maxWidth":1024/);
+
+  window.document.querySelector('#pg-tab-text').click();
+  markup = window.document.getElementById('pg-html').textContent;
+  assert.match(markup, /data-zidan-auto-icon="true"/, 'autoIcon must be emitted with an explicit value');
+  assert.ok(window.document.getElementById('pg-text-field').querySelector('.zs-input-icon'),
+    'autoIcon did not render an icon in the playground stage');
 });
 
 test('API lab: self-tests pass and every public event is observed', async () => {

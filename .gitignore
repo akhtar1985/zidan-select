@@ -2,9 +2,11 @@ node_modules/
 dist/
 zidan-select-lab-kit/
 .build/
+.agents/
 .DS_Store
 *.log
 .env
 .env.local
 quality-labs/reports/
 .freebuff/
+quality-reports/

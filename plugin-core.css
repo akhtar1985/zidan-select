@@ -1463,6 +1463,22 @@ textarea.zs-input-native {
   height: 18px;
 }
 
+/* icon-font glyphs (Font Awesome, Bootstrap Icons, Tabler Icons, …) */
+.zs-font-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zs-file-icon-svg.zs-font-icon {
+  font-size: 20px;
+}
+
 .zs-input-icon--action {
   cursor: pointer;
   border-radius: 6px;

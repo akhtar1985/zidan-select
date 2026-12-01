@@ -890,4 +890,4 @@ zidanField('#cv', {
 - Tokens, presets, layouts and adapters: [theming.md](theming.md)
 - React, Next.js, Vue/Nuxt, Svelte/SvelteKit and Angular, including SSR and reactive forms: [frameworks.md](frameworks.md)
 - Click through one control at a time: [field playground](https://akhtar1985.github.io/zidan-select/playground.html)
-- More trimmed-build details: [build.md](build.md#select-only-and-file-only-builds)
+- More trimmed-build details: [build.md](build.md#select-only-file-only-checkbox-only-radio-only-and-text-only-builds)
