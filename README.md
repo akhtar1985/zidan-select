@@ -24,7 +24,8 @@ two separate stylesheets.
   checkboxes and radios.
 
 Load **one** build per page. A subset is not an add-on: never load it together with the full
-bundle.
+bundle. Each build owns its own runtime and registry, so loading more than one is additive, not
+deduplicated.
 
 Sizes measure the current source build; CDN links pin the 2.6.0 release.
 

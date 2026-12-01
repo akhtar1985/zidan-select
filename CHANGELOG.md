@@ -45,7 +45,11 @@ heading, bumps every version site in the repository, commits and tags. See
   and fails with an actionable message when esbuild is missing. `src/legacy/zidan-form.js`,
   `ZIDAN_NO_ESBUILD` and the fallback smoke test were deleted, so there is one source of truth.
 - `zidan-form.pure.mjs` now imports the static full ESM entry instead of the classic script, so
-  the ESM family shares one runtime while still suppressing the initial document scan.
+  the pure entry shares the full entry's runtime while still suppressing the initial document scan.
+- Public entries remain self-contained bundles. Loading two entries on one page is additive, not
+  deduplicated: the first entry keeps `window.ZidanForm` and each entry owns its registry. Use one
+  entry per page when a single registry is required; the full bundle is the supported way to
+  compose all controls.
 - The checkbox, radio and text distributions are now bundled from a real ESM graph under `src/`
   (`core/shared.mjs`, `core/registry.mjs`, `core/fields.mjs`, `core/phone.mjs`, `controls/*.mjs`,
   `runtime/field-runtime.mjs` and three small adapters). The shared field runtime owns registry,
@@ -63,8 +67,7 @@ heading, bumps every version site in the repository, commits and tags. See
   graph. Its factory, explicit targets, form-scope scan and `ZidanSelect` statics stay the same;
   the field API is not added to the select-only `ZidanForm.api`.
   A modularity test asserts that the checkbox bundle contains no radio/file/text/select APIs and
-  the radio bundle contains no checkbox/file/text/select APIs. Builds without esbuild still fall
-  back to the historic marker slices.
+  the radio bundle contains no checkbox/file/text/select APIs.
 
 ### Fixed
 
