@@ -22,24 +22,25 @@ same two stylesheets.
 | Async field validation | **Promise rules, pending state, abort, stale guards** | — | — | — | — | — |
 | Remote paginated options | **Paged, cached, load-more + scroll auto-load** | AJAX adapter | — | `load()` callback | — | — |
 | RTL | **Logical properties, mirrored transforms** | Yes | Yes | Yes | Partial | Yes |
-| TypeScript declarations | **Full build + both subsets** | Community | Bundled | Bundled | Bundled | Bundled |
+| TypeScript declarations | **Full build + all five standalone subsets** | Community | Bundled | Bundled | Bundled | Bundled |
 | Checkbox / switch / radio UI | **Built in** | — | — | — | — | Native only |
 | Native `value` / `checked` / `files` kept | **Yes** | Yes | Yes | Yes | Yes | Yes |
 | No-JS init by ID, class or JSON | **Config targets, marker classes, `data-zidan-options` JSON** | JS selector | JS selector | JS selector | JS selector | JS selector |
+| ESM and CommonJS entries | **Six standalone entries, `/pure` and `/phone`** | — | — | — | — | — |
 | Split structure / theme CSS | **Yes** (`plugin-core.css` + `plugin-theme.css`) | Partial | Partial | Partial | Partial | Yes (Sass tokens) |
-| Select-only / file-only bundles | **Yes — trimmed JS + matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only | Whole framework |
+| Standalone subset builds | **Yes — select, file, checkbox, radio and text, each with matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only | Whole framework |
 | Built-in themes | **5** + custom tokens | Themes via CSS | Themes via CSS | Themes via CSS | Themes via CSS | 1 (Bootstrap) |
 | CSS-framework adapters | **Bootstrap, Tailwind, Bulma, Foundation** | — | — | — | — | n/a |
 | Validation coexistence tests | **jQuery Validation, JustValidate, Parsley, native** | — | — | — | — | Native + framework |
 | Framework support | **React, Next.js, Vue, Svelte, Angular guides** | Community wrappers | Community wrappers | Community wrappers | Community wrappers | Framework kits |
-| Weight | ≈293 kB raw JS + two CSS files | larger, plus jQuery | moderate | moderate | small | large (whole framework) |
+| Weight | Full ≈293 kB raw; subsets ≈54–125 kB raw | larger, plus jQuery | moderate | moderate | small | large (whole framework) |
 
 Feature claims above describe each project's *core* package. Plugins and community add-ons can
 close some gaps — check the other project's current docs before deciding.
 
 ## What you get with ZidanForm
 
-- **One dependency-free file for every control.** Select2/Choices/Tom Select/Slim Select solve
+- **One dependency-free runtime for every control.** Select2/Choices/Tom Select/Slim Select solve
   the select problem; ZidanForm also replaces checkboxes, switches, radios, file pickers and
   text inputs, and adds input icons, phone masks, number steppers, range skins and date rules,
   so a form does not need three libraries and three visual languages.
@@ -55,7 +56,27 @@ close some gaps — check the other project's current docs before deciding.
   adapters are selected per instance or inherited from an ancestor / `<html>`.
 - **Opt-in, reversible.** Only `data-zidan*` controls are touched, and `destroy()` restores the
   original DOM — useful when adopting it on one form at a time.
-- **No build step.** Classic script + ESM wrapper + plain CSS; no compiler, bundler or runtime.
+- **No consumer build step.** Classic scripts, static ESM entries and CommonJS ship with plain CSS; use a CDN, npm or copy the files.
+
+## Modular builds and ESM
+
+Version 2.6.1 is assembled from one ESM source graph. The full build and all five subset builds
+are emitted as both a classic script and a static ES module, with matching CSS and declarations.
+A page can therefore load only the control family it needs instead of the whole library:
+
+| Need | Import | Approx. raw JS |
+| --- | --- | --- |
+| Several control families | `zidan-select` | 293 kB |
+| Select, combobox, tags | `zidan-select/select` | 125 kB |
+| File uploads | `zidan-select/file` | 109 kB |
+| Checkboxes and switches | `zidan-select/checkbox` | 54 kB |
+| Radio groups | `zidan-select/radio` | 55 kB |
+| Text, phone, number, date, range | `zidan-select/text` | 112 kB |
+
+Each entry is standalone; do not load it together with the full bundle. `zidan-select/pure`
+provides the full API without the initial DOM scan, and `zidan-select/phone` exports only the
+phone formatters. This modularity is a packaging difference, not a separate API: the same
+options, events, presets and framework adapters work in every subset.
 
 ## Trade-offs to know
 

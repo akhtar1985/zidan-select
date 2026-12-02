@@ -13,14 +13,19 @@ two separate stylesheets.
 ## Which files should you load?
 
 > **You do not need to load everything.** Each build is complete and standalone — pick the one
-> that matches your page. The full bundle is only for forms that enhance several inputs at once.
+> that matches your page. The full bundle is only for pages that mix several control families.
 
 - **Only custom select dropdowns** — load **only** the select build's JavaScript and CSS. You do
   not need the full form bundle if you only want styled `<select>` elements.
 - **Only file upload inputs** — load **only** the file upload build's JavaScript and CSS if you
   only want custom file pickers and want the rest of your form left untouched.
+- **Only checkboxes and switches** — load the checkbox build; it leaves selects, files, radios and
+  text inputs alone.
+- **Only radio groups** — load the radio build for card, tile and button radio groups.
+- **Only text-style inputs** — load the text build for text, number, phone, date, range and
+  textarea controls.
 - **All form inputs at once** — load the **complete form bundle** (full JavaScript and CSS) to
-  style and enhance every supported input across your form: text fields, selects, file uploads,
+  style and enhance every supported input across your page: text fields, selects, file uploads,
   checkboxes and radios.
 
 Load **one** build per page. A subset is not an add-on: never load it together with the full
@@ -125,7 +130,7 @@ the same two stylesheets and no dependencies.
 | RTL layout | **Yes, logical properties** | Yes | Yes | Yes | Partial |
 | TypeScript declarations | **Yes, full + all subset builds** | Community | Bundled | Bundled | Bundled |
 | Split structure / theme CSS | **Yes** | Partial | Partial | Partial | Partial |
-| Select-only / file-only / checkbox-only builds | **Yes, with matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only |
+| Standalone subset builds | **Select, file, checkbox, radio and text, with matching CSS** | Core is select-only | Core is select + text | Core is select-only | Core is select-only |
 | Validation coexistence tested | **Native, jQuery Validation, JustValidate, Parsley** | — | — | — | — |
 | CSS-framework adapters | **Bootstrap, Tailwind, Bulma, Foundation** | — | — | — | — |
 | Framework support | **React, Next.js, Vue, Svelte, Angular guides** | Community wrappers | Community wrappers | Community wrappers | Community wrappers |
@@ -317,11 +322,10 @@ ships matching structure and theme stylesheets and keeps the five preset themes,
 the Bootstrap, Tailwind, Bulma and Foundation adapters, so theme and framework attributes behave
 exactly like the full build.
 
-All five subset bundles are built from the real ESM graph in `src/` — shared core, the field
-registry, `ZidanFieldBase`, shared phone helpers, the control and a shared runtime. Their classic
-`.js` and static `.mjs` outputs both come from that graph; the `.mjs` is not a wrapper around the
-classic script, and neither output contains sibling control constructors. The root full bundle is
-still hand-maintained and will move onto the same graph separately.
+All five subset bundles and the full build are built from the real ESM graph in `src/` — shared
+core, the field registry, `ZidanFieldBase`, shared phone helpers, the controls and the shared
+runtime. Their classic `.js` and static `.mjs` outputs both come from that graph; the `.mjs` is
+not a wrapper around the classic script, and neither output contains sibling control constructors.
 
 | Build | JS | ESM | Core CSS | Theme CSS |
 | --- | --- | --- | --- | --- |

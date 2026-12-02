@@ -39,7 +39,7 @@ zidan-select/
 ### Which files should you load?
 
 **You do not have to load everything.** If the page only needs one control, load only that
-build; the complete form bundle is only for forms that enhance several inputs at once. A subset
+build; the complete form bundle is only for pages that mix several control families. A subset
 is a standalone build, not an add-on, so never load it together with the full bundle. Every
 classic or ESM entry is a self-contained bundle with its own runtime and registries; loading two
 entries on one page is additive rather than deduplicated, and the first entry owns the global
@@ -49,11 +49,57 @@ entries on one page is additive rather than deduplicated, and the first entry ow
 | --- | --- |
 | Custom select dropdowns | `dist/select/zidan-select.js` plus `plugin-select-core.css` and `plugin-select-theme.css`. Every other input stays untouched; the full bundle is not needed. |
 | File uploads | `dist/file/zidan-file.js` plus `plugin-file-core.css` and `plugin-file-theme.css`. The rest of the form is untouched. |
+| Checkboxes and switches | `dist/checkbox/zidan-checkbox.js` plus `plugin-checkbox-core.css` and `plugin-checkbox-theme.css`. |
+| Radio groups | `dist/radio/zidan-radio.js` plus `plugin-radio-core.css` and `plugin-radio-theme.css`. |
+| Text, number, phone, date, range and textarea | `dist/text/zidan-text.js` plus `plugin-text-core.css` and `plugin-text-theme.css`. |
 | Every input at once | `zidan-form.js` plus `plugin-core.css` and `plugin-theme.css`; one `initZidanForms()` call enhances text fields, selects, file uploads, checkboxes and radios together. |
 
 Snippets and ESM variants for each row are under
 [Select-only, file-only, checkbox-only, radio-only and text-only builds](#select-only-file-only-checkbox-only-radio-only-and-text-only-builds); the demo shows subset builds
 side by side at the [builds section](https://akhtar1985.github.io/zidan-select/#builds).
+
+## Using the npm package
+
+The published package exposes six self-contained entries. Import only the one the page needs;
+each subpath resolves CJS through `require` and ESM through `import`, with matching declarations
+and CSS subpaths.
+
+| Import | Includes | CSS subpaths |
+| --- | --- | --- |
+| `zidan-select` | Select, checkbox, radio, file, text and phone helpers | `zidan-select/css/core`, `zidan-select/css/theme` |
+| `zidan-select/select` | Select, combobox, tags, multi-select | `zidan-select/select/css/core`, `…/theme` |
+| `zidan-select/file` | File upload and previews | `zidan-select/file/css/core`, `…/theme` |
+| `zidan-select/checkbox` | Checkbox, switch, card and button variants | `zidan-select/checkbox/css/core`, `…/theme` |
+| `zidan-select/radio` | Radio groups as cards, tiles or buttons | `zidan-select/radio/css/core`, `…/theme` |
+| `zidan-select/text` | Text, number, phone, date, range and textarea | `zidan-select/text/css/core`, `…/theme` |
+| `zidan-select/pure` | Full API without the first auto-init scan | full CSS |
+| `zidan-select/phone` | `formatPhone()` and `detectPhoneCountry()` only | none |
+
+```js
+// ESM — full build, auto-init enabled
+import ZidanForm, { initZidanForms } from 'zidan-select';
+import 'zidan-select/css/core';
+import 'zidan-select/css/theme';
+
+// SSR or a client boundary: no document scan on import
+import { initZidanForms as initPure } from 'zidan-select/pure';
+
+// One control family, with its matching styles
+import { ZidanFileUpload, zidanField } from 'zidan-select/file';
+import 'zidan-select/file/css/core';
+import 'zidan-select/file/css/theme';
+```
+
+```js
+// CommonJS resolves the same entries
+const { ZidanForm } = require('zidan-select');
+const { ZidanSelect } = require('zidan-select/select');
+```
+
+The static `.mjs` files under `dist/` are real ES modules, not wrappers around the classic
+scripts. They are self-contained and can be served directly by a CDN or copied next to the page.
+Do not mix the full build with a subset on one page: the first runtime owns
+`window.ZidanForm`, and a second copy is ignored but still downloads.
 
 ## Scripts
 
@@ -78,16 +124,34 @@ dist/
 ├─ plugin-core.css
 ├─ plugin-theme.css
 ├─ select/
-│  ├─ zidan-select.js      # select / combobox / tags only
-│  ├─ zidan-select.mjs
-│  ├─ plugin-select-core.css
-│  └─ plugin-select-theme.css
+│ ├─ zidan-select.js # select / combobox / tags only
+│ ├─ zidan-select.mjs
+│ ├─ plugin-select-core.css
+│ └─ plugin-select-theme.css
 ├─ file/
-│  ├─ zidan-file.js        # file upload only
-│  ├─ zidan-file.mjs
-│  ├─ plugin-file-core.css
-│  └─ plugin-file-theme.css
-└─ *.min.*                 # only when esbuild is installed
+│ ├─ zidan-file.js # file upload only
+│ ├─ zidan-file.mjs
+│ ├─ plugin-file-core.css
+│ └─ plugin-file-theme.css
+├─ checkbox/
+│ ├─ zidan-checkbox.js # checkboxes / switches only
+│ ├─ zidan-checkbox.mjs
+│ ├─ plugin-checkbox-core.css
+│ └─ plugin-checkbox-theme.css
+├─ radio/
+│ ├─ zidan-radio.js # radio groups only
+│ ├─ zidan-radio.mjs
+│ ├─ plugin-radio-core.css
+│ └─ plugin-radio-theme.css
+├─ text/
+│ ├─ zidan-text.js # text / number / phone / date / range / textarea
+│ ├─ zidan-text.mjs
+│ ├─ plugin-text-core.css
+│ └─ plugin-text-theme.css
+├─ phone/
+│ ├─ zidan-phone.js # standalone phone utilities
+│ └─ zidan-phone.mjs
+└─ *.min.* # only when esbuild is installed
 ```
 
 ```bash
@@ -180,7 +244,7 @@ is bundled from `src/core/phone.mjs` and contains `formatPhone()` and `detectPho
 imports no form runtime, and needs no stylesheet. Importing it does not register `window.ZidanForm`
 or scan the document.
 
-Measured current source sizes, including Unreleased fixes (1 kB = 1,024 bytes; readable → minified).
+Measured 2.6.1 source sizes (1 kB = 1,024 bytes; readable → minified).
 Regenerate them with `npm run build` followed by `npm run sizes`; `npm test` fails when they drift:
 
 | Build | JavaScript | Core CSS | Theme CSS |

@@ -4,14 +4,14 @@
     "name": "zidan-select",
     "version": "2.6.1"
   },
-  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
+  "sourceHash": "80fd8674a0ab496f4a5cfd905b197118cd04a4ff8fdf21614fe17cb6bd58b28a",
   "demos": [
     {
       "id": "ZS-DEMO-index-html",
       "file": "index.html",
       "exists": true,
       "title": "ZidanForm — vanilla form controls: select, checkbox, radio, file &amp; inputs",
-      "controls": 340,
+      "controls": 341,
       "scripts": [
         "nav.js",
         "zidan-form.js",
@@ -108,7 +108,7 @@
       "file": "shopify.html",
       "exists": true,
       "title": "ZidanForm on Shopify — product page demo",
-      "controls": 21,
+      "controls": 33,
       "scripts": [
         "nav.js",
         "zidan-form.js"
@@ -217,7 +217,7 @@
       "file": "docs/html-and-wordpress.html",
       "exists": true,
       "title": "Static HTML &amp; WordPress cookbook — ZidanForm docs",
-      "controls": 104,
+      "controls": 105,
       "scripts": [
         "../nav.js"
       ],

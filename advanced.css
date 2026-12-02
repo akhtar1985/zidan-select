@@ -207,6 +207,12 @@
 
 .adv-table td code { white-space: nowrap; }
 
+.adv-table--globals { table-layout: fixed; }
+.adv-table--globals thead th:first-child { width: 25%; }
+.adv-table--globals tbody th,
+.adv-table--globals td,
+.adv-table--globals td code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+
 .adv-subhead {
   margin: 22px 0 10px;
   font-size: 0.95rem;

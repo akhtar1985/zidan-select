@@ -112,9 +112,28 @@
 ├─ README.md
 └─ LICENSE</code></pre>
 <h3 id="which-files-should-you-load">Which files should you load?</h3>
-<p><strong>You do not have to load everything.</strong> If the page only needs one control, load only that build; the complete form bundle is only for forms that enhance several inputs at once. A subset is a standalone build, not an add-on, so never load it together with the full bundle. Every classic or ESM entry is a self-contained bundle with its own runtime and registries; loading two entries on one page is additive rather than deduplicated, and the first entry owns the global <code>window.ZidanForm</code> facade. Use one entry per page.</p>
-<div class="table-wrap"><table><thead><tr><th>If the page only needs…</th><th>Load</th></tr></thead><tbody><tr><td>Custom select dropdowns</td><td><code>dist/select/zidan-select.js</code> plus <code>plugin-select-core.css</code> and <code>plugin-select-theme.css</code>. Every other input stays untouched; the full bundle is not needed.</td></tr><tr><td>File uploads</td><td><code>dist/file/zidan-file.js</code> plus <code>plugin-file-core.css</code> and <code>plugin-file-theme.css</code>. The rest of the form is untouched.</td></tr><tr><td>Every input at once</td><td><code>zidan-form.js</code> plus <code>plugin-core.css</code> and <code>plugin-theme.css</code>; one <code>initZidanForms()</code> call enhances text fields, selects, file uploads, checkboxes and radios together.</td></tr></tbody></table></div>
+<p><strong>You do not have to load everything.</strong> If the page only needs one control, load only that build; the complete form bundle is only for pages that mix several control families. A subset is a standalone build, not an add-on, so never load it together with the full bundle. Every classic or ESM entry is a self-contained bundle with its own runtime and registries; loading two entries on one page is additive rather than deduplicated, and the first entry owns the global <code>window.ZidanForm</code> facade. Use one entry per page.</p>
+<div class="table-wrap"><table><thead><tr><th>If the page only needs…</th><th>Load</th></tr></thead><tbody><tr><td>Custom select dropdowns</td><td><code>dist/select/zidan-select.js</code> plus <code>plugin-select-core.css</code> and <code>plugin-select-theme.css</code>. Every other input stays untouched; the full bundle is not needed.</td></tr><tr><td>File uploads</td><td><code>dist/file/zidan-file.js</code> plus <code>plugin-file-core.css</code> and <code>plugin-file-theme.css</code>. The rest of the form is untouched.</td></tr><tr><td>Checkboxes and switches</td><td><code>dist/checkbox/zidan-checkbox.js</code> plus <code>plugin-checkbox-core.css</code> and <code>plugin-checkbox-theme.css</code>.</td></tr><tr><td>Radio groups</td><td><code>dist/radio/zidan-radio.js</code> plus <code>plugin-radio-core.css</code> and <code>plugin-radio-theme.css</code>.</td></tr><tr><td>Text, number, phone, date, range and textarea</td><td><code>dist/text/zidan-text.js</code> plus <code>plugin-text-core.css</code> and <code>plugin-text-theme.css</code>.</td></tr><tr><td>Every input at once</td><td><code>zidan-form.js</code> plus <code>plugin-core.css</code> and <code>plugin-theme.css</code>; one <code>initZidanForms()</code> call enhances text fields, selects, file uploads, checkboxes and radios together.</td></tr></tbody></table></div>
 <p>Snippets and ESM variants for each row are under <a href="#select-only-file-only-checkbox-only-radio-only-and-text-only-builds">Select-only, file-only, checkbox-only, radio-only and text-only builds</a>; the demo shows subset builds side by side at the <a href="https://akhtar1985.github.io/zidan-select/#builds" rel="noopener">builds section</a>.</p>
+<h2 id="using-the-npm-package">Using the npm package</h2>
+<p>The published package exposes six self-contained entries. Import only the one the page needs; each subpath resolves CJS through <code>require</code> and ESM through <code>import</code>, with matching declarations and CSS subpaths.</p>
+<div class="table-wrap"><table><thead><tr><th>Import</th><th>Includes</th><th>CSS subpaths</th></tr></thead><tbody><tr><td><code>zidan-select</code></td><td>Select, checkbox, radio, file, text and phone helpers</td><td><code>zidan-select/css/core</code>, <code>zidan-select/css/theme</code></td></tr><tr><td><code>zidan-select/select</code></td><td>Select, combobox, tags, multi-select</td><td><code>zidan-select/select/css/core</code>, <code>…/theme</code></td></tr><tr><td><code>zidan-select/file</code></td><td>File upload and previews</td><td><code>zidan-select/file/css/core</code>, <code>…/theme</code></td></tr><tr><td><code>zidan-select/checkbox</code></td><td>Checkbox, switch, card and button variants</td><td><code>zidan-select/checkbox/css/core</code>, <code>…/theme</code></td></tr><tr><td><code>zidan-select/radio</code></td><td>Radio groups as cards, tiles or buttons</td><td><code>zidan-select/radio/css/core</code>, <code>…/theme</code></td></tr><tr><td><code>zidan-select/text</code></td><td>Text, number, phone, date, range and textarea</td><td><code>zidan-select/text/css/core</code>, <code>…/theme</code></td></tr><tr><td><code>zidan-select/pure</code></td><td>Full API without the first auto-init scan</td><td>full CSS</td></tr><tr><td><code>zidan-select/phone</code></td><td><code>formatPhone()</code> and <code>detectPhoneCountry()</code> only</td><td>none</td></tr></tbody></table></div>
+<pre><code class="language-js">// ESM — full build, auto-init enabled
+import ZidanForm, { initZidanForms } from 'zidan-select';
+import 'zidan-select/css/core';
+import 'zidan-select/css/theme';
+
+// SSR or a client boundary: no document scan on import
+import { initZidanForms as initPure } from 'zidan-select/pure';
+
+// One control family, with its matching styles
+import { ZidanFileUpload, zidanField } from 'zidan-select/file';
+import 'zidan-select/file/css/core';
+import 'zidan-select/file/css/theme';</code></pre>
+<pre><code class="language-js">// CommonJS resolves the same entries
+const { ZidanForm } = require('zidan-select');
+const { ZidanSelect } = require('zidan-select/select');</code></pre>
+<p>The static <code>.mjs</code> files under <code>dist/</code> are real ES modules, not wrappers around the classic scripts. They are self-contained and can be served directly by a CDN or copied next to the page. Do not mix the full build with a subset on one page: the first runtime owns <code>window.ZidanForm</code>, and a second copy is ignored but still downloads.</p>
 <h2 id="scripts">Scripts</h2>
 <div class="table-wrap"><table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td>Serves the repo at <a href="http://localhost:4173" rel="noopener">http://localhost:4173</a> (<code>PORT=8080 npm run dev</code>). No dependency needed.</td></tr><tr><td><code>npm test</code></td><td><code>node --check</code> on every script (shared with <code>npm run lint</code>), asserts <code>plugin-core.css</code> has no colour literals, checks all presets/adapters, the exported API and that the documented asset sizes match <code>dist/</code>.</td></tr><tr><td><code>npm run lint</code></td><td>Syntax-checks every first-party <code>.js</code>/<code>.mjs</code> file (root, <code>scripts/</code>, <code>quality-labs/</code>) through <code>scripts/lint.mjs</code>; <code>npm test</code> imports the same list.</td></tr><tr><td><code>npm run build</code></td><td>Cleans <code>dist/</code>, copies the core/theme CSS, generates the full classic/ESM entries, the five subset bundles and the standalone phone module from <code>src/</code>, then minifies every JS/CSS output with esbuild. Requires <code>npm ci</code> first.</td></tr><tr><td><code>npm install</code></td><td>Runs <code>prepare</code>, so a git install (<code>npm i user/repo</code>) builds <code>dist/</code> from source and its <code>./select</code>, <code>./file</code>, <code>./checkbox</code>, <code>./radio</code> and <code>./text</code> subpaths resolve. The published tarball ships those outputs prebuilt.</td></tr><tr><td><code>npm run sizes</code></td><td>Rewrites the byte sizes quoted in <code>docs/build.md</code>, <code>README.md</code>, <code>index.html</code> and <code>advanced.html</code> from the built files. Run it after <code>npm run build</code>; <code>npm test</code> fails when they drift.</td></tr><tr><td><code>npm run pack:check</code></td><td>Packs the tarball, unpacks it into a temporary consumer, resolves every <code>exports</code> subpath for CJS and ESM, and compiles the shipped declarations under bundler and node16 resolution. <code>package.yml</code> runs it on every pull request.</td></tr><tr><td><code>npm run release -- patch</code></td><td>Bumps every version site, rolls <code>CHANGELOG.md</code>, runs the checks, commits and tags <code>vX.Y.Z</code>.</td></tr></tbody></table></div>
 <p>There is no watch task: the JS and CSS are the distributables, so edit and reload. <code>npm run dev</code> sends <code>Cache-Control: no-store</code>, which is enough for the demo.</p>
@@ -123,16 +142,34 @@
 ├─ plugin-core.css
 ├─ plugin-theme.css
 ├─ select/
-│  ├─ zidan-select.js      # select / combobox / tags only
-│  ├─ zidan-select.mjs
-│  ├─ plugin-select-core.css
-│  └─ plugin-select-theme.css
+│ ├─ zidan-select.js # select / combobox / tags only
+│ ├─ zidan-select.mjs
+│ ├─ plugin-select-core.css
+│ └─ plugin-select-theme.css
 ├─ file/
-│  ├─ zidan-file.js        # file upload only
-│  ├─ zidan-file.mjs
-│  ├─ plugin-file-core.css
-│  └─ plugin-file-theme.css
-└─ *.min.*                 # only when esbuild is installed</code></pre>
+│ ├─ zidan-file.js # file upload only
+│ ├─ zidan-file.mjs
+│ ├─ plugin-file-core.css
+│ └─ plugin-file-theme.css
+├─ checkbox/
+│ ├─ zidan-checkbox.js # checkboxes / switches only
+│ ├─ zidan-checkbox.mjs
+│ ├─ plugin-checkbox-core.css
+│ └─ plugin-checkbox-theme.css
+├─ radio/
+│ ├─ zidan-radio.js # radio groups only
+│ ├─ zidan-radio.mjs
+│ ├─ plugin-radio-core.css
+│ └─ plugin-radio-theme.css
+├─ text/
+│ ├─ zidan-text.js # text / number / phone / date / range / textarea
+│ ├─ zidan-text.mjs
+│ ├─ plugin-text-core.css
+│ └─ plugin-text-theme.css
+├─ phone/
+│ ├─ zidan-phone.js # standalone phone utilities
+│ └─ zidan-phone.mjs
+└─ *.min.* # only when esbuild is installed</code></pre>
 <pre><code class="language-bash">npm i -D esbuild
 npm run build</code></pre>
 <p><code>npm run build</code> fails with an actionable message when esbuild is missing; it never falls back to a prebuilt monolith. Add <code>dist/</code> to <code>.gitignore</code>; it is regenerated at publish time.</p>
@@ -153,7 +190,7 @@ npm run build</code></pre>
 <p><code>zidan-select</code> keeps the classic drop-in behaviour: importing it scans and enhances matching controls. <code>zidan-select/pure</code> exports the same API but suppresses that first scan, for SSR, tests and apps that call <code>initZidanForms()</code> themselves. Both entries use the same runtime and the same TypeScript declarations; only the initial DOM scan differs.</p>
 <h3 id="standalone-phone-utilities">Standalone phone utilities</h3>
 <p><code>dist/phone/</code> is a separate ES module and CommonJS module, exposed as <code>zidan-select/phone</code>. It is bundled from <code>src/core/phone.mjs</code> and contains <code>formatPhone()</code> and <code>detectPhoneCountry()</code> only, imports no form runtime, and needs no stylesheet. Importing it does not register <code>window.ZidanForm</code> or scan the document.</p>
-<p>Measured current source sizes, including Unreleased fixes (1 kB = 1,024 bytes; readable → minified). Regenerate them with <code>npm run build</code> followed by <code>npm run sizes</code>; <code>npm test</code> fails when they drift:</p>
+<p>Measured 2.6.1 source sizes (1 kB = 1,024 bytes; readable → minified). Regenerate them with <code>npm run build</code> followed by <code>npm run sizes</code>; <code>npm test</code> fails when they drift:</p>
 <div class="table-wrap"><table><thead><tr><th>Build</th><th>JavaScript</th><th>Core CSS</th><th>Theme CSS</th></tr></thead><tbody><tr><td>Full</td><td>299,781 B (≈293 kB) → 178,483 B (≈174 kB)</td><td>44,793 B (≈44 kB) → 34,193 B (≈33 kB)</td><td>53,325 B (≈52 kB) → 44,803 B (≈44 kB)</td></tr><tr><td>Select-only</td><td>128,112 B (≈125 kB) → 78,918 B (≈77 kB)</td><td>13,441 B (≈13 kB) → 10,199 B (≈10 kB)</td><td>34,793 B (≈34 kB) → 29,397 B (≈29 kB)</td></tr><tr><td>File-only</td><td>111,552 B (≈109 kB) → 66,759 B (≈65 kB)</td><td>10,512 B (≈10 kB) → 7,434 B (≈7 kB)</td><td>40,492 B (≈40 kB) → 34,719 B (≈34 kB)</td></tr><tr><td>Checkbox-only</td><td>55,541 B (≈54 kB) → 33,592 B (≈33 kB)</td><td>11,763 B (≈11 kB) → 8,770 B (≈9 kB)</td><td>37,235 B (≈36 kB) → 31,831 B (≈31 kB)</td></tr><tr><td>Radio-only</td><td>56,606 B (≈55 kB) → 34,187 B (≈33 kB)</td><td>7,655 B (≈7 kB) → 5,186 B (≈5 kB)</td><td>37,223 B (≈36 kB) → 31,819 B (≈31 kB)</td></tr><tr><td>Text-only</td><td>114,577 B (≈112 kB) → 66,697 B (≈65 kB)</td><td>18,939 B (≈18 kB) → 13,816 B (≈13 kB)</td><td>37,219 B (≈36 kB) → 31,815 B (≈31 kB)</td></tr></tbody></table></div>
 <p>A page should load <strong>one</strong> flavour: a subset <strong>or</strong> the full build. The <code>__zidanFormGuard</code> check keeps the first initialised copy, so loading two flavours together does not merge their APIs — use the full build when a page needs controls from more than one subset.</p>
 <p>Declarative init comes along in every build. <code>src/runtime/select-core.mjs</code> keeps the select scan, explicit targets and form-scope behavior for select-only; <code>src/runtime/full-runtime.mjs</code> combines that with field init; the field variants get the same behavior from <code>src/runtime/field-runtime.mjs</code>. <code>class=&quot;zidan-select&quot;</code>, <code>data-zidan-options</code> JSON and <code>window.ZIDAN_FORM_CONFIG</code> targets all work without a JS call; a <code>zidan-form</code> scope enhances every supported control in its subset. The select-only bundle also contains the complete AJAX/pagination implementation — <code>fetchUrl</code>, <code>fetchOptions</code>, <code>fetchPageSize</code>, <code>loadMore()</code>, <code>refreshOptions()</code>, <code>getAsyncState()</code> and cache clearing — because those sections are part of its build. The file, checkbox, radio and text bundles intentionally exclude select APIs; they keep the shared validation, theming, declarative-init and field features.</p>

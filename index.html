@@ -80,7 +80,32 @@
             "@type": "Question",
             "name": "Which browsers are supported?",
             "acceptedAnswer": { "@type": "Answer", "text": "Current Chromium 105+, Firefox 121+ and Safari 15.4+ / iOS 15.4+. Firefox exposes thin native scrollbars only." }
-          }
+          },
+ {
+ "@type": "Question",
+ "name": "Which build should I load?",
+ "acceptedAnswer": {"@type":"Answer","text":"Load one standalone build: select, file, checkbox, radio or text. Each includes its own runtime, CSS and TypeScript declarations. Use the full bundle only when a page mixes several control families, and never load a subset with the full build."}
+ },
+ {
+ "@type": "Question",
+ "name": "Can ZidanForm be used as an npm package or ES module?",
+ "acceptedAnswer": {"@type":"Answer","text":"Yes. The package ships classic scripts, static .mjs entries and CommonJS, with six public entries plus zidan-select/pure and zidan-select/phone. Each subset subpath carries its own CSS."}
+ },
+ {
+ "@type": "Question",
+ "name": "Does ZidanForm work with SSR or server-rendered WordPress?",
+ "acceptedAnswer": {"@type":"Answer","text":"Yes. Import zidan-select/pure or set autoInit to false, then initialise after hydration or inside a client-only boundary. Framework guides cover Next.js, Nuxt, SvelteKit and Angular SSR."}
+ },
+ {
+ "@type": "Question",
+ "name": "Do file uploads need a backend?",
+ "acceptedAnswer": {"@type":"Answer","text":"Only when uploads are sent to a server. Set uploadUrl plus optional method, headers, form data and response paths, or handle files with the zidan:upload-* events. The input also works as a normal file input."}
+ },
+ {
+ "@type": "Question",
+ "name": "Can ZidanForm be used in Shopify or WordPress?",
+ "acceptedAnswer": {"@type":"Answer","text":"Yes. The Shopify demo includes Liquid, section JavaScript, ESM and AJAX cart examples; the WordPress cookbook covers enqueueing, module scripts, REST/AJAX handlers, nonces and dynamic content."}
+ }
         ]
       }
     ]
@@ -208,7 +233,22 @@
             <span>Load the file-only JS plus its core and theme CSS and leave every other input as it is.</span>
             <em>≈109 kB JS · ≈65 kB minified</em>
           </a>
-          <a class="build-pick" href="#build-full">
+          <a class="build-pick" href="#build-checkbox">
+ <strong>Only checkboxes or switches</strong>
+ <span>Load the checkbox-only JS and its CSS when every other control must stay native.</span>
+ <em>≈54 kB JS · ≈33 kB minified</em>
+ </a>
+ <a class="build-pick" href="#build-radio">
+ <strong>Only radio groups</strong>
+ <span>Load the radio-only JS and its CSS for cards, tiles or classic radio groups.</span>
+ <em>≈55 kB JS · ≈33 kB minified</em>
+ </a>
+ <a class="build-pick" href="#build-text">
+ <strong>Only text-style inputs</strong>
+ <span>Load the text-only build for inputs, phone, number, date, range and textarea.</span>
+ <em>≈112 kB JS · ≈65 kB minified</em>
+ </a>
+ <a class="build-pick" href="#build-full">
             <strong>Every input in the form</strong>
             <span>Load the full bundle once and initialise it: text fields, selects, file uploads, checkboxes and radios together.</span>
             <em>≈293 kB JS · ≈174 kB minified</em>
@@ -261,6 +301,51 @@
 &lt;script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.min.js"&gt;&lt;/script&gt;</code></pre>
           </div>
         </article>
+      <article class="card build-card" id="build-checkbox">
+        <h3>Checkbox-only <span class="build-size">≈54 kB · ≈33 kB min</span></h3>
+        <p>Checkboxes, switches, cards and button-style toggles without the rest of the form runtime.</p>
+        <p class="build-direct">
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js">JS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js">JS min</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.css">core CSS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.css">theme CSS</a>
+        </p>
+        <div class="snippet-block snippet-block--inline">
+          <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+      </article>
+      <article class="card build-card" id="build-radio">
+        <h3>Radio-only <span class="build-size">≈55 kB · ≈33 kB min</span></h3>
+        <p>Radio groups as classic, cards, tiles or buttons, with native checked state intact.</p>
+        <p class="build-direct">
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js">JS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js">JS min</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.css">core CSS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.css">theme CSS</a>
+        </p>
+        <div class="snippet-block snippet-block--inline">
+          <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+      </article>
+      <article class="card build-card" id="build-text">
+        <h3>Text-only <span class="build-size">≈112 kB · ≈65 kB min</span></h3>
+        <p>Text, email, password, number, phone, date, range and textarea, including icons and steppers.</p>
+        <p class="build-direct">
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js">JS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js">JS min</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.css">core CSS</a>
+          <a href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.css">theme CSS</a>
+        </p>
+        <div class="snippet-block snippet-block--inline">
+          <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+      </article>
       </div>
       <p class="compare-note">
         The snippets load the real <code>.min</code> files shipped in the npm package — drop
@@ -1745,6 +1830,16 @@ ZidanForm.validate('#lab-form').then((valid) =&gt; {
                 <td>—</td><td>—</td><td>—</td><td>—</td>
               </tr>
               <tr>
+                <th scope="row">Declarative remote search</th>
+                <td class="is-ours"><strong><code>data-zidan-fetch-url</code>; paging, cache, abort, load-more</strong></td>
+                <td>JS ajax config</td><td>JS fetch</td><td>JS load</td><td>JS fetch</td>
+              </tr>
+              <tr>
+                <th scope="row">Async validation</th>
+                <td class="is-ours"><strong>Promise rules + native constraint API</strong></td>
+                <td>—</td><td>—</td><td>—</td><td>—</td>
+              </tr>
+              <tr>
                 <th scope="row">No-JS init (ID, class, JSON)</th>
                 <td class="is-ours"><strong>Config targets, marker classes, data-zidan-options JSON</strong></td>
                 <td>JS selector</td><td>JS selector</td><td>JS selector</td><td>JS selector</td>
@@ -1754,11 +1849,21 @@ ZidanForm.validate('#lab-form').then((valid) =&gt; {
                 <td class="is-ours"><strong>Yes</strong></td>
                 <td>Partial</td><td>Partial</td><td>Partial</td><td>Partial</td>
               </tr>
-              <tr>
-                <th scope="row">Select-only / file-only bundles</th>
-                <td class="is-ours"><strong>Yes — trimmed JS + matching CSS</strong></td>
-                <td>Core is select-only</td><td>Core is select + text</td><td>Core is select-only</td><td>Core is select-only</td>
-              </tr>
+      <tr>
+        <th scope="row">Standalone subset builds</th>
+        <td class="is-ours"><strong>Yes — select, file, checkbox, radio and text, each with matching CSS</strong></td>
+        <td>Core is select-only</td><td>Core is select + text</td><td>Core is select-only</td><td>Core is select-only</td>
+      </tr>
+      <tr>
+        <th scope="row">ESM and CommonJS entries</th>
+        <td class="is-ours"><strong>Six self-contained entries + <code>/pure</code> and <code>/phone</code></strong></td>
+        <td>UMD / ESM</td><td>ESM</td><td>ESM</td><td>ESM</td>
+      </tr>
+      <tr>
+        <th scope="row">TypeScript declarations</th>
+        <td class="is-ours"><strong>Full build + every standalone entry</strong></td>
+        <td>Community</td><td>Bundled</td><td>Bundled</td><td>Bundled</td>
+      </tr>
               <tr>
                 <th scope="row">Built-in themes</th>
                 <td class="is-ours"><strong>5 + custom tokens</strong></td>
@@ -1784,9 +1889,7 @@ ZidanForm.validate('#lab-form').then((valid) =&gt; {
         </div>
         <p class="compare-note">
           Describes each project's core package; plugins can close some gaps. Full matrix, trade-offs
-          and migration notes in <a href="docs/comparison.html">the comparison guide</a>. Trimmed
-          subset bundles are listed in the README and
-          <a href="docs/build.html">the build guide</a>.
+          and migration notes in <a href="docs/comparison.html">the comparison guide</a>. Select, file, checkbox, radio and text subset builds — classic and ESM, with matching CSS — are listed in the README and <a href="docs/build.html">the build guide</a>.
         </p>
       </div>
     </section>
@@ -1831,6 +1934,26 @@ ZidanForm.validate('#lab-form').then((valid) =&gt; {
           <summary>Which browsers are supported?</summary>
           <p>Current Chromium (105+), Firefox (121+) and Safari 15.4+ / iOS 15.4+. Firefox exposes thin native scrollbars only. See the browser matrix in the <a href="#panel-themes" data-tab-link="themes">theme showcase</a>.</p>
         </details>
+      <details class="faq-item">
+        <summary>Which build should I load?</summary>
+        <p>Load one standalone build: select, file, checkbox, radio or text. Each includes its own runtime, CSS and TypeScript declarations. Use the full bundle only when a page mixes several control families. Never load a subset together with the full build.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use it as an npm package or ES module?</summary>
+        <p>Yes. <code>zidan-select</code> ships classic scripts, static <code>.mjs</code> entries and CommonJS, with six public entries plus <code>zidan-select/pure</code> and <code>zidan-select/phone</code>. Subpaths such as <code>zidan-select/select</code> and <code>zidan-select/file</code> each carry their own CSS.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work with SSR, Next.js or server-rendered WordPress?</summary>
+        <p>Yes. Import <code>zidan-select/pure</code> or set <code>autoInit: false</code> when the document is not ready, then initialise after hydration or inside a client-only boundary. The framework guide covers Next.js App Router and Pages Router, Nuxt, SvelteKit and Angular SSR.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do file uploads need a backend?</summary>
+        <p>Only when you want uploads sent to a server. Set <code>uploadUrl</code> plus optional method, headers, form data and response paths, or handle files yourself with the <code>zidan:upload-*</code> events. The input still works as a normal file input without upload options.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use it in Shopify or WordPress?</summary>
+        <p>Yes. The <a href="shopify.html">Shopify demo</a> includes Liquid, section-JS, ESM and AJAX cart examples; the <a href="docs/html-and-wordpress.html">WordPress cookbook</a> covers enqueueing, module scripts, REST/AJAX handlers, nonces and dynamic page-builder content.</p>
+      </details>
       </div>
     </section>
   </main>

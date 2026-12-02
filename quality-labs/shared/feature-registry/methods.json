@@ -4,7 +4,7 @@
     "name": "zidan-select",
     "version": "2.6.1"
   },
-  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
+  "sourceHash": "80fd8674a0ab496f4a5cfd905b197118cd04a4ff8fdf21614fe17cb6bd58b28a",
   "methods": [
     {
       "id": "ZS-SELECT-METHOD-addTag",
@@ -86,7 +86,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 85
+          "line": 90
         }
       },
       "status": "unverified",
@@ -123,7 +123,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -154,7 +154,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 481
+          "line": 485
         }
       },
       "status": "unverified",
@@ -185,7 +185,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1007
+          "line": 1011
         }
       },
       "status": "unverified",
@@ -215,7 +215,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1046
+          "line": 1050
         }
       },
       "status": "unverified",
@@ -244,7 +244,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 85
+          "line": 90
         }
       },
       "status": "unverified",
@@ -275,13 +275,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -308,7 +309,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 869
+          "line": 873
         }
       },
       "status": "unverified",
@@ -337,7 +338,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1400
+          "line": 1404
         }
       },
       "status": "unverified",
@@ -366,7 +367,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -393,7 +394,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1047
+          "line": 1051
         }
       },
       "status": "unverified",
@@ -426,7 +427,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1007
+          "line": 1011
         }
       },
       "status": "unverified",
@@ -455,7 +456,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 85
+          "line": 90
         }
       },
       "status": "unverified",
@@ -519,7 +520,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -552,7 +553,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1006
+          "line": 1010
         }
       },
       "status": "unverified",
@@ -581,7 +582,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1046
+          "line": 1050
         }
       },
       "status": "unverified",
@@ -616,7 +617,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1006
+          "line": 1010
         }
       },
       "status": "unverified",
@@ -645,7 +646,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1400
+          "line": 1404
         }
       },
       "status": "unverified",
@@ -672,7 +673,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 658
+          "line": 662
         }
       },
       "status": "unverified",
@@ -703,7 +704,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -735,7 +736,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 181
+          "line": 186
         }
       },
       "status": "unverified",
@@ -760,11 +761,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -797,7 +799,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1007
+          "line": 1011
         }
       },
       "status": "unverified",
@@ -853,7 +855,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 85
+          "line": 90
         }
       },
       "status": "unverified",
@@ -883,7 +885,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -913,7 +915,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -944,7 +946,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 600
+          "line": 604
         }
       },
       "status": "unverified",
@@ -973,7 +975,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -1004,7 +1006,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -1034,7 +1036,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -1067,7 +1069,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -1095,7 +1097,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1046
+          "line": 1050
         }
       },
       "status": "unverified",
@@ -1124,7 +1126,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 85
+          "line": 90
         }
       },
       "status": "unverified",
@@ -1161,7 +1163,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -1198,7 +1200,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -1235,7 +1237,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -1272,7 +1274,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -1309,7 +1311,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 505
+          "line": 509
         }
       },
       "status": "unverified",
@@ -1635,13 +1637,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -1672,13 +1675,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -1709,13 +1713,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -1746,13 +1751,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -1783,13 +1789,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -1818,7 +1825,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -1847,7 +1854,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -1876,7 +1883,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -1905,7 +1912,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -1934,7 +1941,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 759
+          "line": 763
         }
       },
       "status": "unverified",
@@ -1963,7 +1970,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -1992,7 +1999,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -2021,7 +2028,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -2050,7 +2057,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -2079,7 +2086,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -2113,7 +2120,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -2147,7 +2154,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -2181,7 +2188,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -2215,7 +2222,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -2249,7 +2256,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -2435,7 +2442,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -2466,7 +2473,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -2497,7 +2504,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -2528,7 +2535,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -2559,7 +2566,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 26
+          "line": 31
         }
       },
       "status": "unverified",
@@ -2584,11 +2591,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -2613,11 +2621,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -2642,11 +2651,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -2671,11 +2681,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -2700,11 +2711,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -2894,7 +2906,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -2924,7 +2936,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -2954,7 +2966,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -2984,7 +2996,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3014,7 +3026,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3044,7 +3056,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3074,7 +3086,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3104,7 +3116,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3134,7 +3146,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3164,7 +3176,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1048
+          "line": 1052
         }
       },
       "status": "unverified",
@@ -3195,7 +3207,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -3226,7 +3238,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -3257,7 +3269,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -3288,7 +3300,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -3319,7 +3331,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1055
+          "line": 1059
         }
       },
       "status": "unverified",
@@ -3349,7 +3361,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -3379,7 +3391,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -3409,7 +3421,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -3439,7 +3451,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -3469,7 +3481,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 943
+          "line": 947
         }
       },
       "status": "unverified",
@@ -3502,7 +3514,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -3535,7 +3547,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -3568,7 +3580,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -3601,7 +3613,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -3634,7 +3646,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -3665,7 +3677,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -3696,7 +3708,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -3727,7 +3739,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -3758,7 +3770,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -3789,7 +3801,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -3825,7 +3837,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -3861,7 +3873,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -3897,7 +3909,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -3933,7 +3945,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -3969,7 +3981,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -4148,7 +4160,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1056
+          "line": 1060
         }
       },
       "status": "unverified",
@@ -4206,7 +4218,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 642
+          "line": 646
         }
       },
       "status": "unverified",
@@ -4240,7 +4252,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 590
+          "line": 594
         }
       },
       "status": "unverified",
@@ -4273,7 +4285,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 591
+          "line": 595
         }
       },
       "status": "unverified",
@@ -4303,7 +4315,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1059
+          "line": 1063
         }
       },
       "status": "unverified",
@@ -4330,7 +4342,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1062
+          "line": 1066
         }
       },
       "status": "unverified",
@@ -4358,7 +4370,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1062
+          "line": 1066
         }
       },
       "status": "unverified",
@@ -4389,7 +4401,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 481
+          "line": 485
         }
       },
       "status": "unverified",
@@ -4418,7 +4430,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 719
+          "line": 723
         }
       },
       "status": "unverified",
@@ -4451,7 +4463,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1059
+          "line": 1063
         }
       },
       "status": "unverified",
@@ -4482,7 +4494,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 95
+          "line": 100
         }
       },
       "status": "unverified",
@@ -4511,7 +4523,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1060
+          "line": 1064
         }
       },
       "status": "unverified",
@@ -4538,7 +4550,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1060
+          "line": 1064
         }
       },
       "status": "unverified",
@@ -4567,7 +4579,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 95
+          "line": 100
         }
       },
       "status": "unverified",
@@ -4594,7 +4606,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1059
+          "line": 1063
         }
       },
       "status": "unverified",
@@ -4621,7 +4633,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1062
+          "line": 1066
         }
       },
       "status": "unverified",
@@ -4649,7 +4661,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1062
+          "line": 1066
         }
       },
       "status": "unverified",
@@ -4676,7 +4688,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1061
+          "line": 1065
         }
       },
       "status": "unverified",
@@ -4703,7 +4715,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1061
+          "line": 1065
         }
       },
       "status": "unverified",
@@ -4730,7 +4742,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1061
+          "line": 1065
         }
       },
       "status": "unverified",
@@ -4757,7 +4769,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1060
+          "line": 1064
         }
       },
       "status": "unverified",
@@ -4789,7 +4801,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1061
+          "line": 1065
         }
       },
       "status": "unverified",
@@ -4816,7 +4828,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1061
+          "line": 1065
         }
       },
       "status": "unverified",
@@ -4846,7 +4858,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 95
+          "line": 100
         }
       },
       "status": "unverified",
@@ -4877,7 +4889,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 255
+          "line": 260
         }
       },
       "status": "unverified",
@@ -4906,7 +4918,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1057
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -4963,7 +4975,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1058
+          "line": 1062
         }
       },
       "status": "unverified",
@@ -5018,7 +5030,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1057
+          "line": 1061
         }
       },
       "status": "unverified",
@@ -5049,7 +5061,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1058
+          "line": 1062
         }
       },
       "status": "unverified",
@@ -5077,7 +5089,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 812
+          "line": 816
         }
       },
       "status": "unverified",
@@ -5105,7 +5117,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 877
+          "line": 881
         }
       },
       "status": "unverified",
@@ -5133,7 +5145,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 812
+          "line": 816
         }
       },
       "status": "unverified",
@@ -5161,7 +5173,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 812
+          "line": 816
         }
       },
       "status": "unverified",
@@ -5192,13 +5204,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -5226,7 +5239,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1028
+          "line": 1032
         }
       },
       "status": "unverified",
@@ -5260,7 +5273,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1024
+          "line": 1028
         }
       },
       "status": "unverified",
@@ -5292,7 +5305,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 227
+          "line": 232
         }
       },
       "status": "unverified",
@@ -5318,11 +5331,12 @@
         ],
         "demos": [
           "index.html",
-          "advanced.html"
+          "advanced.html",
+          "shopify.html"
         ],
         "docs": {
           "file": "README.md",
-          "line": 1026
+          "line": 1030
         }
       },
       "status": "unverified",
@@ -5347,11 +5361,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -5382,7 +5397,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 770
+          "line": 774
         }
       },
       "status": "unverified",
@@ -5414,7 +5429,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 86
+          "line": 91
         }
       },
       "status": "unverified",
@@ -5450,7 +5465,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -5472,7 +5487,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 162
+          "line": 167
         }
       },
       "status": "unverified",
@@ -5503,13 +5518,14 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "demo.js",
           "lab.js",
           "playground.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 88
+          "line": 93
         }
       },
       "status": "unverified",
@@ -5537,7 +5553,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1028
+          "line": 1032
         }
       },
       "status": "unverified",
@@ -5566,7 +5582,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 260
+          "line": 265
         }
       },
       "status": "unverified",
@@ -5595,7 +5611,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 97
+          "line": 102
         }
       },
       "status": "unverified",
@@ -5623,7 +5639,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 45
+          "line": 50
         }
       },
       "status": "unverified",
@@ -5645,7 +5661,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1038
+          "line": 1042
         }
       },
       "status": "unverified",
@@ -5667,7 +5683,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 23
+          "line": 28
         }
       },
       "status": "unverified",
@@ -5698,7 +5714,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 255
+          "line": 260
         }
       },
       "status": "unverified",
@@ -5720,7 +5736,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 89
+          "line": 94
         }
       },
       "status": "unverified",
@@ -5754,7 +5770,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1024
+          "line": 1028
         }
       },
       "status": "unverified",
@@ -5776,7 +5792,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 79
+          "line": 84
         }
       },
       "status": "unverified",
@@ -5808,7 +5824,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 227
+          "line": 232
         }
       },
       "status": "unverified",
@@ -5830,7 +5846,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 75
+          "line": 80
         }
       },
       "status": "unverified",
@@ -5857,7 +5873,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 430
+          "line": 434
         }
       },
       "status": "unverified",
@@ -5878,8 +5894,8 @@
         "tests": [],
         "demos": [],
         "docs": {
-          "file": "docs/options.md",
-          "line": 155
+          "file": "docs/html-and-wordpress.md",
+          "line": 695
         }
       },
       "status": "unverified",
@@ -5905,11 +5921,12 @@
         ],
         "demos": [
           "index.html",
-          "advanced.html"
+          "advanced.html",
+          "shopify.html"
         ],
         "docs": {
           "file": "README.md",
-          "line": 1026
+          "line": 1030
         }
       },
       "status": "unverified",
@@ -5931,7 +5948,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 907
+          "line": 911
         }
       },
       "status": "unverified",
@@ -5978,11 +5995,12 @@
         "demos": [
           "index.html",
           "advanced.html",
+          "shopify.html",
           "lab.js"
         ],
         "docs": {
           "file": "README.md",
-          "line": 790
+          "line": 794
         }
       },
       "status": "unverified",
@@ -6013,7 +6031,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 770
+          "line": 774
         }
       },
       "status": "unverified",
@@ -6045,7 +6063,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 86
+          "line": 91
         }
       },
       "status": "unverified",
@@ -6089,7 +6107,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 70
+          "line": 75
         }
       },
       "status": "unverified",
@@ -6116,7 +6134,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1397
+          "line": 1401
         }
       },
       "status": "unverified",
@@ -6152,7 +6170,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 87
+          "line": 92
         }
       },
       "status": "unverified",
@@ -6174,7 +6192,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 121
+          "line": 126
         }
       },
       "status": "unverified",
@@ -6196,7 +6214,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 298
+          "line": 303
         }
       },
       "status": "unverified",

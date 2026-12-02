@@ -30,7 +30,7 @@ const PAGES = [
   {source: 'comparison', out: 'comparison', title: 'Why ZidanForm & comparison', blurb: 'Feature matrix, trade-offs and migration notes.'},
   {source: 'validation', out: 'validation-guide', title: 'Validation compatibility', blurb: 'Native constraints, jQuery Validation, JustValidate, Parsley and submit guards.'},
   {source: 'build', out: 'build', title: 'Build & publish', blurb: 'Repository layout, scripts, subset builds, releases and Pages.'},
-  {source: 'html-and-wordpress', out: 'html-and-wordpress', title: 'Static HTML & WordPress cookbook', blurb: 'Copy-paste pages, select-only and file-only builds, WordPress, Shopify and troubleshooting.'}
+  {source: 'html-and-wordpress', out: 'html-and-wordpress', title: 'Static HTML & WordPress cookbook', blurb: 'Copy-paste pages for the full and five subset builds, WordPress, Shopify and troubleshooting.'}
 ];
 
 const AUTHORED = new Set(['index.html', 'validation.html']);

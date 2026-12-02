@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Static HTML &amp; WordPress cookbook — ZidanForm docs</title>
-  <meta name="description" content="Copy-paste pages, select-only and file-only builds, WordPress, Shopify and troubleshooting.">
+  <meta name="description" content="Copy-paste pages for the full and five subset builds, WordPress, Shopify and troubleshooting.">
   <link rel="canonical" href="https://akhtar1985.github.io/zidan-select/docs/html-and-wordpress.html">
   <meta name="theme-color" content="#4f6bed">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ZidanForm">
   <meta property="og:title" content="Static HTML &amp; WordPress cookbook — ZidanForm docs">
-  <meta property="og:description" content="Copy-paste pages, select-only and file-only builds, WordPress, Shopify and troubleshooting.">
+  <meta property="og:description" content="Copy-paste pages for the full and five subset builds, WordPress, Shopify and troubleshooting.">
   <meta property="og:url" content="https://akhtar1985.github.io/zidan-select/docs/html-and-wordpress.html">
   <meta property="og:image" content="https://akhtar1985.github.io/zidan-select/docs/demo-inputs.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
     <section class="hero docs-hero" aria-labelledby="docs-title">
       <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Documentation · reference</p>
       <h1 id="docs-title">Static HTML &amp; WordPress cookbook</h1>
-      <p class="doc-blurb">Copy-paste pages, select-only and file-only builds, WordPress, Shopify and troubleshooting.</p>
+      <p class="doc-blurb">Copy-paste pages for the full and five subset builds, WordPress, Shopify and troubleshooting.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="../playground.html">Try the playground</a>
         <a class="btn" href="index.html">All documentation</a>
@@ -89,9 +89,9 @@
 <hr>
 <h2 id="1-pick-the-files-first">1. Pick the files first</h2>
 <p>Load <strong>one</strong> build per page. Each build is standalone; a subset is not an add-on to the full bundle. Both CSS files are always needed: <code>plugin-core.css</code> carries layout and mechanics (no colours), <code>plugin-theme.css</code> carries colours, presets and skins.</p>
-<div class="table-wrap"><table><thead><tr><th>Your page needs…</th><th>Load these files</th></tr></thead><tbody><tr><td>Selects / combobox / tags only</td><td><code>dist/select/zidan-select.js</code> + <code>plugin-select-core.css</code> + <code>plugin-select-theme.css</code></td></tr><tr><td>File uploads only</td><td><code>dist/file/zidan-file.js</code> + <code>plugin-file-core.css</code> + <code>plugin-file-theme.css</code></td></tr><tr><td>Several control types together</td><td><code>zidan-form.js</code> + <code>plugin-core.css</code> + <code>plugin-theme.css</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Your page needs…</th><th>Load these files</th></tr></thead><tbody><tr><td>Selects / combobox / tags only</td><td><code>dist/select/zidan-select.js</code> + <code>plugin-select-core.css</code> + <code>plugin-select-theme.css</code></td></tr><tr><td>File uploads only</td><td><code>dist/file/zidan-file.js</code> + <code>plugin-file-core.css</code> + <code>plugin-file-theme.css</code></td></tr><tr><td>Several control types together</td><td><code>zidan-form.js</code> + <code>plugin-core.css</code> + <code>plugin-theme.css</code></td></tr><tr><td>Checkboxes / switches only</td><td><code>dist/checkbox/zidan-checkbox.js</code> + <code>plugin-checkbox-core.css</code> + <code>plugin-checkbox-theme.css</code></td></tr><tr><td>Radio groups only</td><td><code>dist/radio/zidan-radio.js</code> + <code>plugin-radio-core.css</code> + <code>plugin-radio-theme.css</code></td></tr><tr><td>Text, phone, number, date or range only</td><td><code>dist/text/zidan-text.js</code> + <code>plugin-text-core.css</code> + <code>plugin-text-theme.css</code></td></tr></tbody></table></div>
 <p>Pinned CDN URLs (replace <code>2.6.1</code> when you upgrade):</p>
-<div class="table-wrap"><table><thead><tr><th>Build</th><th>JavaScript</th><th>CSS</th></tr></thead><tbody><tr><td>Full</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js</code></td><td><code>…@2.6.1/plugin-core.css</code> + <code>…@2.6.1/plugin-theme.css</code></td></tr><tr><td>Select-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js</code></td><td><code>…@2.6.1/dist/select/plugin-select-core.css</code> + <code>…plugin-select-theme.css</code></td></tr><tr><td>File-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js</code></td><td><code>…@2.6.1/dist/file/plugin-file-core.css</code> + <code>…plugin-file-theme.css</code></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Build</th><th>JavaScript</th><th>CSS</th></tr></thead><tbody><tr><td>Full</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js</code></td><td><code>…@2.6.1/plugin-core.css</code> + <code>…@2.6.1/plugin-theme.css</code></td></tr><tr><td>Select-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js</code></td><td><code>…@2.6.1/dist/select/plugin-select-core.css</code> + <code>…plugin-select-theme.css</code></td></tr><tr><td>File-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js</code></td><td><code>…@2.6.1/dist/file/plugin-file-core.css</code> + <code>…plugin-file-theme.css</code></td></tr><tr><td>Checkbox-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js</code></td><td><code>…@2.6.1/dist/checkbox/plugin-checkbox-core.css</code> + <code>…plugin-checkbox-theme.css</code></td></tr><tr><td>Radio-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js</code></td><td><code>…@2.6.1/dist/radio/plugin-radio-core.css</code> + <code>…plugin-radio-theme.css</code></td></tr><tr><td>Text-only</td><td><code>https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js</code></td><td><code>…@2.6.1/dist/text/plugin-text-core.css</code> + <code>…plugin-text-theme.css</code></td></tr></tbody></table></div>
 <p>Prefer self-hosting? Download the same files (<code>npm pack zidan-select@2.6.1</code>, or the raw files from GitHub) and keep them next to your page:</p>
 <pre><code>my-site/
 ├─ index.html
@@ -163,6 +163,30 @@
   // or keep a container in sync automatically:
   ZidanForm.observe(scope);            // MutationObserver; destroys removed instances
 &lt;/script&gt;</code></pre>
+<hr>
+<h3 id="2f-esm-on-a-static-page">2f. ESM on a static page</h3>
+<p>The <code>.mjs</code> files are real static modules. Serve one next to the page and import it; module scripts are deferred automatically, so the DOM is ready when the code runs. Import the matching CSS subpath when you use a subset.</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/zidan/plugin-core.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/assets/zidan/plugin-theme.css&quot;&gt;
+
+&lt;form class=&quot;zidan-form&quot; id=&quot;booking&quot;&gt;…&lt;/form&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+import ZidanForm, { initZidanForms } from '/assets/zidan/zidan-form.mjs';
+
+// The module auto-inits by default. Scope a second pass to a subtree:
+initZidanForms(document.querySelector('#booking'));
+
+// Keep dynamically injected fields in sync.
+ZidanForm.observe(document.querySelector('#booking'));
+&lt;/script&gt;</code></pre>
+<p>For a subset, change the import and CSS together:</p>
+<pre><code class="language-js">import { ZidanSelect } from '/assets/zidan/zidan-select.mjs';
+import '/assets/zidan/plugin-select-core.css';
+import '/assets/zidan/plugin-select-theme.css';</code></pre>
+<p>When the bundle is served by a CDN, the import URL can point at the pinned package file:</p>
+<pre><code class="language-js">import ZidanForm from 'https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.mjs';</code></pre>
+<p>Use <code>zidan-select/pure</code> (or the <code>.mjs</code> equivalent) when the document is not ready, then call <code>initZidanForms(scope)</code> after hydration. Do not load a subset and the full build on one page.</p>
 <hr>
 <h2 id="3-complete-static-page-full-build">3. Complete static page: full build</h2>
 <p>Save this as <code>index.html</code> and open it in a browser (double-clicking the file works). Every control is enhanced automatically; the script at the bottom only pretends to submit so you can see the native <code>FormData</code>.</p>
@@ -427,7 +451,41 @@ add_action('wp_enqueue_scripts', function () {
     };&quot;, 'before');
 });</code></pre>
 <p>Prefer a CDN? Replace the three <code>$base . '…'</code> URLs with the pinned jsDelivr URLs from <a href="#1-pick-the-files-first">section 1</a>; the enqueue calls stay the same.</p>
-<h3 id="7c-add-the-form-markup">7c. Add the form markup</h3>
+<h3 id="7c-enqueue-the-es-module">7c. Enqueue the ES module</h3>
+<p>Use the module entry when the rest of the theme is module-based, or when you want an explicit scope. Upload <code>zidan-form.mjs</code> (or a subset <code>.mjs</code>) next to the classic files. WordPress prints a normal script tag, so add <code>type=&quot;module&quot;</code> through <code>script_loader_tag</code>; do not enqueue the classic and module builds together.</p>
+<pre><code class="language-php">add_action('wp_enqueue_scripts', function () {
+    if (!is_page('contact')) {
+        return;
+    }
+
+    $base = get_stylesheet_directory_uri() . '/assets/zidan';
+
+    wp_enqueue_style('zidan-core', $base . '/plugin-core.css', array(), '2.6.1');
+    wp_enqueue_style('zidan-theme', $base . '/plugin-theme.css', array('zidan-core'), '2.6.1');
+
+    // The .mjs file is a real static module, not a wrapper around the classic script.
+    wp_enqueue_script('zidan-form-esm', $base . '/zidan-form.mjs', array(), '2.6.1', true);
+    wp_add_inline_script('zidan-form-esm', &quot;window.ZIDAN_FORM_CONFIG = { autoInit: false };&quot;, 'before');
+});
+
+add_filter('script_loader_tag', function ($tag, $handle) {
+    if ('zidan-form-esm' === $handle) {
+        return str_replace('&lt;script ', '&lt;script type=&quot;module&quot; ', $tag);
+    }
+    return $tag;
+}, 10, 2);</code></pre>
+<p>With <code>autoInit: false</code>, initialise from a small module that the theme enqueues afterwards, or add the call in a template part:</p>
+<pre><code class="language-html">&lt;script type=&quot;module&quot;&gt;
+import ZidanForm, { initZidanForms } from '&lt;?php echo esc_url(get_stylesheet_directory_uri() . '/assets/zidan/zidan-form.mjs'); ?&gt;';
+
+const form = document.querySelector('#contact-form');
+if (form) {
+    initZidanForms(form);
+    ZidanForm.observe(form);
+}
+&lt;/script&gt;</code></pre>
+<p>For a subset, import <code>zidan-select.mjs</code>, <code>zidan-file.mjs</code>, <code>zidan-checkbox.mjs</code>, <code>zidan-radio.mjs</code> or <code>zidan-text.mjs</code> and enqueue that subset's core and theme CSS instead. WordPress 6.3+ also accepts <code>array('strategy' =&gt; 'defer')</code> in <code>wp_enqueue_script()</code>; a module is deferred by the browser already, so the filter above is the only extra step.</p>
+<h3 id="7d-add-the-form-markup">7d. Add the form markup</h3>
 <p>Paste this into a <strong>Custom HTML block</strong> (Gutenberg) or an Elementor <strong>HTML widget</strong>:</p>
 <pre><code class="language-html">&lt;form class=&quot;zidan-form&quot; method=&quot;post&quot; action=&quot;/contact-thanks/&quot;&gt;
   &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
@@ -447,7 +505,107 @@ add_action('wp_enqueue_scripts', function () {
   &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
 &lt;/form&gt;</code></pre>
 <p><code>class=&quot;zidan-form&quot;</code> is enough to enhance the select and the file input; the email input needs its <code>data-zidan=&quot;input&quot;</code> attribute. No script goes into the page itself — the enqueued file auto-initialises.</p>
-<h3 id="7d-wordpress-caveats">7d. WordPress caveats</h3>
+<h3 id="7e-rest-endpoint-for-ajax-and-uploads">7e. REST endpoint for AJAX and uploads</h3>
+<p>WordPress already provides nonces, REST routing and the upload API. Register one endpoint, send the form with <code>fetch()</code>, and keep the normal form action as the no-JavaScript fallback. The example accepts a CV upload and emails a notification.</p>
+<pre><code class="language-php">add_action('rest_api_init', function () {
+    register_rest_route('zidan/v1', '/contact', array(
+        'methods'  =&gt; 'POST',
+        'callback' =&gt; function (WP_REST_Request $request) {
+            // The nonce is created per page and sent in the X-WP-Nonce header.
+            if (!wp_verify_nonce($request-&gt;get_header('X-WP-Nonce'), 'wp_rest')) {
+                return new WP_Error('zidan_nonce', 'Please reload the page and try again.', array('status' =&gt; 403));
+            }
+
+            $name  = sanitize_text_field((string) $request-&gt;get_param('name'));
+            $email = sanitize_email((string) $request-&gt;get_param('email'));
+
+            if ('' === $name || !is_email($email)) {
+                return new WP_Error('zidan_fields', 'A name and a valid email are required.', array('status' =&gt; 422));
+            }
+
+            $uploaded_url = '';
+            $files        = $request-&gt;get_file_params();
+
+            if (!empty($files['cv']['name'])) {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+
+                $upload = wp_handle_upload($files['cv'], array(
+                    'test_form' =&gt; false,
+                    'mimes'     =&gt; array(
+                        'pdf' =&gt; 'application/pdf',
+                        'doc' =&gt; 'application/msword',
+                        'docx' =&gt; 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    ),
+                ));
+
+                if (isset($upload['error'])) {
+                    return new WP_Error('zidan_upload', $upload['error'], array('status' =&gt; 422));
+                }
+
+                $uploaded_url = esc_url_raw($upload['url']);
+            }
+
+            $body = &quot;Name: {$name}\nEmail: {$email}\nCV: {$uploaded_url}&quot;;
+            wp_mail(get_option('admin_email'), 'Website contact form', $body);
+
+            return array('ok' =&gt; true, 'cv' =&gt; $uploaded_url);
+        },
+        // Public form: the nonce is the spam/CSRF check. Add a capability or a
+        // rate-limit/recaptcha check here if the form is authenticated.
+        'permission_callback' =&gt; '__return_true',
+    ));
+});</code></pre>
+<p>Pass the endpoint and nonce to the page with <code>wp_localize_script()</code>, next to the enqueue:</p>
+<pre><code class="language-php">wp_localize_script('zidan-form', 'zidanFormData', array(
+    'restUrl' =&gt; esc_url_raw(rest_url('zidan/v1/contact')),
+    'nonce'   =&gt; wp_create_nonce('wp_rest'),
+));</code></pre>
+<p>Then submit the enhanced form:</p>
+<pre><code class="language-js">const form = document.querySelector('#contact-form');
+
+form.addEventListener('submit', async (event) =&gt; {
+    event.preventDefault();
+    if (!form.reportValidity()) return; // native rules + ZidanForm messages
+
+    const button = form.querySelector('[type=&quot;submit&quot;]');
+    const status = form.querySelector('[data-form-status]');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+
+    try {
+        const response = await fetch(window.zidanFormData.restUrl, {
+            method: 'POST',
+            headers: { 'X-WP-Nonce': window.zidanFormData.nonce },
+            body: new FormData(form), // includes the file input
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.message || 'Request failed');
+
+        form.reset();
+        ZidanForm.refresh(form); // restore the enhanced controls after reset
+        status.textContent = 'Thanks — your message was sent.';
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        button.disabled = false;
+    }
+});</code></pre>
+<p>The file input must be named <code>cv</code> to match <code>$files['cv']</code>. If you use ZidanForm's own upload pipeline instead, give the field <code>data-zidan-upload-url</code> pointing at a REST route or <code>admin-ajax.php</code>, then save the returned URL in a hidden field. Files sent straight to <code>wp_handle_upload()</code> are not attached to a post; use <code>media_handle_upload()</code> when you need a Media Library attachment.</p>
+<h3 id="7f-hooks-filters-and-namespaced-events">7f. Hooks, filters and namespaced events</h3>
+<p>These are the WordPress hooks used by the recipes above, plus the form-plugin hooks that are usually the right place to connect an existing form:</p>
+<div class="table-wrap"><table><thead><tr><th>Hook</th><th>When it runs</th><th>Use it for</th></tr></thead><tbody><tr><td><code>wp_enqueue_scripts</code></td><td>Front-end asset queue</td><td>Enqueue one ZidanForm build + its two CSS files</td></tr><tr><td><code>script_loader_tag</code></td><td>While printing a script tag</td><td>Add <code>type=&quot;module&quot;</code> to the <code>.mjs</code> build</td></tr><tr><td><code>wp_add_inline_script</code></td><td>Attached to an enqueued handle</td><td>Set <code>ZIDAN_FORM_CONFIG</code> before the runtime</td></tr><tr><td><code>wp_localize_script</code></td><td>Attached to an enqueued handle</td><td>Pass REST URL, nonce and theme settings</td></tr><tr><td><code>rest_api_init</code></td><td>REST bootstrap</td><td>Register the contact/upload endpoint</td></tr><tr><td><code>wp_ajax_*</code> / <code>wp_ajax_nopriv_*</code></td><td><code>admin-ajax.php</code></td><td>Legacy AJAX handlers, if the site does not use REST</td></tr><tr><td><code>wpcf7_before_send_mail</code></td><td>Contact Form 7 submission</td><td>Read CF7 fields before the mail is sent</td></tr><tr><td><code>gform_after_submission</code></td><td>Gravity Forms submission</td><td>Forward a Gravity Forms entry</td></tr><tr><td><code>wpforms_process_complete</code></td><td>WPForms submission</td><td>Run logic after WPForms validates</td></tr></tbody></table></div>
+<p>On the browser side, use ZidanForm's events rather than polling the DOM:</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Detail</th><th>Typical WordPress use</th></tr></thead><tbody><tr><td><code>zidan:init</code></td><td><code>{ instance, kind / mode }</code></td><td>Re-run layout code after a form is enhanced</td></tr><tr><td><code>zidan:change</code></td><td><code>{ instance, value, previousValue? }</code></td><td>Update a price, conditional field or summary</td></tr><tr><td><code>zidan:validation</code></td><td><code>{ instance, state, message? }</code></td><td>Mirror errors into a custom status region</td></tr><tr><td><code>zidan:upload-success</code></td><td><code>{ file, name, result }</code></td><td>Save the uploaded URL into a hidden field</td></tr><tr><td><code>zidan:upload-error</code></td><td><code>{ instance, file, name, error, message }</code></td><td>Show a retry message near the form</td></tr><tr><td><code>zidan:destroy</code></td><td>Instance</td><td>Clean up third-party widgets when a block is removed</td></tr></tbody></table></div>
+<pre><code class="language-js">document.addEventListener('zidan:upload-success', (event) =&gt; {
+    const form = event.target.closest('form');
+    const url  = form &amp;&amp; form.querySelector('[name=&quot;cv_url&quot;]');
+    if (url) url.value = event.detail.result || '';
+});
+
+// A page builder or block preview can replace the form at any time.
+const scope = document.querySelector('#contact-form');
+if (scope) ZidanForm.observe(scope);</code></pre>
+<h3 id="7g-wordpress-caveats">7g. WordPress caveats</h3>
 <ul><li><strong>Plugin/theme already loads ZidanForm?</strong> Do not enqueue a second copy. The guard keeps the first one, but duplicate files double the download.</li><li><strong>Caching/optimisation plugins</strong> (Autoptimize, WP Rocket, LiteSpeed) may combine or defer the script. If nothing is enhanced, check the page source for <code>zidan-form</code>; exclude the three files from combination/minification while debugging.</li><li><strong>Contact Form 7 / Gravity Forms / WPForms</strong> generate their own markup and CSS. ZidanForm can lift selects inside those forms with <code>formTargets: ['#their-form-id']</code>, but visual conflicts are likely; test one form before applying it site-wide.</li><li><strong>Page builders</strong> usually preserve <code>data-*</code> attributes. If a builder strips them, keep the element IDs and initialise through <code>ZIDAN_FORM_CONFIG.targets</code> instead.</li><li><strong>CSS order</strong>: framework CSS → <code>plugin-core.css</code> → <code>plugin-theme.css</code> → child-theme overrides. On Bootstrap/Tailwind sites also set <code>data-zidan-framework=&quot;bootstrap&quot;</code> (or <code>&quot;tailwind&quot;</code>) on <code>&lt;html&gt;</code> or the form.</li></ul>
 <hr>
 <h2 id="8-other-hosts-and-website-builders">8. Other hosts and website builders</h2>

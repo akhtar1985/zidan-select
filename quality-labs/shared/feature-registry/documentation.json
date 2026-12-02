@@ -4,12 +4,12 @@
     "name": "zidan-select",
     "version": "2.6.1"
   },
-  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
+  "sourceHash": "80fd8674a0ab496f4a5cfd905b197118cd04a4ff8fdf21614fe17cb6bd58b28a",
   "documentation": [
     {
       "id": "ZS-DOC-readme-md",
       "file": "README.md",
-      "bytes": 86512,
+      "bytes": 86779,
       "headings": [
         "ZidanForm",
         "Which files should you load?",
@@ -63,11 +63,12 @@
     {
       "id": "ZS-DOC-docs-build-md",
       "file": "docs/build.md",
-      "bytes": 23139,
+      "bytes": 26157,
       "headings": [
         "Build & publish",
         "Layout",
         "Which files should you load?",
+        "Using the npm package",
         "Scripts",
         "dist/ output",
         "Minified files",
@@ -88,11 +89,12 @@
     {
       "id": "ZS-DOC-docs-comparison-md",
       "file": "docs/comparison.md",
-      "bytes": 7066,
+      "bytes": 8330,
       "headings": [
         "How ZidanForm compares",
         "At a glance",
         "What you get with ZidanForm",
+        "Modular builds and ESM",
         "Trade-offs to know",
         "Choose ZidanForm when…",
         "Choose another library when…",
@@ -136,7 +138,7 @@
     {
       "id": "ZS-DOC-docs-html-and-wordpress-md",
       "file": "docs/html-and-wordpress.md",
-      "bytes": 33178,
+      "bytes": 43842,
       "headings": [
         "Static HTML & WordPress cookbook",
         "1. Pick the files first",
@@ -146,6 +148,7 @@
         "2c. Config targets by ID or class (no inline `zidanSelect` call)",
         "2d. Direct call by ID or class",
         "2e. Content rendered after page load",
+        "2f. ESM on a static page",
         "3. Complete static page: full build",
         "4. Complete select-only page",
         "5. Complete file-only page",
@@ -153,8 +156,11 @@
         "7. WordPress",
         "7a. Put the files in place",
         "7b. Enqueue them from `functions.php`",
-        "7c. Add the form markup",
-        "7d. WordPress caveats",
+        "7c. Enqueue the ES module",
+        "7d. Add the form markup",
+        "7e. REST endpoint for AJAX and uploads",
+        "7f. Hooks, filters and namespaced events",
+        "7g. WordPress caveats",
         "8. Other hosts and website builders",
         "9. Shopify",
         "9a. Add the files to the theme",

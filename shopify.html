@@ -31,7 +31,7 @@
       margin: 0;
       background: var(--sp-bg);
       color: var(--sp-ink);
-      font-family: inherit;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.55;
     }
     a { color: var(--sp-accent); }
@@ -94,7 +94,9 @@
     .sp-section h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.8vw, 1.8rem); letter-spacing: -0.025em; }
     .sp-section > p { margin: 0 0 18px; color: var(--ink-soft); max-width: 75ch; }
     .sp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    @media (min-width: 760px) { .sp-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 760px) { .sp-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .sp-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 760px) and (max-width: 1099px) { .sp-grid.cols-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
     .sp-card {
       min-width: 0;
       background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.9);
@@ -106,9 +108,9 @@
     .sp-card ol { margin: 0; padding-left: 18px; color: var(--sp-muted); font-size: 0.84rem; }
     .sp-snippet { position: relative; margin: 0; }
     .sp-snippet pre {
-      margin: 0; padding: 14px 14px; border-radius: 11px; background: #0f1115; color: #e7e9ee;
+      margin: 0; padding: 34px 14px 14px; border-radius: 11px; background: #0f1115; color: #e7e9ee;
       font: 0.76rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
-      overflow: auto; max-height: 340px;
+      overflow: auto; max-height: 340px; white-space: pre-wrap; overflow-wrap: anywhere;
     }
     .sp-copy {
       position: absolute; top: 8px; right: 8px; padding: 4px 9px; border-radius: 7px;
@@ -129,7 +131,13 @@
       .sp-section { margin-top: 40px; }
       .sp-card { padding: 18px; }
     }
-  </style>
+  .sp-callout { margin: 16px 0 0; padding: 14px 16px; border-left: 3px solid var(--sp-accent); border-radius: 10px; background: var(--sp-accent-soft); font-size: 0.86rem; color: var(--ink-soft); }
+.sp-callout strong { color: var(--sp-ink); }
+.sp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.sp-table th, .sp-table td { padding: 9px 10px; border-bottom: 1px solid var(--sp-line); text-align: left; vertical-align: top; }
+.sp-table th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sp-muted); }
+.sp-table code { font-size: 0.78rem; }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#product">Skip to product</a>
@@ -293,11 +301,29 @@
     <section class="sp-section" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install it in a Shopify theme</h2>
       <p>
-        Upload the three files to the theme's <strong>Assets</strong> folder (Online Store → Themes
-        → Edit code, or <code>shopify theme push</code>), then reference them in
-        <code>layout/theme.liquid</code>. <code>asset_url</code> serves them from Shopify's CDN.
-        Place the CSS after the theme's base stylesheet so your overrides still win.
-      </p>
+Every build is version <strong>2.6.1</strong>. Upload one build to the theme's
+<strong>Assets</strong> folder (Online Store → Themes → Edit code, or
+<code>shopify theme push</code>), then reference it from <code>layout/theme.liquid</code>.
+<code>asset_url</code> serves the files from Shopify's CDN. Place the CSS after the theme's
+base stylesheet so overrides still win.
+</p>
+<div class="sp-card">
+<h3>Pick one build — do not combine the full bundle with a subset</h3>
+<div class="sp-table-wrap">
+<table class="sp-table">
+<thead><tr><th>Page needs</th><th>Upload to Assets</th><th>Use in Liquid</th></tr></thead>
+<tbody>
+<tr><td>Several control families</td><td><code>zidan-form.js</code>, <code>plugin-core.css</code>, <code>plugin-theme.css</code></td><td><code>zidan-form.js</code></td></tr>
+<tr><td>Only variants / selects</td><td><code>zidan-select.js</code>, <code>plugin-select-core.css</code>, <code>plugin-select-theme.css</code></td><td><code>zidan-select.js</code></td></tr>
+<tr><td>Only artwork uploads</td><td><code>zidan-file.js</code>, <code>plugin-file-core.css</code>, <code>plugin-file-theme.css</code></td><td><code>zidan-file.js</code></td></tr>
+<tr><td>Only switches / checkboxes</td><td><code>zidan-checkbox.js</code> + its two CSS files</td><td><code>zidan-checkbox.js</code></td></tr>
+<tr><td>Only radio groups</td><td><code>zidan-radio.js</code> + its two CSS files</td><td><code>zidan-radio.js</code></td></tr>
+<tr><td>Only text, phone, number, date or range</td><td><code>zidan-text.js</code> + its two CSS files</td><td><code>zidan-text.js</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="sp-note">Shopify Assets stores files flat. Rename each file only if the theme already uses that name, and keep the matching core + theme CSS together.</p>
+</div>
       <div class="sp-grid cols-3">
         <div class="sp-card">
           <h3>1. theme.liquid</h3>
@@ -370,7 +396,161 @@
       </div>
     </section>
 
-    <section class="sp-section" aria-labelledby="limits-title">
+    <section class="sp-section" id="esm" aria-labelledby="esm-title">
+<h2 id="esm-title">ESM, section JavaScript and the API</h2>
+<p>
+The classic files above are enough for most themes. When the theme already uses modules, or the
+form is rendered by a section, use the static <code>.mjs</code> build and initialise explicitly.
+</p>
+<div class="sp-grid cols-3">
+<div class="sp-card">
+<h3>Load the ESM build</h3>
+<p>Upload <code>zidan-form.mjs</code> as <code>zidan-form.esm.js</code> (Shopify Assets accepts <code>.js</code>; the contents stay an ES module). Keep the two CSS files.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-esm-head">Copy</button>
+<pre id="liquid-esm-head">{{ 'plugin-core.css' | asset_url | stylesheet_tag }}
+{{ 'plugin-theme.css' | asset_url | stylesheet_tag }}
+
+&lt;script type="module"&gt;
+import ZidanForm from "{{ 'zidan-form.esm.js' | asset_url }}";
+window.ZidanForm = ZidanForm;
+&lt;/script&gt;</pre>
+</div>
+</div>
+<div class="sp-card">
+<h3>Initialise a section</h3>
+<p>Product sections are re-rendered by the theme editor and cart AJAX. Scope init to the section, then observe it for replacements.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-section-js">Copy</button>
+<pre id="liquid-section-js">&lt;div id="product-{{ section.id }}" data-zidan-theme="modern"&gt;
+{% comment %} product form markup {% endcomment %}
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import ZidanForm, { initZidanForms } from "{{ 'zidan-form.esm.js' | asset_url }}";
+const root = document.getElementById("product-{{ section.id }}");
+if (root) {
+initZidanForms(root);
+ZidanForm.observe(root);
+}
+&lt;/script&gt;</pre>
+</div>
+</div>
+<div class="sp-card">
+<h3>Listen for changes</h3>
+<p>Use the native select or the namespaced event. Native <code>change</code> still fires, so Dawn price/availability code keeps working.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-api">Copy</button>
+<pre id="liquid-api">const select = document.querySelector('#variant-select');
+
+select.addEventListener('zidan:change', (event) => {
+  // event.detail = { instance, value, previousValue }
+  console.log('variant', event.detail.value);
+});
+
+document.addEventListener('zidan:upload-success', (event) => {
+  const form = event.target.closest('form');
+  const hidden = form.querySelector('[name="properties[Artwork URL]"]');
+  if (hidden) hidden.value = event.detail.result || '';
+});
+
+// Later: refresh after AJAX markup, or tear down one subtree.
+ZidanForm.refresh(document.querySelector('#product-form'));
+// ZidanForm.destroy(document.querySelector('#product-form'));</pre>
+</div>
+</div>
+</div>
+<p class="sp-callout"><strong>One runtime per page.</strong> If another app or section already loaded the classic full build, do not also load the module. The first runtime owns <code>window.ZidanForm</code>; a second copy is ignored but still downloads.</p>
+</section>
+
+<section class="sp-section" id="ajax" aria-labelledby="ajax-title">
+<h2 id="ajax-title">AJAX cart and app-proxy uploads</h2>
+<p>
+Shopify's Cart API accepts the same form fields ZidanForm enhances. Validate with the native form,
+post to <code>cart/add.js</code>, then let the theme refresh its cart drawer or section.
+</p>
+<div class="sp-grid cols-3">
+<div class="sp-card">
+<h3>AJAX add to cart</h3>
+<p>Keep a normal product form as the no-JS fallback and add <code>data-zidan-cart</code>.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-ajax-form">Copy</button>
+<pre id="liquid-ajax-form">&lt;form action="{{ routes.cart_add_url }}" method="post"
+class="zidan-form" data-zidan-cart&gt;
+&lt;input type="hidden" name="form_type" value="product"&gt;
+&lt;input type="hidden" name="utf8" value="✓"&gt;
+&lt;select name="id" class="zidan-select" required&gt;
+{% for variant in product.variants %}
+&lt;option value="{{ variant.id }}"&gt;{{ variant.title }}&lt;/option&gt;
+{% endfor %}
+&lt;/select&gt;
+&lt;input type="number" name="quantity" value="1" min="1"
+data-zidan="input" data-zidan-stepper="stacked"&gt;
+&lt;button type="submit"&gt;Add to cart&lt;/button&gt;
+&lt;/form&gt;</pre>
+</div>
+</div>
+<div class="sp-card">
+<h3>Submit handler</h3>
+<p>Use <code>reportValidity()</code> so ZidanForm and native validation agree, then post the form data.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-ajax-js">Copy</button>
+<pre id="liquid-ajax-js">document.addEventListener('submit', async (event) => {
+  const form = event.target.closest('[data-zidan-cart]');
+  if (!form) return;
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  const body = new FormData(form);
+  body.append('sections', 'cart-drawer,cart-icon-bubble');
+  body.append('sections_url', window.location.pathname);
+
+  try {
+    const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.description || payload.message);
+    document.dispatchEvent(new CustomEvent('cart:updated', { detail: payload }));
+  } catch (error) {
+    const message = form.querySelector('[data-cart-error]');
+    if (message) message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});</pre>
+</div>
+</div>
+<div class="sp-card">
+<h3>Upload through an app proxy</h3>
+<p>Create an app proxy such as <code>/apps/artwork</code>, then point the field at its upload endpoint and save the returned URL in a line-item property.</p>
+<div class="sp-snippet">
+<button class="sp-copy" type="button" data-copy="liquid-app-proxy">Copy</button>
+<pre id="liquid-app-proxy">&lt;input type="hidden" name="properties[Artwork URL]" value=""&gt;
+&lt;input id="artwork" type="file" name="artwork"
+data-zidan="file" data-zidan-max-files="1"
+data-zidan-upload-url="/apps/artwork/upload"
+data-zidan-upload-response-path="url"
+data-zidan-upload-error-path="error"
+data-zidan-upload-data='{"shop":"{{ shop.permanent_domain }}"}'&gt;
+
+&lt;script type="module"&gt;
+document.getElementById('artwork').addEventListener('zidan:upload-success', (event) => {
+  const input = document.querySelector('[name="properties[Artwork URL]"]');
+  if (input) input.value = event.detail.result;
+});
+&lt;/script&gt;</pre>
+</div>
+</div>
+</div>
+<p class="sp-callout"><strong>Cart limits still apply.</strong> File inputs cannot send binary data to <code>cart/add.js</code>. Upload first through the proxy, then add the returned URL as a property; the app must verify the request and store the file outside the theme.</p>
+</section>
+
+<section class="sp-section" aria-labelledby="limits-title">
       <h2 id="limits-title">What Shopify allows</h2>
       <p>Storefront themes are fully editable; the checkout is not.</p>
       <div class="sp-limits">

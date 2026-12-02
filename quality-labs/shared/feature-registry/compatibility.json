@@ -4,13 +4,13 @@
     "name": "zidan-select",
     "version": "2.6.1"
   },
-  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
+  "sourceHash": "80fd8674a0ab496f4a5cfd905b197118cd04a4ff8fdf21614fe17cb6bd58b28a",
   "compatibility": {
     "browsers": {
       "claim": "| Engine | Version | Notes | | --- | --- | --- | | Chrome / Edge | 105+ | Full theme + scrollbar control. | | Firefox | 121+ | All controls; scrollbars keep the native thin gutter and scrollbar-color (no gradients, no thumb hover). | | Safari / iOS Safari | 15.4+ | All controls; overlay scrollbars follow OS settings. | | Node / SSR | 18+ | Import is side-effect free without a DOM; initialise after hydration. | prefers-reduced-motion and forced-colors are respected. :has() is not required. ---",
       "source": {
         "file": "README.md",
-        "line": 1368
+        "line": 1372
       },
       "status": "unverified"
     },
@@ -18,7 +18,7 @@
       "claim": "Integration guides exist; no native React/Vue/Svelte/Angular package is claimed.",
       "source": {
         "file": "README.md",
-        "line": 145
+        "line": 150
       },
       "status": "unverified"
     },
@@ -26,7 +26,7 @@
       "claim": "WordPress/Shopify cookbook pages exist; they are guides, not plugins.",
       "source": {
         "file": "README.md",
-        "line": 455
+        "line": 459
       },
       "status": "unverified"
     }

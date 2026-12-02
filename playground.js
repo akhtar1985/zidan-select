@@ -131,6 +131,27 @@
           ]
         },
         {
+ title: 'Remote / async (optional)',
+ fields: [
+ text('fetchUrl', 'AJAX endpoint URL', ''),
+ choice('fetchMethod', 'Request method', [['GET', 'GET'], ['POST', 'POST']], 'GET', null, true),
+ text('fetchItemsPath', 'Items path in response', ''),
+ number('fetchPageSize', 'Page size (0 = one request)', 0),
+ text('fetchQueryParam', 'Search parameter', 'q'),
+ text('fetchPageParam', 'Page parameter', 'page'),
+ text('fetchSkipParam', 'Offset parameter (blank = use page)', ''),
+ text('fetchPageSizeParam', 'Page-size parameter', 'limit'),
+ text('fetchParams', 'Extra query parameters (JSON)', ''),
+ text('fetchBody', 'Request body (JSON, POST only)', '', function (s2) { return s2.fetchMethod === 'POST'; }),
+ text('fetchHeaders', 'Request headers (JSON)', ''),
+ choice('fetchCredentials', 'Credentials', [['same-origin', 'Same origin'], ['include', 'Include'], ['omit', 'Omit']], 'same-origin'),
+ number('debounce', 'Debounce (ms)', 250),
+ number('minChars', 'Minimum characters before fetch', 0),
+ bool('autoLoadMore', 'Load more on scroll', true),
+ bool('cacheResults', 'Cache pages per query', true)
+ ]
+ },
+ {
           title: 'Messages',
           fields: [
             text('noResultsText', 'No results text', 'No results found'),
@@ -151,6 +172,7 @@
             bool('editable', 'F2 / double-click rename', false, function (s) { return s.mode === 'tags'; }, true),
             bool('allowFreeText', 'Allow free text', true, function (s) { return s.mode === 'tags'; }),
             text('delimiters', 'Tag delimiter characters', ',', function (s) { return s.mode === 'tags'; }),
+ text('valueDelimiter', 'Native value separator', ',', function (s) { return s.mode === 'tags'; }),
             text('suggestions', 'Tag suggestions (comma list)', '', function (s) { return s.mode === 'tags'; }),
             bool('commitOnTab', 'Commit on Tab', false, function (s) { return s.mode === 'tags'; }),
             bool('commitOnBlur', 'Commit on blur', false, function (s) { return s.mode === 'tags'; })
@@ -168,8 +190,12 @@
           virtual: 'auto', virtualThreshold: 150,
           noResultsText: 'No results found', emptyText: 'No options', loadingText: 'Searching…',
           loadMoreText: 'Load more', clearText: 'Clear selection', locale: '', requiredText: 'Please select an option.',
+ fetchUrl: '', fetchMethod: 'GET', fetchItemsPath: '', fetchPageSize: 0,
+ fetchQueryParam: 'q', fetchPageParam: 'page', fetchSkipParam: '', fetchPageSizeParam: 'limit',
+ fetchParams: '', fetchBody: '', fetchHeaders: '', fetchCredentials: 'same-origin',
+ debounce: 250, minChars: 0, autoLoadMore: true, cacheResults: true,
           maxTags: '', minTagLength: 1, maxTagLength: '', reorderable: false, editable: false,
-          allowFreeText: true, delimiters: ',', suggestions: '', commitOnTab: false, commitOnBlur: false, required: false,
+          allowFreeText: true, delimiters: ',', valueDelimiter: ',', suggestions: '', commitOnTab: false, commitOnBlur: false, required: false,
           disabled: false, validation: ''
         };
       }
@@ -821,6 +847,22 @@
         attrs += attr('data-zidan-allow-free-text', s.allowFreeText ? 'true' : 'false');
       }
       attrs += attr('data-zidan-validation', s.validation);
+      if (s.fetchUrl) {
+        attrs += attr('data-zidan-fetch-url', s.fetchUrl);
+        attrs += attr('data-zidan-fetch-method', s.fetchMethod);
+        attrs += attr('data-zidan-fetch-items-path', s.fetchItemsPath);
+        if (Number(s.fetchPageSize) > 0) attrs += attr('data-zidan-fetch-page-size', s.fetchPageSize);
+        attrs += attr('data-zidan-fetch-query-param', s.fetchQueryParam);
+        attrs += attr('data-zidan-fetch-page-param', s.fetchPageParam);
+        attrs += attr('data-zidan-fetch-skip-param', s.fetchSkipParam);
+        attrs += attr('data-zidan-fetch-page-size-param', s.fetchPageSizeParam);
+        attrs += attr('data-zidan-fetch-params', s.fetchParams);
+        if (s.fetchMethod === 'POST') attrs += attr('data-zidan-fetch-body', s.fetchBody);
+        attrs += attr('data-zidan-fetch-headers', s.fetchHeaders);
+        attrs += attr('data-zidan-fetch-credentials', s.fetchCredentials);
+        attrs += attr('data-zidan-auto-load-more', s.autoLoadMore ? 'true' : 'false');
+        attrs += attr('data-zidan-cache-results', s.cacheResults ? 'true' : 'false');
+      }
     }
     if (multi) attrs += flag('multiple', true);
     if (s.required) attrs += flag('required', true);
@@ -1074,7 +1116,11 @@
       if (value === '' || value === null || value === undefined) return;
       out += '  ' + key + ': ' + JSON.stringify(value) + ',\n';
     }
-    if (kind === 'select') {
+    function parseJsonOption(value) {
+    if (!String(value || '').trim()) return null;
+    try { return JSON.parse(value); } catch (error) { return null; }
+  }
+  if (kind === 'select') {
       add('mode', s.mode);
       add('layout', s.layout);
       add('theme', s.theme);
@@ -1114,7 +1160,31 @@
         if (s.suggestions) add('suggestions', String(s.suggestions).split(',').map(function (v) { return v.trim(); }).filter(Boolean));
         add('commitOnTab', !!s.commitOnTab);
         add('commitOnBlur', !!s.commitOnBlur);
+        if (s.valueDelimiter) add('valueDelimiter', s.valueDelimiter);
       }
+      if (s.fetchUrl) {
+        add('fetchUrl', s.fetchUrl);
+        add('fetchMethod', s.fetchMethod);
+        add('fetchItemsPath', s.fetchItemsPath);
+        if (Number(s.fetchPageSize) > 0) add('fetchPageSize', Number(s.fetchPageSize));
+        add('fetchQueryParam', s.fetchQueryParam);
+        add('fetchPageParam', s.fetchPageParam);
+        add('fetchSkipParam', s.fetchSkipParam);
+        add('fetchPageSizeParam', s.fetchPageSizeParam);
+        var fetchParams = parseJsonOption(s.fetchParams);
+        if (fetchParams) add('fetchParams', fetchParams);
+        if (s.fetchMethod === 'POST') {
+          var fetchBody = parseJsonOption(s.fetchBody);
+          add('fetchBody', fetchBody !== null ? fetchBody : s.fetchBody);
+        }
+        var fetchHeaders = parseJsonOption(s.fetchHeaders);
+        if (fetchHeaders) add('fetchHeaders', fetchHeaders);
+        add('fetchCredentials', s.fetchCredentials);
+        add('autoLoadMore', s.autoLoadMore);
+        add('cacheResults', s.cacheResults);
+      }
+      if (Number(s.debounce) >= 0) add('debounce', Number(s.debounce));
+      if (Number(s.minChars) >= 0) add('minChars', Number(s.minChars));
     }
     if (kind === 'file') {
       add('variant', s.variant);
