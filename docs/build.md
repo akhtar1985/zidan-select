@@ -111,7 +111,7 @@ prebuilt monolith. Add `dist/` to `.gitignore`; it is regenerated at publish tim
 | Radio-only | `/dist/radio/zidan-radio.min.js` — ≈33 kB | `/dist/radio/plugin-radio-core.min.css` — ≈5 kB | `/dist/radio/plugin-radio-theme.min.css` — ≈31 kB |
 | Text-only | `/dist/text/zidan-text.min.js` — ≈65 kB | `/dist/text/plugin-text-core.min.css` — ≈13 kB | `/dist/text/plugin-text-theme.min.css` — ≈31 kB |
 
-Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.0` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
+Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
 Use these package files rather than relying on a CDN's auto-minification.
 Check the three you use with `curl -I` before changing a version, then update the URLs in the
 README, the demo build cards and the playground in the same commit.
@@ -241,7 +241,8 @@ git push origin main --follow-tags
 `scripts/release.mjs` is the whole release:
 
 1. writes the new version into `package.json`, `package-lock.json`, the banner and `VERSION` in
-   `zidan-form.js`, both CSS banners, the README CDN URLs, `index.html`, `advanced.html`,
+   `zidan-form.js`, the runtime `VERSION` in `src/core/shared.mjs`, both CSS banners, the
+ README CDN URLs, `index.html`, `advanced.html`,
    `docs/build.md` and `docs/html-and-wordpress.md`;
 2. moves `## [Unreleased]` in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD` — write your notes
    there, or pass `--note "…"`; it refuses to cut a release with no notes;
@@ -290,10 +291,10 @@ move the tag: the run reads the version from `package.json` at that ref, which i
 artefact in step with `vX.Y.Z`.
 
 ```bash
-gh workflow run release.yml --ref v2.6.0   # any existing tag
+gh workflow run release.yml --ref v2.6.1   # any existing tag
 gh run watch
-npm view zidan-select dist-tags            # latest should be 2.6.0
-npm view zidan-select@2.6.0 version
+npm view zidan-select dist-tags            # latest should be 2.6.1
+npm view zidan-select@2.6.1 version
 ```
 
 A `workflow_dispatch` run skips the push-only guards and the "Create the GitHub release" step, so
@@ -301,8 +302,8 @@ create the Release yourself when the panel is empty — the body comes from the 
 section the workflow uses:
 
 ```bash
-node scripts/changelog-section.mjs 2.6.0 --output .build/notes-2.6.0.md
-gh release create v2.6.0 --title v2.6.0 --notes-file .build/notes-2.6.0.md --verify-tag
+node scripts/changelog-section.mjs 2.6.1 --output .build/notes-2.6.1.md
+gh release create v2.6.1 --title v2.6.1 --notes-file .build/notes-2.6.1.md --verify-tag
 ```
 
 Use `--output`, not a shell redirect. Windows PowerShell turns `>` into UTF-16LE, which

@@ -11,6 +11,8 @@ heading, bumps every version site in the repository, commits and tags. See
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-02
+
 ### Highlights
 
 - Every published entry is now built from the same modular ESM source graph: full,
@@ -92,6 +94,8 @@ heading, bumps every version site in the repository, commits and tags. See
 
 ### Fixed
 
+- The release script now bumps the runtime `VERSION` in `src/core/shared.mjs`, so packaged
+  entries report the same version as `package.json` after a release.
 - The `.mjs` entry points now read the API from `window.ZidanForm.api` instead of the
   `window.ZidanForm` namespace object, so native browser imports and browser-targeted
   bundles no longer throw `core script did not expose an API`. A regression test imports

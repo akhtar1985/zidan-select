@@ -108,10 +108,10 @@ jobs:
             echo "release $tag already exists"
           elif [ -s "$notes" ]; then
             echo "using the CHANGELOG.md section for $version ($(wc -l < "$notes") lines)"
-            gh release create "$tag" --title "$tag" --notes-file "$notes" --verify-tag
+            gh release create "$tag" --title "zidan-select $tag" --notes-file "$notes" --verify-tag
           else
             echo "no CHANGELOG.md section for $version; generating notes from commits"
-            gh release create "$tag" --title "$tag" --generate-notes --verify-tag
+            gh release create "$tag" --title "zidan-select $tag" --generate-notes --verify-tag
           fi
 
       - name: Summarise

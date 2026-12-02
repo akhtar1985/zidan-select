@@ -27,16 +27,16 @@ Load **one** build per page. A subset is not an add-on: never load it together w
 bundle. Each build owns its own runtime and registry, so loading more than one is additive, not
 deduplicated.
 
-Sizes measure the current source build; CDN links pin the 2.6.0 release.
+Sizes measure the current source build; CDN links pin the 2.6.1 release.
 
 | Build | JavaScript size | JavaScript (CDN) | CSS (CDN) |
 | --- | --- | --- | --- |
-| Full — every control | ≈293 kB raw · ≈174 kB minified | [zidan-form.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js) | [plugin-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-core.css) + [plugin-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-theme.css) |
-| Select-only | ≈125 kB raw · ≈77 kB minified | [zidan-select.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js) | [plugin-select-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.css) + [plugin-select-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.css) |
-| File-only | ≈109 kB raw · ≈65 kB minified | [zidan-file.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js) | [plugin-file-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.css) + [plugin-file-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css) |
-| Checkbox-only | ≈54 kB raw · ≈33 kB minified | [zidan-checkbox.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js) | [plugin-checkbox-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css) + [plugin-checkbox-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css) |
-| Radio-only | ≈55 kB raw · ≈33 kB minified | [zidan-radio.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js) | [plugin-radio-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css) + [plugin-radio-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css) |
-| Text-only | ≈112 kB raw · ≈65 kB minified | [zidan-text.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js) | [plugin-text-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css) + [plugin-text-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css) |
+| Full — every control | ≈293 kB raw · ≈174 kB minified | [zidan-form.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js) | [plugin-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-core.css) + [plugin-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-theme.css) |
+| Select-only | ≈125 kB raw · ≈77 kB minified | [zidan-select.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js) | [plugin-select-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.css) + [plugin-select-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.css) |
+| File-only | ≈109 kB raw · ≈65 kB minified | [zidan-file.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js) | [plugin-file-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.css) + [plugin-file-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.css) |
+| Checkbox-only | ≈54 kB raw · ≈33 kB minified | [zidan-checkbox.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js) | [plugin-checkbox-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.css) + [plugin-checkbox-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.css) |
+| Radio-only | ≈55 kB raw · ≈33 kB minified | [zidan-radio.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js) | [plugin-radio-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.css) + [plugin-radio-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.css) |
+| Text-only | ≈112 kB raw · ≈65 kB minified | [zidan-text.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js) | [plugin-text-core.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.css) + [plugin-text-theme.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.css) |
 
 Copyable snippets, ESM files and per-file sizes live in
 [Select-only, file-only, checkbox-only, radio-only and text-only builds](#select-only-file-only-checkbox-only-radio-only-and-text-only-builds); the
@@ -54,12 +54,12 @@ same pinned bytes:
 
 | Build | JS (min) | CSS (min) |
 | --- | --- | --- |
-| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/zidan-form.min.js) — ≈174 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-core.min.css) — ≈33 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-theme.min.css) — ≈44 kB |
-| Select-only | [zidan-select.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.min.js) — ≈77 kB | [plugin-select-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.min.css) — ≈10 kB + [plugin-select-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.min.css) — ≈29 kB |
-| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.min.js) — ≈65 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.min.css) — ≈7 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.min.css) — ≈34 kB |
-| Checkbox-only | [zidan-checkbox.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.min.js) — ≈33 kB | [plugin-checkbox-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.min.css) — ≈9 kB + [plugin-checkbox-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.min.css) — ≈31 kB |
-| Radio-only | [zidan-radio.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.min.js) — ≈33 kB | [plugin-radio-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.min.css) — ≈5 kB + [plugin-radio-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.min.css) — ≈31 kB |
-| Text-only | [zidan-text.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.min.js) — ≈65 kB | [plugin-text-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.min.css) — ≈13 kB + [plugin-text-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.min.css) — ≈31 kB |
+| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/zidan-form.min.js) — ≈174 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-core.min.css) — ≈33 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-theme.min.css) — ≈44 kB |
+| Select-only | [zidan-select.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.min.js) — ≈77 kB | [plugin-select-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.min.css) — ≈10 kB + [plugin-select-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.min.css) — ≈29 kB |
+| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.min.js) — ≈65 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.min.css) — ≈7 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.min.css) — ≈34 kB |
+| Checkbox-only | [zidan-checkbox.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js) — ≈33 kB | [plugin-checkbox-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.min.css) — ≈9 kB + [plugin-checkbox-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.min.css) — ≈31 kB |
+| Radio-only | [zidan-radio.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js) — ≈33 kB | [plugin-radio-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.min.css) — ≈5 kB + [plugin-radio-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.min.css) — ≈31 kB |
+| Text-only | [zidan-text.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js) — ≈65 kB | [plugin-text-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.min.css) — ≈13 kB + [plugin-text-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.min.css) — ≈31 kB |
 
 - **One runtime, two formats** — `zidan-form.js` (classic script, UMD-ish) and `zidan-form.mjs` (static ES module) carry the same full API. Optional helper-only modules such as `zidan-select/phone` do not load it.
 - **Split CSS** — `plugin-core.css` (structure only) and `plugin-theme.css` (tokens, presets, skins).
@@ -263,9 +263,9 @@ import { formatPhone, detectPhoneCountry } from 'zidan-select/phone';
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js"></script>
 ```
 
 `plugin-core.css` must come first. Load your own theme file *after* `plugin-theme.css` to
@@ -297,13 +297,13 @@ override presets.
 
 Copyable URLs for the published files (pin the version in production):
 
-- `zidan-form.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.js>
-- `zidan-form.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/zidan-form.min.js>
-- `zidan-form.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/zidan-form.mjs>
-- `plugin-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-core.css>
-- `plugin-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-core.min.css>
-- `plugin-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/plugin-theme.css>
-- `plugin-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/plugin-theme.min.css>
+- `zidan-form.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js>
+- `zidan-form.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/zidan-form.min.js>
+- `zidan-form.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.mjs>
+- `plugin-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-core.css>
+- `plugin-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-core.min.css>
+- `plugin-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-theme.css>
+- `plugin-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-theme.min.css>
 - npm package — <https://www.npmjs.com/package/zidan-select>
 - Source — <https://github.com/akhtar1985/zidan-select>
 
@@ -333,49 +333,49 @@ still hand-maintained and will move onto the same graph separately.
 
 Copyable CDN URLs (pin the version):
 
-- `zidan-select.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js>
-- `zidan-select.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.min.js>
-- `zidan-select.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.mjs>
-- `plugin-select-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.css>
-- `plugin-select-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.min.css>
-- `plugin-select-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.css>
-- `plugin-select-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.min.css>
-- `zidan-file.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js>
-- `zidan-file.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.min.js>
-- `zidan-file.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.mjs>
-- `plugin-file-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.css>
-- `plugin-file-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.min.css>
-- `plugin-file-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css>
-- `plugin-file-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.min.css>
-- `zidan-checkbox.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js>
-- `zidan-checkbox.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.min.js>
-- `zidan-checkbox.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.mjs>
-- `plugin-checkbox-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css>
-- `plugin-checkbox-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.min.css>
-- `plugin-checkbox-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css>
-- `plugin-checkbox-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.min.css>
-- `zidan-radio.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js>
-- `zidan-radio.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.min.js>
-- `zidan-radio.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.mjs>
-- `plugin-radio-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css>
-- `plugin-radio-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.min.css>
-- `plugin-radio-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css>
-- `plugin-radio-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.min.css>
-- `zidan-text.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js>
-- `zidan-text.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.min.js>
-- `zidan-text.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.mjs>
-- `plugin-text-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css>
-- `plugin-text-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.min.css>
-- `plugin-text-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css>
-- `plugin-text-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.min.css>
+- `zidan-select.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js>
+- `zidan-select.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.min.js>
+- `zidan-select.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.mjs>
+- `plugin-select-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.css>
+- `plugin-select-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.min.css>
+- `plugin-select-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.css>
+- `plugin-select-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.min.css>
+- `zidan-file.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js>
+- `zidan-file.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.min.js>
+- `zidan-file.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.mjs>
+- `plugin-file-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.css>
+- `plugin-file-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.min.css>
+- `plugin-file-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.css>
+- `plugin-file-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.min.css>
+- `zidan-checkbox.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js>
+- `zidan-checkbox.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js>
+- `zidan-checkbox.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.mjs>
+- `plugin-checkbox-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.css>
+- `plugin-checkbox-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.min.css>
+- `plugin-checkbox-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.css>
+- `plugin-checkbox-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.min.css>
+- `zidan-radio.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js>
+- `zidan-radio.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js>
+- `zidan-radio.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.mjs>
+- `plugin-radio-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.css>
+- `plugin-radio-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.min.css>
+- `plugin-radio-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.css>
+- `plugin-radio-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.min.css>
+- `zidan-text.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js>
+- `zidan-text.min.js` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js>
+- `zidan-text.mjs` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.mjs>
+- `plugin-text-core.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.css>
+- `plugin-text-core.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.min.css>
+- `plugin-text-theme.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.css>
+- `plugin-text-theme.min.css` — <https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.min.css>
 
 Select / combobox / tags only (≈125 kB raw / ≈77 kB minified JS, ≈13 → 10 kB core CSS,
 ≈34 → 29 kB theme CSS):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/plugin-select-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js"></script>
 <script>
   // auto-init covers [data-zidan-select], class="zidan-select", zidan-form scopes
   // and ZIDAN_FORM_CONFIG targets; JS-only options:
@@ -387,9 +387,9 @@ File upload only (≈109 kB raw / ≈65 kB minified JS, ≈10 → 7 kB core CSS,
 ≈40 → 34 kB theme CSS):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/plugin-file-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/file/zidan-file.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js"></script>
 <script>
   zidanField('#upload', { variant: 'dropzone', uploadUrl: '/api/files' });
 </script>
@@ -399,9 +399,9 @@ Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈11 → 9 kB core
 ≈36 → 31 kB theme CSS):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/plugin-checkbox-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/checkbox/zidan-checkbox.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js"></script>
 <script>
   zidanField('#terms', { variant: 'switch' });
 </script>
@@ -411,9 +411,9 @@ Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈7 → 5 kB core CSS,
 ≈36 → 31 kB theme CSS):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/plugin-radio-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/radio/zidan-radio.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js"></script>
 <script>
   zidanField('#plan', { variant: 'inline' });
 </script>
@@ -423,9 +423,9 @@ Text, phone, date, range and textarea only (≈112 kB raw / ≈65 kB minified JS
 ≈36 → 31 kB theme CSS):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/plugin-text-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/text/zidan-text.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js"></script>
 <script>
   zidanField('#phone', { phone: true, phoneCountry: 'US', mask: '(###) ###-####' });
   zidanField('#notes', { autogrow: 180 });
@@ -563,7 +563,7 @@ argument to `zidanSelect()`:
 </select>
 
 <!-- select-only build; use zidan-form.js for every control -->
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.0/dist/select/zidan-select.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js"></script>
 <script>
   const picker = zidanSelect('#mymov', {
     mode: 'combobox',            // 'select' | 'combobox' | 'tags'
@@ -1380,7 +1380,7 @@ Contributor setup, test commands and pull-request rules are in
 
 ## What's new in 2.1–2.6
 
-**2.6.0** — the current package release — adds:
+**2.6.1** — the current package release — adds:
 
 - **Deselect intent** — `zidan:deselect` and `onDeselect` fire when a user removes a value;
   programmatic changes stay silent. The `framework` option is now canonical, with

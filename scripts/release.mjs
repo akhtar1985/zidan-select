@@ -30,6 +30,7 @@ const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 /** Files that carry the version as plain text. */
 const TEXT_SITES = [
   'zidan-form.js',
+ 'src/core/shared.mjs',
   'plugin-core.css',
   'plugin-theme.css',
   'README.md',
