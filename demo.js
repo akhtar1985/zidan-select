@@ -395,7 +395,7 @@
       '',
       '// JS (optional when data-* auto-init is enough)',
       'initZidanSelects(document, {',
-      "  themeFramework: '" + state.framework + "',",
+      "  framework: '" + state.framework + "',",
       "  layout: '" + state.selectLayout + "',",
       "  theme: '" + state.theme + "'",
       '});',

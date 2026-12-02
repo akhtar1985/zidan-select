@@ -280,8 +280,11 @@
         <p>
           All nine control families share the same field options for theme, layout, labelling and
           validation, and each adds its own. The lists below are the options you will reach for
-          most; the <a href="playground.html">playground</a> exposes all of them one control at a
-          time and copies both the attribute and JavaScript form.
+          most; the <a href="playground.html">playground</a> exposes the visual and behaviour
+          options one control at a time and copies both the attribute and JavaScript form.
+          Callbacks, fetchers, validators and message maps are covered by the
+          <a href="advanced.html">advanced demos</a> and the
+          <a href="docs/options.html">full option tables</a>.
         </p>
       </div>
 
@@ -328,6 +331,10 @@ const email = zidanField('#email', {
             <li><code>multiple</code><span>Several values; also from the native attribute.</span></li>
             <li><code>maxTags</code> <code>minTagLength</code><span>Tag limits, with messages.</span></li>
             <li><code>allowFreeText</code><span><code>false</code> limits tags to the option list.</span></li>
+            <li><code>typeAhead</code> <code>typeAheadTimeout</code><span>Type-to-jump in select mode; 600 ms buffer by default.</span></li>
+            <li><code>virtual</code> <code>virtualThreshold</code> <code>itemHeight</code><span>Window long lists; auto starts at 150 rows.</span></li>
+            <li><code>ariaLabel</code> <code>requiredText</code> <code>locale</code><span>Accessible name, required copy and UI language.</span></li>
+            <li><code>accentInsensitive</code> <code>highlightMatches</code> <code>searchValues</code> <code>caseSensitive</code><span>Search matching and match marks.</span></li>
             <li><code>scrollbar</code><span>default · thin · fancy · hover · hidden.</span></li>
             <li><code>fetchOptions</code> <code>fetchPageSize</code><span>Async pages, cache and load-more.</span></li>
             <li><code>renderOption</code> <code>renderTag</code> <code>filterOption</code><span>Rendering hooks.</span></li>
@@ -345,6 +352,7 @@ const email = zidanField('#email', {
             <li><code>iconPosition</code> <code>iconClickable</code><span>Left/right; clickable emits <code>zidan:icon-click</code>.</span></li>
             <li><code>prefix</code> <code>suffix</code><span>Static adornments inside the shell.</span></li>
             <li><code>clearable</code> <code>reveal</code><span>Clear button; password show/hide.</span></li>
+            <li><code>clearLabel</code> <code>showPasswordLabel</code> <code>hidePasswordLabel</code><span>Localized action labels for those buttons.</span></li>
             <li><code>counter</code><span>Character counter, defaults to <code>maxlength</code>.</span></li>
             <li><code>mask</code><span><code>#</code> digit, <code>A</code> letter, <code>*</code> either; literals are inserted for you.</span></li>
             <li><code>autogrow</code> <code>autogrowMax</code><span>Textarea follows its content and caps at a pixel height.</span></li>
@@ -359,6 +367,7 @@ const email = zidanField('#email', {
           <p class="ctl-lead">A native number input with a stacked, split or inline stepper.</p>
           <ul class="ctl-options">
             <li><code>stepper</code><span><code>stacked</code> · <code>split</code> · <code>inline</code>, or off.</span></li>
+            <li><code>stepperStep</code><span>Amount one press adds or removes; defaults to 1.</span></li>
             <li><code>stepperPosition</code><span>Left or right for the inline mode.</span></li>
             <li><code>stepperWrap</code><span>Wrapping border around the whole field.</span></li>
             <li><code>stepperLongPress</code> <code>stepperDelay</code> <code>stepperInterval</code><span>Hold-to-repeat timing.</span></li>
@@ -444,11 +453,14 @@ const email = zidanField('#email', {
           <ul class="ctl-options">
             <li><code>variant</code><span>dropzone · button · avatar · gallery · compact.</span></li>
             <li><code>accept</code> <code>maxFiles</code> <code>maxSizeMB</code> <code>maxSize</code><span>Validated and reported.</span></li>
+            <li><code>minFiles</code> <code>maxTotalSizeMB</code> <code>allowPaste</code><span>Minimum count, combined size limit and clipboard paste.</span></li>
             <li><code>upload</code> <code>uploadUrl</code> <code>uploadField</code><span>Function, XHR endpoint or visual simulation.</span></li>
+            <li><code>uploadMethod</code> <code>uploadTimeout</code> <code>uploadRetries</code> <code>uploadConcurrency</code><span>Transport method, abort time, retries and parallelism.</span></li>
             <li><code>uploadData</code> <code>uploadHeaders</code> <code>withCredentials</code><span>Extra FormData, headers and credentials.</span></li>
             <li><code>autoUpload</code> <code>simulateUpload</code> <code>simulateDuration</code><span>When uploads start, and the demo pipeline.</span></li>
             <li><code>showPreview</code> <code>showFileMeta</code> <code>renderFile</code><span>Row rendering.</span></li>
-            <li><code>progressTemplate</code> <code>uploadedLabel</code> <code>failedLabel</code> <code>cancelLabel</code> <code>retryLabel</code><span>Per-file copy.</span></li>
+            <li><code>showStatus</code> <code>showClear</code> <code>showRemove</code> <code>showCancel</code> <code>showRetry</code><span>Hide generated status and actions without removing the API.</span></li>
+            <li><code>progressTemplate</code> <code>queuedLabel</code> <code>retryingLabel</code> <code>canceledLabel</code> <code>statusFormat</code><span>Per-file and aggregate upload copy.</span></li>
           </ul>
           <p class="ctl-usage"><code>upload.getFiles()</code> · <code>upload.uploadAll()</code> · <code>upload.cancelUpload(file)</code> · <code>upload.retryUpload(file)</code> · <code>upload.clear()</code></p>
           <p class="ctl-links"><a href="playground.html#file">Playground</a><a href="#panel-file">Live demo</a><a href="docs/options.html">Options</a><a href="advanced.html#upload">Upload pipeline</a></p>
@@ -464,9 +476,10 @@ const email = zidanField('#email', {
               <li><code>validation</code> <code>alwaysValidate</code><span>Initial state; mark invalid while typing instead of on blur.</span></li>
             </ul>
             <ul class="ctl-options">
-              <li><code>hint</code><span>Linked with <code>aria-describedby</code> and restored by <code>destroy()</code>.</span></li>
-              <li><code>messages</code><span>Override any validation message.</span></li>
-              <li><code>validate</code> <code>checkAsync()</code><span>Custom and Promise-based rules.</span></li>
+              <li><code>hint</code> <code>description</code><span>Linked with <code>aria-describedby</code> and restored by <code>destroy()</code>.</span></li>
+              <li><code>ariaLabel</code> <code>labels</code> <code>descriptions</code><span>Accessible name and per-option copy.</span></li>
+              <li><code>messages</code> <code>validate</code> <code>checkAsync()</code><span>Override any message; custom and Promise-based rules.</span></li>
+              <li><code>showValidState</code><span>Show a valid state before submit, not only invalid feedback.</span></li>
               <li><code>onInit</code> <code>onChange</code> <code>onValidation</code><span>Callbacks, plus matching <code>zidan:*</code> DOM events.</span></li>
             </ul>
           </div>
@@ -828,7 +841,7 @@ window.ZIDAN_FORM_CONFIG = { targets: ['#cms-country'] };</code></pre>
   /* Core */
   mode: 'combobox',                 // 'select' | 'combobox' | 'tags'
   layout: 'classic-clean',          // floating-label, soft-pill, bordered-brutalist, glass-elevated
-  themeFramework: 'none',           // auto | none | vanilla | bootstrap | tailwind | bulma | foundation
+  framework: 'none',                // auto | none | vanilla | bootstrap | tailwind | bulma | foundation
   theme: 'default',                 // default | modern | minimal | dark | glass
   // id: 'mymov',                  // root id prefix; leave unset for class targets
   // name: 'movie',                // defaults to the native name

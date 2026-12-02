@@ -576,7 +576,7 @@ function probeUrl(url) {
 /* every declared select option in one tags probe — proves init accepts the whole set */
   function allSelectOptions() {
     return {
-      mode: 'tags', layout: 'floating-label', theme: 'default', themeFramework: 'none',
+      mode: 'tags', layout: 'floating-label', theme: 'default', framework: 'none',
       id: 'lab-all-option-probe', name: 'lab-all-options', disabled: false, required: false,
       options: [
         { value: 'alpha', label: 'Alpha' },
@@ -631,7 +631,7 @@ function buildSelectLab() {
     }
 
     var comboboxOptions = {
-      mode: 'combobox', layout: 'floating-label', theme: 'default', themeFramework: 'auto',
+      mode: 'combobox', layout: 'floating-label', theme: 'default', framework: 'auto',
       id: 'lab-combobox', name: 'lab-combobox', label: 'Combobox', ariaLabel: 'Combobox probe',
       placeholder: 'Search a city...', searchable: true, clearable: true, closeOnSelect: true,
       maxDropdownHeight: 220, noResultsText: 'No city matches', emptyText: 'No cities',

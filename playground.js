@@ -74,12 +74,10 @@
   function styleGroup() {
     return { title: 'Theme & layout', fields: [themeField(), frameworkField(), layoutField()] };
   }
-  function stateGroup(fields) {
-    return {
-      title: 'State',
-      fields: [bool('required', 'Required', false), bool('disabled', 'Disabled', false), validationField()]
-        .concat(fields || [])
-    };
+  function stateGroup(fields, validState) {
+    var base = [bool('required', 'Required', false), bool('disabled', 'Disabled', false), validationField()];
+    if (validState !== false) base.push(bool('showValidState', 'Show valid state', false));
+    return { title: 'State', fields: base.concat(fields || []) };
   }
 
   var TEXT_TYPE_OPTIONS = [
@@ -109,6 +107,7 @@
           title: 'Content',
           fields: [
             text('label', 'Floating label', 'Favorite movie'),
+            text('ariaLabel', 'Accessible name (aria-label)', ''),
             text('placeholder', 'Placeholder', 'Choose a movie…', function (s) { return s.mode !== 'tags'; })
           ]
         },
@@ -119,7 +118,27 @@
             bool('clearable', 'Clear button', true),
             bool('multiple', 'Allow multiple values', false, function (s) { return s.mode !== 'tags'; }),
             choice('closeOnSelect', 'Close after choosing', [['', 'Auto'], ['true', 'Always'], ['false', 'Never']], ''),
-            number('maxDropdownHeight', 'Listbox max height (px)', 280)
+            number('maxDropdownHeight', 'Listbox max height (px)', 280),
+            bool('accentInsensitive', 'Fold accents in search', true),
+            bool('highlightMatches', 'Highlight matching text', false),
+            bool('searchValues', 'Search values as well as labels', true),
+            bool('caseSensitive', 'Case-sensitive search', false),
+            number('itemHeight', 'Row height (0 = measure)', 0),
+            bool('typeAhead', 'Type-ahead jump (non-searchable)', true),
+            number('typeAheadTimeout', 'Type-ahead reset (ms)', 600, function (s) { return s.typeAhead; }),
+            choice('virtual', 'Virtual list', [['auto', 'Auto'], ['true', 'Always'], ['false', 'Off']], 'auto'),
+            number('virtualThreshold', 'Virtual threshold (rows)', 150, function (s) { return s.virtual === 'auto'; })
+          ]
+        },
+        {
+          title: 'Messages',
+          fields: [
+            text('noResultsText', 'No results text', 'No results found'),
+            text('emptyText', 'Empty source text', 'No options'),
+            text('loadingText', 'Loading text', 'Searching…'),
+            text('loadMoreText', 'Load-more label', 'Load more'),
+            text('clearText', 'Clear button label', 'Clear selection'),
+            choice('locale', 'UI language', [['', 'Auto (page language)'], ['en', 'English'], ['es', 'Spanish'], ['fr', 'French'], ['de', 'German'], ['ar', 'Arabic']], '')
           ]
         },
         {
@@ -131,19 +150,26 @@
             bool('reorderable', 'Drag / Alt+Arrow reorder', false, function (s) { return s.mode === 'tags'; }, true),
             bool('editable', 'F2 / double-click rename', false, function (s) { return s.mode === 'tags'; }, true),
             bool('allowFreeText', 'Allow free text', true, function (s) { return s.mode === 'tags'; }),
+            text('delimiters', 'Tag delimiter characters', ',', function (s) { return s.mode === 'tags'; }),
+            text('suggestions', 'Tag suggestions (comma list)', '', function (s) { return s.mode === 'tags'; }),
             bool('commitOnTab', 'Commit on Tab', false, function (s) { return s.mode === 'tags'; }),
             bool('commitOnBlur', 'Commit on blur', false, function (s) { return s.mode === 'tags'; })
           ]
         },
-        stateGroup()
+        stateGroup([text('requiredText', 'Required message', 'Please select an option.')], false)
       ],
       defaults: function () {
         return {
           mode: 'combobox', layout: 'classic-clean', theme: 'default', framework: 'none', scrollbar: 'default',
-          label: 'Favorite movie', placeholder: 'Choose a movie…', searchable: true, clearable: true,
+          label: 'Favorite movie', ariaLabel: '', placeholder: 'Choose a movie…', searchable: true, clearable: true,
           multiple: false, closeOnSelect: '', maxDropdownHeight: 280,
+          accentInsensitive: true, highlightMatches: false, searchValues: true, caseSensitive: false, itemHeight: 0,
+          typeAhead: true, typeAheadTimeout: 600,
+          virtual: 'auto', virtualThreshold: 150,
+          noResultsText: 'No results found', emptyText: 'No options', loadingText: 'Searching…',
+          loadMoreText: 'Load more', clearText: 'Clear selection', locale: '', requiredText: 'Please select an option.',
           maxTags: '', minTagLength: 1, maxTagLength: '', reorderable: false, editable: false,
-          allowFreeText: true, commitOnTab: false, commitOnBlur: false, required: false,
+          allowFreeText: true, delimiters: ',', suggestions: '', commitOnTab: false, commitOnBlur: false, required: false,
           disabled: false, validation: ''
         };
       }
@@ -178,8 +204,11 @@
           title: 'Limits & behaviour',
           fields: [
             number('maxFiles', 'Max files', 4),
-            number('maxSizeMB', 'Max size (MB)', 5),
+            number('maxSizeMB', 'Max size per file (MB)', 5),
+            number('minFiles', 'Min files', 0),
+            number('maxTotalSizeMB', 'Max total size (MB)', 0),
             bool('multiple', 'Multiple files', true),
+            bool('allowPaste', 'Accept pasted files', false),
             bool('autoUpload', 'Auto upload', true, null, true),
             bool('simulateUpload', 'Simulate progress', false, null, true),
             number('simulateDuration', 'Simulation length (ms)', 900, function (s) { return !!s.simulateUpload; }),
@@ -200,11 +229,33 @@
           ]
         },
         {
+          title: 'Status & actions',
+          fields: [
+            bool('showStatus', 'Show live status line', true),
+            bool('showClear', 'Show clear-all action', true),
+            bool('showRemove', 'Show remove action', true),
+            bool('showCancel', 'Show cancel action', true),
+            bool('showRetry', 'Show retry action', true),
+            text('queuedLabel', 'Queued label', 'Queued'),
+            text('retryingLabel', 'Retrying label', 'Retrying attempt {attempt}…'),
+            text('canceledLabel', 'Canceled label', 'Upload canceled'),
+            text('replaceTitle', 'Replace title', 'Change image'),
+            text('uploadIcon', 'Upload icon', 'upload')
+          ]
+        },
+        {
           title: 'Upload endpoint',
           fields: [
             text('uploadUrl', 'Upload URL (XHR)', '/api/files'),
             text('uploadField', 'FormData field name', 'file'),
+            choice('uploadMethod', 'HTTP method', [['POST', 'POST'], ['PUT', 'PUT'], ['PATCH', 'PATCH']], 'POST'),
             bool('withCredentials', 'Send credentials', false, function (s) { return !!s.uploadUrl; }),
+            number('uploadTimeout', 'Timeout (ms; 0 = none)', 0),
+            number('uploadRetries', 'Automatic retries', 0),
+            number('uploadRetryDelay', 'Retry delay (ms)', 700),
+            number('uploadConcurrency', 'Parallel uploads (0 = unlimited)', 0),
+            text('uploadResponsePath', 'Response result path', ''),
+            text('uploadErrorPath', 'Response error path', ''),
             text('progressTemplate', 'Progress text', 'Uploading {percent}%'),
             text('uploadedLabel', 'Uploaded label', 'Uploaded'),
             text('failedLabel', 'Failed label', 'Upload failed'),
@@ -218,14 +269,20 @@
         return {
           variant: 'dropzone', theme: 'default', framework: 'none', layout: '',
           title: 'Drag & drop your files', dropHint: 'PNG, JPG or PDF up to 5 MB', accept: 'image/*,.pdf', hint: '',
-          maxFiles: 4, maxSizeMB: 5, multiple: true, autoUpload: true, simulateUpload: false,
+          maxFiles: 4, maxSizeMB: 5, minFiles: 0, maxTotalSizeMB: 0, multiple: true, allowPaste: false,
+          autoUpload: true, simulateUpload: false,
           simulateDuration: 900, showPreview: true, showFileMeta: true,
+          showStatus: true, showClear: true, showRemove: true, showCancel: true, showRetry: true,
+          queuedLabel: 'Queued', retryingLabel: 'Retrying attempt {attempt}…',
+          canceledLabel: 'Upload canceled', replaceTitle: 'Change image', uploadIcon: 'upload',
           downscale: false, downscaleMaxWidth: 1024, downscaleMaxHeight: 1024,
           downscaleQuality: 0.85, downscaleMaxBytes: 0, downscaleMime: '', downscaleForce: false,
-          uploadUrl: '', uploadField: 'file', withCredentials: false,
+          uploadUrl: '', uploadField: 'file', uploadMethod: 'POST', withCredentials: false,
+          uploadTimeout: 0, uploadRetries: 0, uploadRetryDelay: 700, uploadConcurrency: 0,
+          uploadResponsePath: '', uploadErrorPath: '',
           progressTemplate: 'Uploading {percent}%', uploadedLabel: 'Uploaded',
           failedLabel: 'Upload failed', cancelLabel: 'Cancel', retryLabel: 'Retry',
-          required: false, disabled: false, validation: ''
+          required: false, disabled: false, validation: '', showValidState: false
         };
       }
     },
@@ -273,7 +330,8 @@
         return {
           variant: 'default', switchStyle: 'ios', theme: 'default', framework: 'none', layout: '',
           label: 'Email digest', description: 'A short daily summary.', hint: '',
-          checked: true, indeterminate: false, required: false, disabled: false, validation: ''
+          checked: true, indeterminate: false, required: false, disabled: false, validation: '',
+          showValidState: false
         };
       }
     },
@@ -318,7 +376,7 @@
         return {
           switchStyle: 'ios', onLabel: 'ON', offLabel: 'OFF', theme: 'default', framework: 'none', layout: '',
           label: 'Email digest', description: 'A short daily summary.', hint: '',
-          checked: true, required: false, disabled: false, validation: ''
+          checked: true, required: false, disabled: false, validation: '', showValidState: false
         };
       }
     },
@@ -359,7 +417,7 @@
       defaults: function () {
         return {
           variant: 'stacked', theme: 'default', framework: 'none', layout: '', legend: 'Plan', hint: '',
-          deselectable: false, required: false, disabled: false, validation: ''
+          deselectable: false, required: false, disabled: false, validation: '', showValidState: false
         };
       }
     }
@@ -374,18 +432,20 @@
       type: type, label: '', placeholder: '', hint: '', theme: 'default', framework: 'none', layout: '',
       autoIcon: false, fontIcon: '', icon: '', iconPosition: 'left', iconClickable: false, iconLabel: '',
       validationIcon: false, prefix: '', suffix: '', clearable: false, reveal: false,
+      clearLabel: '', showPasswordLabel: 'Show', hidePasswordLabel: 'Hide',
       counter: '', rows: 4, maxlength: '', minlength: '',
       mask: '', autogrow: false, autogrowMax: '',
-      stepper: 'false', stepperPosition: 'right', stepperWrap: false, stepperLongPress: true,
-      stepperDelay: 420, stepperInterval: 90, min: '', max: '', step: '', value: '',
+      stepper: 'false', stepperStep: 1, stepperPosition: 'right', stepperWrap: false, stepperLongPress: true,
+      stepperDelay: 420, stepperInterval: 90, stepperUpLabel: 'Increase value', stepperDownLabel: 'Decrease value',
+      min: '', max: '', step: '', value: '',
       phone: false, phoneCountry: 'US', phoneFormat: 'national', phoneCountrySelect: true,
       phoneCountries: '', phoneCountryLabel: '', phoneValidate: true,
       rangeVariant: 'default', rangeBubbleMode: 'always', rangeBubblePosition: 'top',
       rangeFill: true, rangeMinMax: true, rangeTicks: '', rangeTickLabels: false,
-      rangeMinLabel: '', rangeMaxLabel: '', rangeFormat: '',
+      rangeMinLabel: '', rangeMaxLabel: '', rangeLabels: '', rangeFormat: '',
       pickerButton: false, pickerIcon: 'calendar', pickerLabel: '',
       disableWeekends: false, disabledDates: '',
-      required: false, disabled: false, validation: ''
+      required: false, disabled: false, validation: '', showValidState: false
     };
   }
 
@@ -427,6 +487,15 @@
           bool('autogrow', 'Grow with content', false, function (s) { return s.type === 'textarea'; }),
           number('autogrowMax', 'Max height (px)', '', function (s) { return s.type === 'textarea' && s.autogrow; })
         ]
+      },
+      {
+        title: 'Labels & accessibility',
+        fields: [
+          text('iconLabel', 'Icon aria-label', '', function (s) { return s.autoIcon || !!s.icon; }),
+          text('clearLabel', 'Clear button label', '', function (s) { return !!s.clearable; }),
+          text('showPasswordLabel', 'Show-password label', 'Show', function (s) { return s.type === 'password'; }),
+          text('hidePasswordLabel', 'Hide-password label', 'Hide', function (s) { return s.type === 'password'; })
+        ]
       }
     ];
 
@@ -437,6 +506,7 @@
         number('max', 'Max', '', function (s) { return s.type === 'number'; }),
         number('step', 'Step', '', function (s) { return s.type === 'number'; }),
         text('value', 'Value', '', function (s) { return s.type === 'number'; }),
+        number('stepperStep', 'Step amount', 1, function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
         choice('stepper', 'Stepper', [['false', 'Off'], ['stacked', 'Stacked'], ['split', 'Split'], ['inline', 'Inline']],
           'stacked', function (s) { return s.type === 'number'; }),
         choice('stepperPosition', 'Stepper position', [['right', 'Right'], ['left', 'Left']], 'right',
@@ -444,7 +514,9 @@
         bool('stepperWrap', 'Wrapped stepper', false, function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
         bool('stepperLongPress', 'Long-press repeat', true, function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
         number('stepperDelay', 'Hold delay (ms)', 420, function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
-        number('stepperInterval', 'Repeat interval (ms)', 90, function (s) { return s.type === 'number' && s.stepper !== 'false'; })
+        number('stepperInterval', 'Repeat interval (ms)', 90, function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
+        text('stepperUpLabel', 'Increase aria-label', 'Increase value', function (s) { return s.type === 'number' && s.stepper !== 'false'; }),
+        text('stepperDownLabel', 'Decrease aria-label', 'Decrease value', function (s) { return s.type === 'number' && s.stepper !== 'false'; })
       ]
     });
 
@@ -489,6 +561,7 @@
         bool('rangeTickLabels', 'Tick labels', false, function (s) { return s.type === 'range'; }),
         text('rangeMinLabel', 'Scale start label', '', function (s) { return s.type === 'range'; }),
         text('rangeMaxLabel', 'Scale end label', '', function (s) { return s.type === 'range'; }),
+        text('rangeLabels', 'Value labels (value:label, …)', '', function (s) { return s.type === 'range'; }),
         text('rangeFormat', 'Value template', '', function (s) { return s.type === 'range'; })
       ]
     });
@@ -722,9 +795,23 @@
       attrs += themeAttrs(s);
       attrs += attr('data-zidan-scrollbar', s.scrollbar);
       attrs += attr('data-zidan-label', s.label);
+      attrs += attr('data-zidan-aria-label', s.ariaLabel);
       if (s.mode !== 'tags') attrs += attr('data-zidan-placeholder', s.placeholder);
       if (s.mode === 'select') attrs += attr('data-zidan-searchable', s.searchable ? 'true' : 'false');
       if (s.clearable) attrs += attr('data-zidan-clearable', 'true');
+      attrs += attr('data-zidan-no-results-text', s.noResultsText);
+      attrs += attr('data-zidan-empty-text', s.emptyText);
+      attrs += attr('data-zidan-loading-text', s.loadingText);
+      attrs += attr('data-zidan-clear-text', s.clearText);
+      attrs += attr('data-zidan-accent-insensitive', s.accentInsensitive ? 'true' : 'false');
+      attrs += attr('data-zidan-highlight-matches', s.highlightMatches ? 'true' : 'false');
+      attrs += attr('data-zidan-case-sensitive', s.caseSensitive ? 'true' : 'false');
+      attrs += attr('data-zidan-type-ahead', s.typeAhead ? 'true' : 'false');
+      if (s.typeAhead) attrs += attr('data-zidan-type-ahead-timeout', s.typeAheadTimeout);
+      attrs += attr('data-zidan-virtual', s.virtual);
+      if (s.virtual === 'auto') attrs += attr('data-zidan-virtual-threshold', s.virtualThreshold);
+      attrs += attr('data-zidan-locale', s.locale);
+      if (s.required) attrs += attr('data-zidan-required-text', s.requiredText);
       if (s.mode === 'tags') {
         attrs += attr('data-zidan-max-tags', s.maxTags);
         attrs += attr('data-zidan-min-tag-length', s.minTagLength);
@@ -760,8 +847,26 @@
       attrs += attr('data-zidan-hint', s.hint);
       attrs += attr('data-zidan-max-files', s.maxFiles);
       attrs += attr('data-zidan-max-size-mb', s.maxSizeMB);
+      attrs += attr('data-zidan-min-files', s.minFiles);
+      attrs += attr('data-zidan-max-total-size-mb', s.maxTotalSizeMB);
+      attrs += attr('data-zidan-allow-paste', s.allowPaste ? 'true' : 'false');
+      attrs += attr('data-zidan-upload-icon', s.uploadIcon);
+      if (!s.showStatus) attrs += attr('data-zidan-show-status', 'false');
+      if (!s.showClear) attrs += attr('data-zidan-show-clear', 'false');
+      if (!s.showRemove) attrs += attr('data-zidan-show-remove', 'false');
+      if (!s.showCancel) attrs += attr('data-zidan-show-cancel', 'false');
+      if (!s.showRetry) attrs += attr('data-zidan-show-retry', 'false');
       attrs += attr('data-zidan-upload-url', s.uploadUrl);
       attrs += attr('data-zidan-upload-field', s.uploadUrl ? s.uploadField : '');
+      attrs += attr('data-zidan-upload-method', s.uploadUrl ? s.uploadMethod : '');
+      if (s.uploadUrl) {
+        attrs += attr('data-zidan-upload-timeout', s.uploadTimeout);
+        attrs += attr('data-zidan-upload-retries', s.uploadRetries);
+        attrs += attr('data-zidan-upload-retry-delay', s.uploadRetryDelay);
+        attrs += attr('data-zidan-upload-concurrency', s.uploadConcurrency);
+        attrs += attr('data-zidan-upload-response-path', s.uploadResponsePath);
+        attrs += attr('data-zidan-upload-error-path', s.uploadErrorPath);
+      }
       attrs += attr('data-zidan-with-credentials', s.uploadUrl ? (s.withCredentials ? 'true' : 'false') : '');
       attrs += attr('data-zidan-auto-upload', s.autoUpload ? 'true' : 'false');
       attrs += attr('data-zidan-simulate-upload', s.simulateUpload ? 'true' : 'false');
@@ -880,11 +985,14 @@
       if (type === 'number') {
         if (s.stepper !== 'false') {
           attrs += attr('data-zidan-stepper', s.stepper);
+          attrs += attr('data-zidan-stepper-step', s.stepperStep);
           if (s.stepper === 'inline') attrs += attr('data-zidan-stepper-position', s.stepperPosition);
           attrs += attr('data-zidan-stepper-wrap', s.stepperWrap ? 'true' : '');
           attrs += attr('data-zidan-stepper-long-press', s.stepperLongPress ? 'true' : 'false');
           attrs += attr('data-zidan-stepper-delay', s.stepperDelay);
           attrs += attr('data-zidan-stepper-interval', s.stepperInterval);
+          attrs += attr('data-zidan-stepper-up-label', s.stepperUpLabel);
+          attrs += attr('data-zidan-stepper-down-label', s.stepperDownLabel);
         }
       }
       if (isPhone && s.phone) {
@@ -970,15 +1078,31 @@
       add('mode', s.mode);
       add('layout', s.layout);
       add('theme', s.theme);
-      add('themeFramework', s.framework);
+      add('framework', s.framework);
       add('scrollbar', s.scrollbar);
       add('label', s.label);
+      add('ariaLabel', s.ariaLabel);
       if (s.mode !== 'tags') add('placeholder', s.placeholder);
       if (s.mode === 'select') add('searchable', s.searchable);
       add('clearable', s.clearable);
       if (s.mode !== 'tags') add('multiple', isMulti(s));
       if (s.closeOnSelect !== '') add('closeOnSelect', s.closeOnSelect === 'true');
       if (Number(s.maxDropdownHeight) > 0) add('maxDropdownHeight', Number(s.maxDropdownHeight));
+      add('noResultsText', s.noResultsText);
+      add('emptyText', s.emptyText);
+      add('loadingText', s.loadingText);
+      add('loadMoreText', s.loadMoreText);
+      add('clearText', s.clearText);
+      add('accentInsensitive', s.accentInsensitive);
+      add('highlightMatches', s.highlightMatches);
+      add('searchValues', s.searchValues);
+      add('caseSensitive', s.caseSensitive);
+      if (Number(s.itemHeight) > 0) add('itemHeight', Number(s.itemHeight));
+      add('typeAhead', s.typeAhead);
+      if (s.typeAhead) add('typeAheadTimeout', Number(s.typeAheadTimeout) || 600);
+      add('virtual', s.virtual === 'true' ? true : s.virtual === 'false' ? false : 'auto');
+      if (s.virtual === 'auto') add('virtualThreshold', Number(s.virtualThreshold) || 150);
+      add('locale', s.locale);
       if (s.mode === 'tags') {
         if (Number(s.maxTags) > 0) add('maxTags', Number(s.maxTags));
         add('minTagLength', Number(s.minTagLength) || 1);
@@ -986,6 +1110,8 @@
         add('reorderable', !!s.reorderable);
         add('editable', !!s.editable);
         add('allowFreeText', !!s.allowFreeText);
+        if (s.delimiters) add('delimiters', String(s.delimiters).replace(/\s+/g, '').split('').filter(Boolean));
+        if (s.suggestions) add('suggestions', String(s.suggestions).split(',').map(function (v) { return v.trim(); }).filter(Boolean));
         add('commitOnTab', !!s.commitOnTab);
         add('commitOnBlur', !!s.commitOnBlur);
       }
@@ -1001,6 +1127,15 @@
       add('accept', s.accept);
       add('maxFiles', Number(s.maxFiles) || 0);
       add('maxSizeMB', Number(s.maxSizeMB) || 0);
+      add('minFiles', Number(s.minFiles) || 0);
+      add('maxTotalSizeMB', Number(s.maxTotalSizeMB) || 0);
+      add('allowPaste', s.allowPaste);
+      add('showStatus', s.showStatus);
+      add('showClear', s.showClear);
+      add('showRemove', s.showRemove);
+      add('showCancel', s.showCancel);
+      add('showRetry', s.showRetry);
+      add('uploadIcon', s.uploadIcon);
       add('autoUpload', s.autoUpload);
       add('simulateUpload', s.simulateUpload);
       if (s.simulateUpload) add('simulateDuration', Number(s.simulateDuration) || 900);
@@ -1019,8 +1154,19 @@
       if (s.uploadUrl) {
         add('uploadUrl', s.uploadUrl);
         add('uploadField', s.uploadField);
+        add('uploadMethod', s.uploadMethod);
         add('withCredentials', s.withCredentials);
+        if (Number(s.uploadTimeout) > 0) add('uploadTimeout', Number(s.uploadTimeout));
+        if (Number(s.uploadRetries) > 0) add('uploadRetries', Number(s.uploadRetries));
+        if (Number(s.uploadRetries) > 0) add('uploadRetryDelay', Number(s.uploadRetryDelay) || 700);
+        if (Number(s.uploadConcurrency) > 0) add('uploadConcurrency', Number(s.uploadConcurrency));
+        add('uploadResponsePath', s.uploadResponsePath);
+        add('uploadErrorPath', s.uploadErrorPath);
       }
+      add('queuedLabel', s.queuedLabel);
+      add('retryingLabel', s.retryingLabel);
+      add('canceledLabel', s.canceledLabel);
+      add('replaceTitle', s.replaceTitle);
       add('progressTemplate', s.progressTemplate);
       add('uploadedLabel', s.uploadedLabel);
       add('failedLabel', s.failedLabel);
@@ -1073,7 +1219,12 @@
       add('prefix', s.prefix);
       add('suffix', s.suffix);
       if (type !== 'range') add('clearable', s.clearable);
-      if (type === 'password') add('reveal', s.reveal);
+      if (s.clearable) add('clearLabel', s.clearLabel);
+      if (type === 'password') {
+        add('reveal', s.reveal);
+        add('showPasswordLabel', s.showPasswordLabel);
+        add('hidePasswordLabel', s.hidePasswordLabel);
+      }
       if (Number(s.counter) > 0) add('counter', Number(s.counter));
       if (s.mask) add('mask', s.mask);
       if (s.autogrow) {
@@ -1082,11 +1233,14 @@
       }
       if (type === 'number' && s.stepper !== 'false') {
         add('stepper', s.stepper);
+        add('stepperStep', Number(s.stepperStep) || 1);
         if (s.stepper === 'inline') add('stepperPosition', s.stepperPosition);
         add('stepperWrap', s.stepperWrap);
         add('stepperLongPress', s.stepperLongPress);
         add('stepperDelay', Number(s.stepperDelay) || 420);
         add('stepperInterval', Number(s.stepperInterval) || 90);
+        add('stepperUpLabel', s.stepperUpLabel);
+        add('stepperDownLabel', s.stepperDownLabel);
       }
       if (type === 'tel' && s.phone) {
         var phoneCountries = String(s.phoneCountries || '').split(',').map(function (iso) {
@@ -1119,6 +1273,14 @@
         add('rangeTickLabels', s.rangeTickLabels);
         add('rangeMinLabel', s.rangeMinLabel);
         add('rangeMaxLabel', s.rangeMaxLabel);
+        if (s.rangeLabels) {
+          var rangeLabels = {};
+          String(s.rangeLabels).split(',').forEach(function (part) {
+            var split = part.indexOf(':');
+            if (split > 0) rangeLabels[part.slice(0, split).trim()] = part.slice(split + 1).trim();
+          });
+          if (Object.keys(rangeLabels).length) add('rangeLabels', rangeLabels);
+        }
         if (s.rangeFormat) add('rangeFormat', s.rangeFormat);
         add('output', '#pg-' + kind + '-output');
       }
@@ -1134,7 +1296,12 @@
         }
       }
     }
-    if (kind === 'select') add('required', s.required);
+    if (kind === 'select') {
+      add('required', s.required);
+      if (s.required) add('requiredText', s.requiredText);
+    } else {
+      add('showValidState', s.showValidState);
+    }
     add('validation', s.validation);
     if (!out) return '{}';
     return '{\n' + out.replace(/,\n$/, '\n') + '}';

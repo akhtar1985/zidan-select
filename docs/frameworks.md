@@ -82,7 +82,18 @@ import 'zidan-select/select/css/theme';
 import { zidanField, initZidanForms } from 'zidan-select/file';
 import 'zidan-select/file/css/core';
 import 'zidan-select/file/css/theme';
+
+// checkbox-only, radio-only or text-only
+import { zidanField, initZidanForms } from 'zidan-select/checkbox';
+import 'zidan-select/checkbox/css/core';
+import 'zidan-select/checkbox/css/theme';
 ~~~
+
+Swap the subpath for `radio` or `text`; each exposes `zidanField`,
+`initZidanForms` and the matching class. The six public entries are **self-contained**: full,
+select, checkbox, radio, text and file. Import one entry per page. Loading a second entry adds
+that control's runtime and registry instead of sharing the first entry's runtime, so do not mix
+entries just to trim a few kilobytes.
 
 The package also ships minified entries and browser globals. [build.md](build.md) lists every
 CDN and npm path. The examples below use the full bundle unless a snippet says otherwise.

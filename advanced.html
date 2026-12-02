@@ -492,7 +492,12 @@ picker.clearCache();        // drop cached pages only</code></pre>
   reorderable: true,      // drag, or Alt + ← / →
   editable: true,         // double-click or F2 renames in place
   validateTag: tag =&gt; tag.length &lt;= 16 || 'Keep tags short',
-  renderTag: tag =&gt; '&lt;span&gt;' + tag + '&lt;/span&gt;'
+  renderTag: tag =&gt; '&lt;span&gt;' + tag + '&lt;/span&gt;',
+  onTagAdd: ({ tag, value }) =&gt; console.log('added', tag, value),
+  onTagRemove: ({ tag }) =&gt; console.log('removed', tag),
+  onTagMove: ({ tag, from, to }) =&gt; console.log('moved', tag, from, to),
+  onTagEdit: ({ tag, previousLabel }) =&gt; console.log('renamed', previousLabel, tag),
+  onDeselect: ({ item }) =&gt; console.log('deselected', item)
 });</code></pre>
           </div>
           <label class="field-label" for="adv-tags" style="margin-top:14px">Skills (max 4)</label>
@@ -520,6 +525,39 @@ picker.clearCache();        // drop cached pages only</code></pre>
               for a whole form at once</li>
           </ul>
         </div>
+      </div>
+
+      <div class="card adv-card" style="margin-top:18px">
+        <h3>Long lists, type-ahead and locale copy</h3>
+        <p>
+          Virtual mode renders a moving window instead of every row. <code>virtual: 'auto'</code>
+          turns it on at <code>virtualThreshold</code> (150 rows by default); <code>itemHeight</code>
+          fixes the row height used for spacer math. Type-ahead works in plain
+          <code>select</code> mode and resets after <code>typeAheadTimeout</code> milliseconds.
+        </p>
+        <div class="adv-code">
+          <div class="adv-code-head">
+            <div class="adv-code-tabs"><button type="button" data-lang="js" aria-pressed="true">JavaScript</button></div>
+            <button type="button" class="adv-copy" data-copy>Copy</button>
+          </div>
+          <pre data-lang="js"><code>zidanSelect('#catalog', {
+  virtual: 'auto',          // true, false or 'auto'
+  virtualThreshold: 150,
+  itemHeight: 38,           // 0 measures the first row
+  typeAhead: true,          // plain select mode
+  typeAheadTimeout: 600,
+  ariaLabel: 'Search the catalog',
+  locale: 'en',             // unset follows &lt;html lang&gt;
+  accentInsensitive: true,  // cafe matches Café
+  highlightMatches: true    // wraps the matched slice in &lt;mark&gt;
+});</code></pre>
+        </div>
+        <p class="adv-note"><strong>Related options:</strong>
+          <code>searchValues</code>, <code>caseSensitive</code>, <code>loadMoreText</code>,
+          <code>noResultsText</code>, <code>emptyText</code>, <code>loadingText</code>,
+          <code>clearText</code>, <code>requiredText</code> and <code>itemHeight</code>.
+          The full defaults and data-attribute mapping are in the
+          <a href="docs/options.html#select">select option tables</a>.</p>
       </div>
     </section>
 
@@ -650,6 +688,19 @@ zidanField('#adv-range-chrome', {
   variant: 'dropzone',
   maxFiles: 4,
   maxSizeMB: 5,
+  minFiles: 1,
+  maxTotalSizeMB: 20,
+  allowPaste: true,
+  showStatus: true,
+  showClear: true,
+  showRemove: true,
+  showCancel: true,
+  showRetry: true,
+  queuedLabel: 'Waiting…',
+  retryingLabel: 'Retrying attempt {attempt}…',
+  canceledLabel: 'Upload canceled',
+  replaceTitle: 'Drop a replacement',
+  statusFormat: ({ done, total }) =&gt; done + ' of ' + total + ' uploaded',
   upload(file, context) {
     // context: { file, field, formData, signal, onProgress, complete, fail }
     fetch('/upload', {
@@ -666,8 +717,15 @@ zidanField('#adv-range-chrome', {
   }
 });
 
-// Or let the plugin send multipart XHR:
-// zidanField('#files', { uploadUrl: '/api/files', uploadField: 'file' });</code></pre>
+// Or let the plugin send multipart XHR with retries and a queue:
+// zidanField('#files', {
+//   uploadUrl: '/api/files', uploadField: 'file',
+//   uploadMethod: 'POST', uploadTimeout: 30000,
+//   uploadRetries: 2, uploadRetryDelay: 700, uploadConcurrency: 2,
+//   uploadHeaders: { 'X-CSRF-Token': token },
+//   uploadData: () =&gt; ({ folder: 'references' }),
+//   uploadResponsePath: 'data.url', uploadErrorPath: 'error.message'
+// });</code></pre>
         <pre data-lang="html" hidden><code>&lt;input type="file" id="files" name="files" multiple
        accept="image/*,.pdf"
        data-zidan="file"

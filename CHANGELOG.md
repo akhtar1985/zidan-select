@@ -11,6 +11,16 @@ heading, bumps every version site in the repository, commits and tags. See
 
 ## [Unreleased]
 
+### Highlights
+
+- Every published entry is now built from the same modular ESM source graph: full,
+  select, file, checkbox, radio and text, plus the standalone phone helpers. There is no
+  legacy monolith fallback behind the build.
+- New text-only, radio-only and checkbox-only distributions, the SSR-safe
+  `zidan-select/pure` entry, and the standalone `zidan-select/phone` module.
+- Demos and docs now match the current options, standalone entries and framework
+  lifecycles, including the latest select search/virtual behaviour and file upload queue.
+
 ### Added
 
 - The full `zidan-form.js` and `zidan-form.mjs` entries are now generated from the same ESM
@@ -68,6 +78,17 @@ heading, bumps every version site in the repository, commits and tags. See
   the field API is not added to the select-only `ZidanForm.api`.
   A modularity test asserts that the checkbox bundle contains no radio/file/text/select APIs and
   the radio bundle contains no checkbox/file/text/select APIs.
+- The playground now exposes the current select search, case-sensitivity, virtual-list and
+  locale options; the text, number and range label options; and the full file upload queue,
+  status and action controls. Generated snippets use `framework` instead of the deprecated
+  `themeFramework` alias.
+- Advanced examples now document tag callbacks and the current upload options, including
+  selection limits, paste, retry/concurrency settings, status formatting and response paths.
+- The framework guide covers all six public entries, fixes the React/Vue select callback
+  examples and adds browser coverage for all five framework tabs. No framework runtime is
+  bundled or claimed as a native adapter.
+- The subset audit and DOM suite now exercise the latest select search/virtual options, file
+  status/limit options and the CSS classes those features render.
 
 ### Fixed
 

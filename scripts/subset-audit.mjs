@@ -86,7 +86,7 @@ const VARIANTS = [
     themeMin: 'dist/select/plugin-select-theme.min.css',
     api: ['ZidanSelect', 'zidanSelect', 'initZidanSelects', 'registerIcon'],
     globals: ['ZidanForm', 'ZidanSelect', 'zidanSelect', 'initZidanSelects', 'registerZidanIcon'],
-    coreNeeded: ['.zs-root', '.zs-control', '.zs-dropdown', '.zs-option', '.zs-chip', '.zs-field'],
+    coreNeeded: ['.zs-root', '.zs-control', '.zs-dropdown', '.zs-option', '.zs-chip', '.zs-field', '.zs-virtual-space'],
     probe: '<select id="s"><option value="a">A</option></select>'
   },
   {
@@ -102,7 +102,7 @@ const VARIANTS = [
     themeMin: 'dist/file/plugin-file-theme.min.css',
     api: ['ZidanFileUpload', 'zidanField', 'initZidanForms', 'downscaleImage', 'registerIcon'],
     globals: ['ZidanForm', 'zidanField', 'initZidanForms', 'registerZidanIcon'],
-    coreNeeded: ['.zs-root', '.zs-field', '.zs-file-drop', '.zs-file-list', '.zs-native-input'],
+    coreNeeded: ['.zs-root', '.zs-field', '.zs-file-drop', '.zs-file-list', '.zs-native-input', '.zs-file-status', '.zs-file-clear', '.zs-file-progress', '.zs-file-cancel', '.zs-file-retry', '.zs-file-avatar', '.zs-file-drop--gallery'],
     probe: '<input id="f" type="file">'
   }
 ];

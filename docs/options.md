@@ -1286,7 +1286,7 @@ This index is the exhaustive type/default view behind the task-oriented tables a
 | `commitOnTab` | `boolean` | `false` | true  /  false |
 | `customClasses` | `{ [key: string]: string }` | `{}` | { [key: string]: string } |
 | `debounce` | `number` | `250` | number |
-| `delimiters` | `string[]` | `['', '']` | string (free-form) |
+| `delimiters` | `string[]` | `[',']` | string (free-form) |
 | `disabled` | `boolean` | `false` | true  /  false |
 | `editable` | `boolean` | `false` | true  /  false |
 | `emptyText` | `string` | `'No options'` | string (free-form) |

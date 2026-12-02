@@ -1140,6 +1140,63 @@ test('file-only build: async validation and uploads work without select code', a
   field.destroy();
 });
 
+test('select-only build: current search, case and virtual options work', () => {
+  const options = [
+    '<option value="alpha">Alpha</option>',
+    '<option value="hidden-value">Bravo</option>',
+    '<option value="charlie">Charlie</option>'
+  ].join('');
+  const many = Array.from({ length: 200 }, (_, i) => '<option value="v' + i + '">Row ' + i + '</option>').join('');
+  const window = boot('<select id="s">' + options + '</select><select id="v">' + many + '</select>', selectSource());
+
+  const select = window.zidanSelect('#s', { mode: 'combobox', searchValues: true, caseSensitive: true });
+  select.open();
+  select.input.value = 'hidden';
+  select.input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const byValue = Array.from(select.rendered.filter(Boolean), (row) => row.item.label);
+  assert.deepEqual(byValue, ['Bravo'], 'searchValues matches the option value');
+
+  select.input.value = 'HIDDEN';
+  select.input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.equal(select.rendered.filter(Boolean).length, 0, 'caseSensitive rejects a differently-cased query');
+  select.destroy();
+
+  const virtual = window.zidanSelect('#v', {
+    mode: 'combobox', virtual: true, virtualThreshold: 10, itemHeight: 30, maxDropdownHeight: 120
+  });
+  Object.defineProperty(virtual.dropdown, 'clientHeight', { configurable: true, value: 120 });
+  virtual.open();
+  assert.ok(virtual._virtualState, 'virtual list computes a window');
+  assert.ok(virtual.dropdown.querySelector('.zs-virtual-space'), 'virtual list renders a spacer');
+  assert.ok(virtual.rendered.filter(Boolean).length < 200, 'virtual list renders fewer than all rows');
+  virtual.setValue('v199');
+  assert.equal(virtual.getValue(), 'v199');
+  virtual.destroy();
+});
+
+test('file-only build: current status, clear and minFiles options work', async () => {
+  const window = boot('<input id="f" type="file" multiple>', fileSource());
+  installDataTransfer(window);
+  let statusContext = null;
+  const field = window.zidanField('#f', {
+    minFiles: 2,
+    showClear: false,
+    statusFormat: (context) => {
+      statusContext = context;
+      return context.files.length + '/2 files';
+    }
+  });
+  field.addFiles([new window.File(['x'], 'x.txt')]);
+  assert.equal(field.status.textContent, '1/2 files');
+  assert.equal(field.clearBtn.hidden, true, 'showClear: false keeps the clear button hidden');
+  assert.equal(await field.validate(), false, 'minFiles rejects one file');
+  assert.equal(statusContext && statusContext.field, field);
+  field.addFiles([new window.File(['y'], 'y.txt')]);
+  assert.equal(await field.validate(), true, 'minFiles accepts the second file');
+  assert.equal(field.status.textContent, '2/2 files');
+  field.destroy();
+});
+
 test('minified select and file bundles behave like the full build', async () => {
   const selectWindow = boot('<div data-zs-framework="bulma"><select id="s"><option value="a">A</option></select></div>', minSelectSource());
   const select = selectWindow.zidanSelect('#s');
@@ -1333,6 +1390,14 @@ test('playground emits supported attributes and complete JavaScript options', ()
     assert.doesNotMatch(markup, new RegExp('data-zidan-' + name));
     assert.match(window.document.getElementById('pg-js').textContent, new RegExp(name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()) + ':'));
   }
+  for (const key of ['minFiles', 'maxTotalSizeMB', 'allowPaste', 'showStatus', 'showClear', 'showRemove', 'showCancel', 'showRetry', 'queuedLabel', 'retryingLabel', 'canceledLabel', 'replaceTitle', 'uploadIcon', 'uploadMethod', 'uploadTimeout', 'uploadRetries', 'uploadRetryDelay', 'uploadConcurrency', 'uploadResponsePath', 'uploadErrorPath', 'showValidState']) {
+    assert.ok(window.document.getElementById('pg-opt-' + key), 'file playground is missing ' + key);
+  }
+  const showStatus = window.document.getElementById('pg-opt-showStatus');
+  showStatus.checked = false;
+  showStatus.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.match(window.document.getElementById('pg-html').textContent, /data-zidan-show-status="false"/);
+  assert.match(window.document.getElementById('pg-js').textContent, /showStatus: false/);
 
   const downscale = window.document.getElementById('pg-opt-downscale');
   downscale.checked = true;
@@ -1348,6 +1413,40 @@ test('playground emits supported attributes and complete JavaScript options', ()
   assert.match(markup, /data-zidan-auto-icon="true"/, 'autoIcon must be emitted with an explicit value');
   assert.ok(window.document.getElementById('pg-text-field').querySelector('.zs-input-icon'),
     'autoIcon did not render an icon in the playground stage');
+  assert.ok(window.document.getElementById('pg-opt-showValidState'), 'text playground is missing showValidState');
+  for (const key of ['iconLabel', 'clearLabel']) {
+    assert.ok(window.document.getElementById('pg-opt-' + key), 'text playground is missing ' + key);
+  }
+
+  window.document.querySelector('#pg-tab-number').click();
+  for (const key of ['stepperStep', 'stepperUpLabel', 'stepperDownLabel']) {
+    assert.ok(window.document.getElementById('pg-opt-' + key), 'number playground is missing ' + key);
+  }
+  assert.match(window.document.getElementById('pg-js').textContent, /stepperStep: 1/);
+
+  window.document.querySelector('#pg-tab-range').click();
+  assert.ok(window.document.getElementById('pg-opt-rangeLabels'), 'range playground is missing rangeLabels');
+
+  window.document.querySelector('#pg-tab-select').click();
+  for (const key of ['ariaLabel', 'noResultsText', 'emptyText', 'loadingText', 'loadMoreText', 'clearText', 'accentInsensitive', 'highlightMatches', 'searchValues', 'caseSensitive', 'itemHeight', 'typeAhead', 'typeAheadTimeout', 'virtual', 'virtualThreshold', 'locale']) {
+    assert.ok(window.document.getElementById('pg-opt-' + key), 'select playground is missing ' + key);
+  }
+  assert.match(window.document.getElementById('pg-js').textContent, /searchValues: true/);
+  assert.match(window.document.getElementById('pg-js').textContent, /caseSensitive: false/);
+  assert.match(window.document.getElementById('pg-js').textContent, /loadMoreText: "Load more"/);
+  const required = window.document.getElementById('pg-opt-required');
+  required.checked = true;
+  required.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.ok(window.document.getElementById('pg-opt-requiredText'), 'select playground is missing requiredText');
+  assert.match(window.document.getElementById('pg-js').textContent, /requiredText: "Please select an option\."/);
+
+  const mode = window.document.getElementById('pg-opt-mode');
+  mode.value = 'tags';
+  mode.dispatchEvent(new window.Event('change', { bubbles: true }));
+  for (const key of ['delimiters', 'suggestions']) {
+    assert.ok(window.document.getElementById('pg-opt-' + key), 'tags playground is missing ' + key);
+  }
+  assert.match(window.document.getElementById('pg-js').textContent, /delimiters: \[","\]/);
 });
 
 test('API lab: self-tests pass and every public event is observed', async () => {

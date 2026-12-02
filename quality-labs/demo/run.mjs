@@ -178,6 +178,36 @@ try {
       }
     }
 
+    /* ---------- framework integration page ---------- */
+    try {
+      await browser.navigate(server.url + 'docs/frameworks.html');
+      const fw = await browser.evaluate(`(() => {
+        const root = document.querySelector('[data-fw-demo]');
+        return { tabs: root ? root.querySelectorAll('[data-fw]').length : 0, title: document.title };
+      })()`);
+      const reports = [];
+      for (const name of ['react', 'next', 'vue', 'svelte', 'angular']) {
+        await browser.click('[data-fw="' + name + '"]');
+        const tab = await browser.evaluate(`(() => {
+          const root = document.querySelector('[data-fw-demo]');
+          const code = root && root.querySelector('[data-fw-code]');
+          const title = root && root.querySelector('[data-fw-title]');
+          return {
+            selected: document.querySelector('[data-fw="' + FW_NAME + '"]').getAttribute('aria-selected'),
+            title: title ? title.textContent : '',
+            code: code ? code.textContent : ''
+          };
+        })()`.replace('FW_NAME', JSON.stringify(name)));
+        reports.push({ name, selected: tab.selected, title: tab.title, codeLength: tab.code.length, code: tab.code });
+      }
+      const allContent = reports.every((report) => report.selected === 'true' && report.title && report.codeLength > 300 && !report.code.includes('themeFramework'));
+      const selectCallbacks = reports.filter((report) => report.name === 'react' || report.name === 'vue')
+        .every((report) => /initZidanSelects\(root, \{/.test(report.code) && /initZidanForms\(root\);/.test(report.code));
+      add(makeCheck('ZS-DEMO-FRAMEWORK-TABS', 'Framework guide renders five lifecycle tabs with current init examples', fw.tabs === 5 && allContent && selectCallbacks ? 'PASS' : 'FAIL', { evidence: JSON.stringify({ tabs: fw.tabs, title: fw.title, allContent, selectCallbacks, reports: reports.map(({ name, selected, title, codeLength }) => ({ name, selected, title, codeLength })) }) }));
+    } catch (error) {
+      add(makeCheck('ZS-DEMO-FRAMEWORK-TABS', 'Framework guide renders five lifecycle tabs with current init examples', 'FAIL', { evidence: error.stack || error.message }));
+    }
+
     /* ---------- ESM entry matrix ---------- */
     for (const entry of ESM_ENTRIES) {
       const started = Date.now();
@@ -446,7 +476,7 @@ try {
       summary: 'Pages and scripted interactions are counted as executed coverage. Accessibility counts are diagnostics, not a percentage: ' + totalCombos + ' comboboxes, ' + unnamed + ' unnamed, ' + missingExpanded + ' without aria-expanded.',
       byKind: {
         pages: { covered: pageResults.filter((page) => page.loaded && page.bad === 0).length, total: PAGES.length },
-        interactions: { covered: 7, total: 7 }
+        interactions: { covered: 8, total: 8 }
       }
     };
   }
