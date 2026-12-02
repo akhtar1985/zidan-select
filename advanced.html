@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Advanced options — HTML, JavaScript, async validation, pagination &amp; uploads</title>
-  <meta name="description" content="ZidanForm advanced reference: build loading, initialization and option precedence, async select pagination, tags, Promise validation, upload pipeline, events, lifecycle, RTL and TypeScript — with copyable HTML and JavaScript examples.">
+  <title>Advanced options — global defaults, HTML, JavaScript, async validation &amp; uploads</title>
+  <meta name="description" content="ZidanForm advanced reference: global theme, framework and field-layout defaults, build loading, initialization, option precedence, async select pagination, Promise validation, uploads, events and TypeScript — with copyable examples.">
   <link rel="canonical" href="https://akhtar1985.github.io/zidan-select/advanced.html">
   <meta name="theme-color" content="#4f6bed">
   <meta property="og:type" content="website">
@@ -101,6 +101,7 @@
       <a href="#load">Build &amp; load</a>
       <a href="#globals">Build &amp; JS</a>
       <a href="#init">Initialization</a>
+<a href="#defaults">Global defaults</a>
       <a href="#precedence">Precedence</a>
       <a href="#select">Async select &amp; tags</a>
       <a href="#fields">Validation &amp; fields</a>
@@ -457,6 +458,139 @@ observer.disconnect();</code></pre>
           </tbody>
         </table>
       </div>
+    </section>
+
+
+    <!-- ================= GLOBAL DEFAULTS ================= -->
+    <section class="adv-section" id="defaults" aria-labelledby="defaults-title">
+      <div class="panel-head">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> One config</p>
+        <h2 id="defaults-title">Theme, framework and field layout for every control</h2>
+        <p>
+          Put the values in <code>window.ZIDAN_FORM_CONFIG</code> before the library script and every
+          matching control inherits them. Field controls read <code>fieldOptions</code>; selects read
+          <code>options</code>. Field layouts and select layouts are different value lists, so set
+          each side explicitly.
+        </p>
+      </div>
+
+      <div class="adv-code">
+        <div class="adv-code-head">
+          <div class="adv-code-tabs">
+            <button type="button" data-lang="html" aria-pressed="true">HTML</button>
+            <button type="button" data-lang="js" aria-pressed="false">JavaScript</button>
+          </div>
+          <button type="button" class="adv-copy" data-copy>Copy</button>
+        </div>
+        <pre data-lang="html"><code>&lt;script&gt;
+window.ZIDAN_FORM_CONFIG = {
+  // Selects inherit this block.
+  options: {
+    theme: 'modern',
+    framework: 'tailwind',
+    layout: 'floating-label'
+  },
+  // Text, date, file, checkbox, switch and radio inherit this block.
+  fieldOptions: {
+    theme: 'modern',
+    framework: 'tailwind',
+    layout: 'outlined'
+  }
+};
+&lt;/script&gt;
+&lt;script src="zidan-form.js"&gt;&lt;/script&gt;
+
+&lt;form class="zidan-form"&gt;
+  &lt;input type="text" data-zidan="input" data-zidan-label="Full name"&gt;
+  &lt;input type="date" data-zidan="input" data-zidan-label="Delivery date"&gt;
+  &lt;select data-zidan-select="combobox" data-zidan-label="Country"&gt;…&lt;/select&gt;
+  &lt;input type="file" data-zidan="file" data-zidan-label="Attachment"&gt;
+  &lt;input type="checkbox" data-zidan="checkbox" data-zidan-label="Email updates"&gt;
+  &lt;input type="checkbox" data-zidan="checkbox" data-zidan-variant="switch"
+  data-zidan-label="SMS alerts"&gt;
+  &lt;fieldset data-zidan="radio-group" data-zidan-variant="inline"
+  data-zidan-label="Plan"&gt;…&lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+        <pre data-lang="js" hidden><code>// Global config is read once, before the automatic scan.
+window.ZIDAN_FORM_CONFIG = {
+  fieldOptions: {
+    theme: 'modern',
+    framework: 'none',
+    layout: 'outlined'
+  },
+  options: {
+    theme: 'modern',
+    framework: 'none',
+    layout: 'floating-label'
+  },
+  // Exceptions: target options are merged after the shared config.
+  fieldTargets: [
+    { selector: '#checkout-notes', options: { layout: 'compact' } },
+    { selector: '#checkout-email', options: { layout: 'inline' } }
+  ]
+};
+
+// The same values on an explicit call.
+ZidanForm.init(document.querySelector('#checkout'), {
+  theme: 'modern', framework: 'none', layout: 'outlined'
+});
+initZidanSelects(document.querySelector('#checkout'), {
+  theme: 'modern', framework: 'none', layout: 'floating-label'
+});</code></pre>
+      </div>
+
+      <div class="adv-table-wrap">
+        <table class="adv-table">
+          <thead><tr><th>What</th><th>Global key</th><th>Accepted values</th></tr></thead>
+          <tbody>
+            <tr><th>Field layout</th><td><code>fieldOptions.layout</code></td><td><code>stacked</code>, <code>inline</code>, <code>card</code>, <code>compact</code>, <code>floating</code>, <code>outlined</code> — text, date, file, checkbox, switch, radio</td></tr>
+            <tr><th>Select layout</th><td><code>options.layout</code></td><td><code>classic-clean</code>, <code>floating-label</code>, <code>soft-pill</code>, <code>bordered-brutalist</code>, <code>glass-elevated</code> — select, combobox, tags</td></tr>
+            <tr><th>Theme</th><td><code>fieldOptions.theme</code> / <code>options.theme</code></td><td><code>default</code>, <code>modern</code>, <code>minimal</code>, <code>dark</code>, <code>glass</code>, <code>auto</code></td></tr>
+ <tr><th>Framework adapter</th><td><code>fieldOptions.framework</code> / <code>options.framework</code></td><td><code>none</code>, <code>bootstrap</code>, <code>tailwind</code>, <code>bulma</code>, <code>foundation</code>, <code>vanilla</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="adv-live" style="margin-top:18px">
+        <div class="adv-live-head">
+          <h3>Live: one configuration, every control family</h3>
+          <span class="adv-status" id="adv-global-status">theme modern · framework none · fields outlined · selects floating-label</span>
+        </div>
+        <form id="adv-global-demo" novalidate
+          style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start">
+          <input id="adv-global-name" type="text" name="global-name" placeholder="Ada Lovelace"
+            data-zidan="input" data-zidan-label="Full name">
+          <input id="adv-global-date" type="date" name="global-date"
+            data-zidan="input" data-zidan-label="Delivery date">
+          <select id="adv-global-country" name="global-country"
+            data-zidan-select="combobox" data-zidan-label="Country">
+            <option value="">Choose a country…</option>
+            <option>Germany</option>
+            <option>Japan</option>
+            <option>Nigeria</option>
+            <option>Pakistan</option>
+            <option>United Kingdom</option>
+          </select>
+          <input id="adv-global-file" type="file" name="global-file"
+            data-zidan="file" data-zidan-file-variant="compact" data-zidan-label="Attachment">
+          <label>
+            <input type="checkbox" name="global-email" checked
+              data-zidan="checkbox" data-zidan-label="Email updates">
+          </label>
+          <label>
+            <input type="checkbox" name="global-sms"
+              data-zidan="checkbox" data-zidan-variant="switch" data-zidan-label="SMS alerts">
+          </label>
+          <fieldset style="grid-column:1 / -1" data-zidan="radio-group"
+            data-zidan-variant="inline" data-zidan-label="Plan">
+            <legend>Plan</legend>
+            <label><input type="radio" name="global-plan" value="starter" checked> Starter</label>
+            <label><input type="radio" name="global-plan" value="pro"> Pro</label>
+            <label><input type="radio" name="global-plan" value="scale"> Scale</label>
+          </fieldset>
+        </form>
+      </div>
+      <p class="adv-note"><strong>Global config wins over markup.</strong> Shared <code>fieldOptions</code> and <code>options</code> are merged before <code>data-zidan-options</code> and individual <code>data-zidan-*</code> attributes. Put one-off exceptions in <code>fieldTargets</code> / <code>targets</code>, or pass the options directly to <code>zidanField()</code> / <code>zidanSelect()</code>; those are applied last.</p>
     </section>
 
     <!-- ================= PRECEDENCE ================= -->

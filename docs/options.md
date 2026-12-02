@@ -116,10 +116,12 @@ small JS block. Invalid JSON is ignored with one console warning.
 | `targets` / `selectors` | string or array | CSS selectors, or `{ selector, options }` entries, initialised as selects. |
 | `fieldTargets` | string or array | Selectors initialised as fields; plain text inputs and textareas are accepted. |
 | `formTargets` | string or array | Extra form scopes: every select and file input inside is initialised. |
-| `options` | object | Shared select options for the attribute scan and for targets. |
-| `fieldOptions` | object | Shared field options for the scan and for targets. |
+| `options` | object | Shared select defaults for the scan, including `theme`, `framework` and select `layout`. |
+| `fieldOptions` | object | Shared field defaults for the scan, including `theme`, `framework` and field `layout`. |
 | `fields` | object | Legacy alias of `fieldOptions`. |
 | `selector` | string | Legacy: initialise only these selects and skip the attribute scan. |
+
+Use `targets`, `fieldTargets` and `formTargets` for individual controls:
 
 ```js
 window.ZIDAN_FORM_CONFIG = {
@@ -133,10 +135,46 @@ window.ZIDAN_FORM_CONFIG = {
 };
 ```
 
-Precedence for any single option: per-target `options` → `data-zidan-options` JSON →
-`data-zidan-*` attribute → default. Config is read during the `DOMContentLoaded` pass, so set it
-before the library script (or call `initZidanSelects()` / `initZidanForms()` yourself with the
-same values). Explicit targets run first so their options win over the generic scan.
+### Set global theme, framework and layout
+
+`options` applies to selects and `fieldOptions` applies to text, date, file, checkbox, switch,
+radio and textarea controls. Field layouts and select layouts are different lists:
+
+| Config key | Applies to | Accepted `layout` values |
+| --- | --- | --- |
+| `fieldOptions.layout` | text, date, file, checkbox, switch, radio, textarea | `stacked`, `inline`, `card`, `compact`, `floating`, `outlined` |
+| `options.layout` | select, combobox, tags | `classic-clean`, `floating-label`, `soft-pill`, `bordered-brutalist`, `glass-elevated` |
+
+```js
+window.ZIDAN_FORM_CONFIG = {
+ // Selects inherit theme, framework adapter and select layout from here.
+ options: {
+ theme: 'modern',
+ framework: 'tailwind',
+ layout: 'floating-label'
+ },
+ // Text, date, file, checkbox, switch, radio and textarea inherit this block.
+ fieldOptions: {
+ theme: 'modern',
+ framework: 'tailwind',
+ layout: 'outlined'
+ },
+ // Optional exceptions: per-target options are merged after the shared blocks.
+ targets: [{ selector: '#brands', options: { mode: 'tags', maxTags: 3 } }],
+ fieldTargets: [
+ { selector: '#avatar', options: { variant: 'avatar' } },
+ { selector: '#checkout-notes', options: { layout: 'compact' } }
+ ]
+};
+```
+
+Precedence for any single option: per-target `options` → shared `ZIDAN_FORM_CONFIG.options` /
+`fieldOptions` → `data-zidan-options` JSON → individual `data-zidan-*` attribute → default.
+Because the shared config is merged as options, it wins over matching markup values; use
+`targets` / `fieldTargets` for a per-control exception. Config is read during the
+`DOMContentLoaded` pass, so set it before the library script (or call `initZidanSelects()` /
+`initZidanForms()` yourself with the same values). Explicit targets run first so their options
+win over the generic scan.
 
 ## Field options
 

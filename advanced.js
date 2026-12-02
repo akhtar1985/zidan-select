@@ -56,7 +56,24 @@
     el.classList.toggle('is-bad', state === 'bad');
   }
 
-  /* ---------------- async validation ---------------- */
+ /* ---------------- global defaults demo ---------------- */
+var globalDemo = document.getElementById('adv-global-demo');
+if (globalDemo) {
+  form.init(globalDemo, {
+    theme: 'modern',
+    framework: 'none',
+    layout: 'outlined'
+  });
+  if (typeof window.initZidanSelects === 'function') {
+    window.initZidanSelects(globalDemo, {
+      theme: 'modern',
+      framework: 'none',
+      layout: 'floating-label'
+    });
+  }
+}
+
+/* ---------------- async validation ---------------- */
 
   var emailInput = document.getElementById('adv-email');
   var emailStatus = document.getElementById('adv-email-status');

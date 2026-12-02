@@ -765,6 +765,17 @@ const email = zidanField('#email', {
             <span class="form-status" id="all-status" role="status" aria-live="polite"></span>
           </div>
         </form>
+        <div class="card" style="margin-top:18px">
+          <h3>Set the theme, framework and field layout once</h3>
+          <p>
+            Using the full build? Put <code>theme</code>, <code>framework</code> and
+            <code>layout</code> in <code>window.ZIDAN_FORM_CONFIG.fieldOptions</code> and every
+            text, date, file, checkbox, switch and radio control inherits them. Selects use a
+            separate list of layouts under <code>options</code>. Exceptions go in
+            <code>fieldTargets</code> / <code>targets</code>.
+          </p>
+          <p><a class="btn" href="advanced.html#defaults">See the global-defaults example</a></p>
+        </div>
       </section>
 
       <!-- ================= SELECT ================= -->
