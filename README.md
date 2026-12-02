@@ -59,12 +59,12 @@ same pinned bytes:
 
 | Build | JS (min) | CSS (min) |
 | --- | --- | --- |
-| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/zidan-form.min.js) — ≈174 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-core.min.css) — ≈33 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-theme.min.css) — ≈44 kB |
+| Full | [zidan-form.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/zidan-form.min.js) — ≈174 kB | [plugin-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-core.min.css) — ≈35 kB + [plugin-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/plugin-theme.min.css) — ≈45 kB |
 | Select-only | [zidan-select.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.min.js) — ≈77 kB | [plugin-select-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.min.css) — ≈10 kB + [plugin-select-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.min.css) — ≈29 kB |
-| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.min.js) — ≈65 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.min.css) — ≈7 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.min.css) — ≈34 kB |
-| Checkbox-only | [zidan-checkbox.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js) — ≈33 kB | [plugin-checkbox-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.min.css) — ≈9 kB + [plugin-checkbox-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.min.css) — ≈31 kB |
-| Radio-only | [zidan-radio.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js) — ≈33 kB | [plugin-radio-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.min.css) — ≈5 kB + [plugin-radio-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.min.css) — ≈31 kB |
-| Text-only | [zidan-text.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js) — ≈65 kB | [plugin-text-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.min.css) — ≈13 kB + [plugin-text-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.min.css) — ≈31 kB |
+| File-only | [zidan-file.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.min.js) — ≈65 kB | [plugin-file-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.min.css) — ≈8 kB + [plugin-file-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.min.css) — ≈35 kB |
+| Checkbox-only | [zidan-checkbox.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.min.js) — ≈33 kB | [plugin-checkbox-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.min.css) — ≈10 kB + [plugin-checkbox-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-theme.min.css) — ≈32 kB |
+| Radio-only | [zidan-radio.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.min.js) — ≈33 kB | [plugin-radio-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.min.css) — ≈6 kB + [plugin-radio-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-theme.min.css) — ≈32 kB |
+| Text-only | [zidan-text.min.js](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.min.js) — ≈65 kB | [plugin-text-core.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.min.css) — ≈15 kB + [plugin-text-theme.min.css](https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-theme.min.css) — ≈32 kB |
 
 - **One runtime, two formats** — `zidan-form.js` (classic script, UMD-ish) and `zidan-form.mjs` (static ES module) carry the same full API. Optional helper-only modules such as `zidan-select/phone` do not load it.
 - **Split CSS** — `plugin-core.css` (structure only) and `plugin-theme.css` (tokens, presets, skins).
@@ -387,8 +387,8 @@ Select / combobox / tags only (≈125 kB raw / ≈77 kB minified JS, ≈13 → 1
 </script>
 ```
 
-File upload only (≈109 kB raw / ≈65 kB minified JS, ≈10 → 7 kB core CSS,
-≈40 → 34 kB theme CSS):
+File upload only (≈109 kB raw / ≈65 kB minified JS, ≈12 → 8 kB core CSS,
+≈41 → 35 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.css">
@@ -399,8 +399,8 @@ File upload only (≈109 kB raw / ≈65 kB minified JS, ≈10 → 7 kB core CSS,
 </script>
 ```
 
-Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈11 → 9 kB core CSS,
-≈36 → 31 kB theme CSS):
+Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈13 → 10 kB core CSS,
+≈37 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/plugin-checkbox-core.css">
@@ -411,8 +411,8 @@ Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈11 → 9 kB core
 </script>
 ```
 
-Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈7 → 5 kB core CSS,
-≈36 → 31 kB theme CSS):
+Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈9 → 6 kB core CSS,
+≈37 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/plugin-radio-core.css">
@@ -423,8 +423,8 @@ Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈7 → 5 kB core CSS,
 </script>
 ```
 
-Text, phone, date, range and textarea only (≈112 kB raw / ≈65 kB minified JS, ≈18 → 13 kB core CSS,
-≈36 → 31 kB theme CSS):
+Text, phone, date, range and textarea only (≈112 kB raw / ≈65 kB minified JS, ≈21 → 15 kB core CSS,
+≈37 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/plugin-text-core.css">

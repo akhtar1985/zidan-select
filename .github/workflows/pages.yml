@@ -33,7 +33,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/docs
-          cp index.html advanced.html api.html ajax.html playground.html shopify.html lab.html advanced.css advanced.js api.css api.js ajax.css ajax.js playground.css playground.js demo.css demo.js nav.css nav.js lab.css lab-app.js lab-inventory.js docs.css lab.js LICENSE _site/
+          cp index.html advanced.html api.html ajax.html playground.html shopify.html lab.html advanced.css advanced.js api.css api.js ajax.css ajax.js playground.css playground.js playground-meta.js demo.css demo.js nav.css nav.js lab.css lab-app.js lab-inventory.js docs.css lab.js LICENSE _site/
           cp -r demo-data _site/demo-data
           cp -r dist _site/dist
           cp robots.txt sitemap.xml _site/

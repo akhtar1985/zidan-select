@@ -1454,6 +1454,33 @@
   box-shadow: var(--zs-shadow);
 }
 
+.zs-field--checkbox[data-zs-layout="outlined"],
+.zs-field--file[data-zs-layout="outlined"],
+.zs-radio-group[data-zs-layout="outlined"],
+.zs-field--checkbox[data-zs-layout="floating"],
+.zs-field--file[data-zs-layout="floating"],
+.zs-radio-group[data-zs-layout="floating"],
+.zs-field--checkbox[data-zs-layout="card"],
+.zs-field--file[data-zs-layout="card"],
+.zs-radio-group[data-zs-layout="card"] {
+  background: var(--zs-field-layout-bg, var(--zs-bg));
+  border-color: var(--zs-border-color);
+}
+
+.zs-field--checkbox[data-zs-layout="card"],
+.zs-field--file[data-zs-layout="card"],
+.zs-radio-group[data-zs-layout="card"] {
+  background: var(--zs-field-layout-card-bg, var(--zs-option-hover-bg, var(--zs-bg)));
+}
+
+.zs-field--checkbox[data-zs-layout="floating"],
+.zs-field--file[data-zs-layout="floating"],
+.zs-radio-group[data-zs-layout="floating"] {
+  box-shadow: var(--zs-field-layout-shadow,
+    0 10px 24px -18px rgba(16, 24, 40, 0.45),
+    0 2px 6px -4px rgba(16, 24, 40, 0.18));
+}
+
 .zs-field[data-zs-layout="compact"] {
   --zs-height: 34px;
   --zs-label-size: 0.75rem;

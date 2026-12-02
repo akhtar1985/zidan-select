@@ -168,12 +168,12 @@ prebuilt monolith. Add `dist/` to `.gitignore`; it is regenerated at publish tim
 
 | Build | JavaScript | Core CSS | Theme CSS |
 | --- | --- | --- | --- |
-| Full | `/dist/zidan-form.min.js` — ≈174 kB | `/dist/plugin-core.min.css` — ≈33 kB | `/dist/plugin-theme.min.css` — ≈44 kB |
+| Full | `/dist/zidan-form.min.js` — ≈174 kB | `/dist/plugin-core.min.css` — ≈35 kB | `/dist/plugin-theme.min.css` — ≈45 kB |
 | Select-only | `/dist/select/zidan-select.min.js` — ≈77 kB | `/dist/select/plugin-select-core.min.css` — ≈10 kB | `/dist/select/plugin-select-theme.min.css` — ≈29 kB |
-| File-only | `/dist/file/zidan-file.min.js` — ≈65 kB | `/dist/file/plugin-file-core.min.css` — ≈7 kB | `/dist/file/plugin-file-theme.min.css` — ≈34 kB |
-| Checkbox-only | `/dist/checkbox/zidan-checkbox.min.js` — ≈33 kB | `/dist/checkbox/plugin-checkbox-core.min.css` — ≈9 kB | `/dist/checkbox/plugin-checkbox-theme.min.css` — ≈31 kB |
-| Radio-only | `/dist/radio/zidan-radio.min.js` — ≈33 kB | `/dist/radio/plugin-radio-core.min.css` — ≈5 kB | `/dist/radio/plugin-radio-theme.min.css` — ≈31 kB |
-| Text-only | `/dist/text/zidan-text.min.js` — ≈65 kB | `/dist/text/plugin-text-core.min.css` — ≈13 kB | `/dist/text/plugin-text-theme.min.css` — ≈31 kB |
+| File-only | `/dist/file/zidan-file.min.js` — ≈65 kB | `/dist/file/plugin-file-core.min.css` — ≈8 kB | `/dist/file/plugin-file-theme.min.css` — ≈35 kB |
+| Checkbox-only | `/dist/checkbox/zidan-checkbox.min.js` — ≈33 kB | `/dist/checkbox/plugin-checkbox-core.min.css` — ≈10 kB | `/dist/checkbox/plugin-checkbox-theme.min.css` — ≈32 kB |
+| Radio-only | `/dist/radio/zidan-radio.min.js` — ≈33 kB | `/dist/radio/plugin-radio-core.min.css` — ≈6 kB | `/dist/radio/plugin-radio-theme.min.css` — ≈32 kB |
+| Text-only | `/dist/text/zidan-text.min.js` — ≈65 kB | `/dist/text/plugin-text-core.min.css` — ≈15 kB | `/dist/text/plugin-text-theme.min.css` — ≈32 kB |
 
 Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
 Use these package files rather than relying on a CDN's auto-minification.
@@ -249,12 +249,12 @@ Regenerate them with `npm run build` followed by `npm run sizes`; `npm test` fai
 
 | Build | JavaScript | Core CSS | Theme CSS |
 | --- | --- | --- | --- |
-| Full | 299,781 B (≈293 kB) → 178,483 B (≈174 kB) | 44,793 B (≈44 kB) → 34,193 B (≈33 kB) | 53,325 B (≈52 kB) → 44,803 B (≈44 kB) |
+| Full | 299,781 B (≈293 kB) → 178,483 B (≈174 kB) | 47,054 B (≈46 kB) → 35,412 B (≈35 kB) | 54,309 B (≈53 kB) → 45,704 B (≈45 kB) |
 | Select-only | 128,112 B (≈125 kB) → 78,918 B (≈77 kB) | 13,441 B (≈13 kB) → 10,199 B (≈10 kB) | 34,793 B (≈34 kB) → 29,397 B (≈29 kB) |
-| File-only | 111,552 B (≈109 kB) → 66,759 B (≈65 kB) | 10,512 B (≈10 kB) → 7,434 B (≈7 kB) | 40,492 B (≈40 kB) → 34,719 B (≈34 kB) |
-| Checkbox-only | 55,541 B (≈54 kB) → 33,592 B (≈33 kB) | 11,763 B (≈11 kB) → 8,770 B (≈9 kB) | 37,235 B (≈36 kB) → 31,831 B (≈31 kB) |
-| Radio-only | 56,606 B (≈55 kB) → 34,187 B (≈33 kB) | 7,655 B (≈7 kB) → 5,186 B (≈5 kB) | 37,223 B (≈36 kB) → 31,819 B (≈31 kB) |
-| Text-only | 114,577 B (≈112 kB) → 66,697 B (≈65 kB) | 18,939 B (≈18 kB) → 13,816 B (≈13 kB) | 37,219 B (≈36 kB) → 31,815 B (≈31 kB) |
+| File-only | 111,552 B (≈109 kB) → 66,759 B (≈65 kB) | 12,420 B (≈12 kB) → 8,512 B (≈8 kB) | 41,476 B (≈41 kB) → 35,620 B (≈35 kB) |
+| Checkbox-only | 55,541 B (≈54 kB) → 33,592 B (≈33 kB) | 13,671 B (≈13 kB) → 9,848 B (≈10 kB) | 38,219 B (≈37 kB) → 32,732 B (≈32 kB) |
+| Radio-only | 56,606 B (≈55 kB) → 34,187 B (≈33 kB) | 9,563 B (≈9 kB) → 6,264 B (≈6 kB) | 38,207 B (≈37 kB) → 32,720 B (≈32 kB) |
+| Text-only | 114,577 B (≈112 kB) → 66,697 B (≈65 kB) | 21,200 B (≈21 kB) → 15,035 B (≈15 kB) | 38,203 B (≈37 kB) → 32,716 B (≈32 kB) |
 
 A page should load **one** flavour: a subset **or** the full build. The `__zidanFormGuard`
 check keeps the first initialised copy, so loading two flavours together does not merge their

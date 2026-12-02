@@ -590,6 +590,77 @@
   border-radius: var(--zs-radius, 10px);
 }
 
+/* Checkbox, switch, radio and file fields have no .zs-input-shell, so the
+   input-only outlined/floating rules never reach them. Give every field family
+   a visible wrapper for those layouts instead. */
+.zs-field--checkbox[data-zs-layout="outlined"],
+.zs-field--checkbox[data-zs-layout="floating"],
+.zs-field--file[data-zs-layout="outlined"],
+.zs-field--file[data-zs-layout="floating"],
+.zs-radio-group[data-zs-layout="outlined"],
+.zs-radio-group[data-zs-layout="floating"] {
+  padding: 14px;
+  border-width: var(--zs-border-width, 1px);
+  border-style: solid;
+  border-radius: var(--zs-radius, 10px);
+}
+
+/* The radio fieldset is the field root, so card belongs on the group. */
+.zs-radio-group[data-zs-layout="card"] {
+  padding: 14px;
+  border-width: var(--zs-border-width, 1px);
+  border-style: solid;
+  border-radius: var(--zs-radius, 10px);
+}
+
+.zs-radio-group[data-zs-layout="inline"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.zs-field[data-zs-layout="compact"] {
+  --zs-field-gap: 3px;
+  gap: 3px;
+}
+
+.zs-radio-group[data-zs-layout="compact"] {
+  --zs-radio-gap: 6px;
+  gap: 6px;
+}
+
+.zs-field[data-zs-layout="compact"] .zs-check,
+.zs-field[data-zs-layout="compact"] .zs-radio,
+.zs-radio-group[data-zs-layout="compact"] .zs-radio {
+  gap: 7px;
+}
+
+.zs-field--file[data-zs-layout="compact"] .zs-file-drop {
+  min-height: 84px;
+  padding: 12px;
+}
+
+/* Inline text fields must let the control shrink beside the label instead of
+   wrapping the full-width shell onto a second row. */
+.zs-field[data-zs-layout="inline"] > .zs-field__label {
+  flex: 0 0 auto;
+}
+
+.zs-field[data-zs-layout="inline"] .zs-input-shell {
+  width: auto;
+  flex: 1 1 220px;
+}
+
+.zs-field[data-zs-layout="inline"] .zs-field__hint,
+.zs-field[data-zs-layout="inline"] .zs-field__meta {
+  flex-basis: 100%;
+}
+
+.zs-field[data-zs-layout="compact"] .zs-input-native {
+  padding-block: 4px;
+}
+
 .zs-field__label {
   display: block;
   font-size: var(--zs-label-size, 0.8125rem);
@@ -1941,22 +2012,32 @@ textarea.zs-input-native {
   transition: transform 140ms ease, font-size 140ms ease, top 140ms ease, color 140ms ease;
 }
 
-/* lifted label: filled, focused, or forced up by a prefix/suffix adornment */
+/* lifted label: floating labels rise on use, outlined labels stay notched
+   into the top border even while the field is empty. */
 .zs-field[data-zs-layout="floating"].zs-field--filled .zs-field__label,
 .zs-field[data-zs-layout="floating"].zs-field--focused .zs-field__label,
 .zs-field[data-zs-layout="floating"].zs-field--adorned .zs-field__label,
-.zs-field[data-zs-layout="outlined"].zs-field--filled .zs-field__label,
-.zs-field[data-zs-layout="outlined"].zs-field--focused .zs-field__label,
-.zs-field[data-zs-layout="outlined"].zs-field--adorned .zs-field__label {
+.zs-field[data-zs-layout="outlined"] .zs-field__label {
   top: 0;
   transform: translateY(-50%) scale(0.86);
   transform-origin: left center;
   font-weight: 600;
 }
 
+.zs-field[data-zs-layout="outlined"] .zs-input-shell,
 .zs-field[data-zs-layout="floating"].zs-field--adorned .zs-input-shell,
 .zs-field[data-zs-layout="outlined"].zs-field--adorned .zs-input-shell {
   padding-top: 10px;
+}
+
+/* While a floating label sits inside the empty control, the native
+   placeholder would print through it (most visibly in date fields). */
+.zs-field[data-zs-layout="floating"]:not(.zs-field--focused):not(.zs-field--filled) .zs-input-native {
+  color: transparent;
+}
+
+.zs-field[data-zs-layout="floating"]:not(.zs-field--focused):not(.zs-field--filled) .zs-input-native::placeholder {
+  color: transparent;
 }
 
 .zs-field[data-zs-layout="floating"] .zs-input-native,

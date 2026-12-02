@@ -294,6 +294,24 @@ check('field playground option metadata is complete', () => {
   assert(script.includes("aria-describedby") && script.includes("pg-current-"), 'option controls lack metadata wiring');
 });
 
+check('field layouts reach every control family and deploy', () => {
+  const pages = read('.github/workflows/pages.yml');
+  assert(pages.includes('playground-meta.js'), 'Pages deploy omits playground-meta.js');
+  for (const selector of [
+    '.zs-field--checkbox[data-zs-layout="outlined"]',
+    '.zs-field--file[data-zs-layout="outlined"]',
+    '.zs-radio-group[data-zs-layout="outlined"]',
+    '.zs-radio-group[data-zs-layout="card"]',
+    '.zs-field[data-zs-layout="inline"] .zs-input-shell'
+  ]) {
+    assert(core.includes(selector), 'core CSS is missing layout selector ' + selector);
+  }
+  assert(core.includes('.zs-field[data-zs-layout="outlined"] .zs-field__label {')
+    && core.includes('top: 0;'), 'outlined labels must stay lifted instead of matching floating labels');
+  assert(theme.includes('.zs-field--checkbox[data-zs-layout="floating"]')
+    && theme.includes('.zs-radio-group[data-zs-layout="floating"]'), 'theme CSS does not paint the new layout wrappers');
+});
+
 check('advanced page and shared header are wired up', () => {
   const page = read('advanced.html');
   const script = read('advanced.js');

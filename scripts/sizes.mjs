@@ -113,7 +113,18 @@ for (const b of builds) {
 docs.set('README.md', readmeText);
 
 const full = builds[0];
-docs.set('docs/comparison.md', must('comparison weight', read('docs/comparison.md'), /≈\d+ kB raw JS/, () => '≈' + full.rawKb + ' kB raw JS'));
+let comparison = read('docs/comparison.md');
+const subsetSizes = builds.slice(1).map((b) => b.rawKb);
+comparison = must('comparison weight', comparison,
+  /Full ≈\d+ kB raw; subsets ≈\d+–\d+ kB raw/,
+  () => 'Full ≈' + full.rawKb + ' kB raw; subsets ≈' + Math.min(...subsetSizes) + '–' + Math.max(...subsetSizes) + ' kB raw');
+for (const b of builds) {
+  const entry = b.id === 'full' ? 'zidan-select' : 'zidan-select/' + b.id;
+  const row = new RegExp('^(\\| [^|]+ \\| `' + escapeRe(entry) + '` \\| )\\d+ kB \\|$', 'm');
+  comparison = must(entry + ' comparison row', comparison, row,
+    (match, before) => before + b.rawKb + ' kB |');
+}
+docs.set('docs/comparison.md', comparison);
 
 for (const [file, text] of docs) fs.writeFileSync(path.join(root, file), text);
 console.log('sizes: synced ' + docs.size + ' documents');

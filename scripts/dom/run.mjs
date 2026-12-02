@@ -1677,14 +1677,14 @@ test('unknown setter values warn and keep the current setting', () => {
 });
 test('type-ahead jumps and cycles options in a plain select', async () => {
   const window = boot('<select id="s"><option>Apple</option><option>Banana</option><option>Blueberry</option><option>Cherry</option></select>');
-  const select = window.zidanSelect('#s', { mode: 'select', typeAheadTimeout: 20 });
+  const select = window.zidanSelect('#s', { mode: 'select', typeAheadTimeout: 500 });
   select.open();
   assert.equal(select.input.readOnly, true);
 
   select.input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'c', bubbles: true }));
   assert.equal(select.dropdown.querySelector('.zs-option--active').textContent, 'Cherry');
 
-  await wait(30);
+  await wait(520);
   select.input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'b', bubbles: true }));
   assert.equal(select.dropdown.querySelector('.zs-option--active').textContent, 'Banana');
   select.input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'b', bubbles: true }));
