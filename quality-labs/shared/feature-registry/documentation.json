@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "package": {
     "name": "zidan-select",
-    "version": "2.6.0"
+    "version": "2.6.1"
   },
-  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
+  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
   "documentation": [
     {
       "id": "ZS-DOC-readme-md",
       "file": "README.md",
-      "bytes": 86410,
+      "bytes": 86512,
       "headings": [
         "ZidanForm",
         "Which files should you load?",
@@ -63,7 +63,7 @@
     {
       "id": "ZS-DOC-docs-build-md",
       "file": "docs/build.md",
-      "bytes": 23090,
+      "bytes": 23139,
       "headings": [
         "Build & publish",
         "Layout",
@@ -102,7 +102,7 @@
     {
       "id": "ZS-DOC-docs-frameworks-md",
       "file": "docs/frameworks.md",
-      "bytes": 33202,
+      "bytes": 33787,
       "headings": [
         "Framework integration",
         "Live framework demo",
@@ -172,7 +172,7 @@
     {
       "id": "ZS-DOC-docs-options-md",
       "file": "docs/options.md",
-      "bytes": 98379,
+      "bytes": 98376,
       "headings": [
         "Options & data attributes",
         "Direct init by ID or class",

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "package": {
     "name": "zidan-select",
-    "version": "2.6.0"
+    "version": "2.6.1"
   },
-  "sourceHash": "59725a37a33afc2c4da29609c15b1bdfb12d98f950106b1c8c8081afdc9b8b3f",
+  "sourceHash": "220b499623cedf3487ec0242d734df141d7596e81e4e0a1ff80b421f4f593a25",
   "css": [
     {
       "id": "ZS-CSS-CLASS-zs-arrow",
@@ -35,7 +35,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1113
+          "line": 1114
         }
       },
       "status": "unverified",
@@ -313,7 +313,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1133
+          "line": 1134
         }
       },
       "status": "unverified",
@@ -448,7 +448,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1133
+          "line": 1134
         }
       },
       "status": "unverified",
@@ -468,7 +468,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1428
+          "line": 1429
         }
       },
       "status": "unverified",
@@ -513,7 +513,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1133
+          "line": 1134
         }
       },
       "status": "unverified",
@@ -540,7 +540,9 @@
       "name": "zs-file-avatar",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -554,7 +556,9 @@
       "name": "zs-file-cancel",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -568,7 +572,9 @@
       "name": "zs-file-clear",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -644,7 +650,9 @@
       "name": "zs-file-drop--gallery",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -850,7 +858,8 @@
       "source": null,
       "references": {
         "tests": [
-          "scripts/test.mjs"
+          "scripts/test.mjs",
+          "scripts/subset-audit.mjs"
         ],
         "demos": [],
         "docs": null
@@ -893,7 +902,9 @@
       "name": "zs-file-retry",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -921,7 +932,9 @@
       "name": "zs-file-status",
       "source": null,
       "references": {
-        "tests": [],
+        "tests": [
+          "scripts/subset-audit.mjs"
+        ],
         "demos": [],
         "docs": null
       },
@@ -1000,7 +1013,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 798
+          "line": 799
         }
       },
       "status": "unverified",
@@ -1019,7 +1032,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1126
+          "line": 1127
         }
       },
       "status": "unverified",
@@ -1038,7 +1051,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1126
+          "line": 1127
         }
       },
       "status": "unverified",
@@ -1395,7 +1408,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1161
+          "line": 1162
         }
       },
       "status": "unverified",
@@ -1834,7 +1847,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 861
+          "line": 862
         }
       },
       "status": "unverified",
@@ -2016,7 +2029,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 861
+          "line": 862
         }
       },
       "status": "unverified",
@@ -2035,7 +2048,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 861
+          "line": 862
         }
       },
       "status": "unverified",
@@ -2055,7 +2068,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 861
+          "line": 862
         }
       },
       "status": "unverified",
@@ -2104,7 +2117,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 861
+          "line": 862
         }
       },
       "status": "unverified",
@@ -2477,7 +2490,8 @@
       "source": null,
       "references": {
         "tests": [
-          "scripts/dom/run.mjs"
+          "scripts/dom/run.mjs",
+          "scripts/subset-audit.mjs"
         ],
         "demos": [],
         "docs": null
@@ -2559,7 +2573,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1182
+          "line": 1183
         }
       },
       "status": "unverified",
@@ -2619,7 +2633,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1182
+          "line": 1183
         }
       },
       "status": "unverified",
@@ -2723,7 +2737,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1113
+          "line": 1114
         }
       },
       "status": "unverified",
@@ -2743,7 +2757,7 @@
         "demos": [],
         "docs": {
           "file": "README.md",
-          "line": 1114
+          "line": 1115
         }
       },
       "status": "unverified",
@@ -3132,7 +3146,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1111
+          "line": 1112
         }
       },
       "status": "unverified",
@@ -3694,7 +3708,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1109
+          "line": 1110
         }
       },
       "status": "unverified",
@@ -3736,7 +3750,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1110
+          "line": 1111
         }
       },
       "status": "unverified",
@@ -3818,7 +3832,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1112
+          "line": 1113
         }
       },
       "status": "unverified",
@@ -3862,7 +3876,7 @@
         ],
         "docs": {
           "file": "README.md",
-          "line": 1436
+          "line": 1437
         }
       },
       "status": "unverified",
