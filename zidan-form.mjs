@@ -1,5 +1,5 @@
 /*!
- * ZidanForm ES module v2.6.1
+ * ZidanForm ES module v2.6.2
  * The full runtime as a static ES module: select, every field control, validation and auto-init.
  * The classic build remains zidan-form.js; both expose the same API.
  *
@@ -19,7 +19,7 @@
  */
 var global = typeof window !== "undefined" ? window : globalThis;
 var doc = typeof document !== "undefined" ? document : null;
-var VERSION = "2.6.1";
+var VERSION = "2.6.2";
 var LAYOUTS = ["classic-clean", "floating-label", "soft-pill", "bordered-brutalist", "glass-elevated"];
 var FRAMEWORKS = ["auto", "none", "vanilla", "bootstrap", "tailwind", "bulma", "foundation"];
 var THEMES = ["default", "modern", "minimal", "dark", "glass", "auto"];

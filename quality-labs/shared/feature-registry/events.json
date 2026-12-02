@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": {
     "name": "zidan-select",
-    "version": "2.6.1"
+    "version": "2.6.2"
   },
   "sourceHash": "80fd8674a0ab496f4a5cfd905b197118cd04a4ff8fdf21614fe17cb6bd58b28a",
   "events": [

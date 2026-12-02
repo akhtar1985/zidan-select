@@ -3,7 +3,7 @@
  * Source of truth: zidan-form.d.ts, zidan-form.js, plugin-core.css, plugin-theme.css
  */
 window.ZIDAN_LAB_INVENTORY = {
-  "version": "2.6.1",
+  "version": "2.6.2",
   "generatedBy": "scripts/lab-inventory.mjs",
   "select": {
     "options": [
@@ -774,6 +774,7 @@ window.ZIDAN_LAB_INVENTORY = {
       "zs-field",
       "zs-field--adorned",
       "zs-field--autogrow",
+      "zs-field--checkbox",
       "zs-field--custom-picker",
       "zs-field--disabled",
       "zs-field--file",
@@ -941,6 +942,9 @@ window.ZIDAN_LAB_INVENTORY = {
       "--zs-dropdown-radius",
       "--zs-dropdown-shadow",
       "--zs-field-gap",
+      "--zs-field-layout-bg",
+      "--zs-field-layout-card-bg",
+      "--zs-field-layout-shadow",
       "--zs-file-drop-bg",
       "--zs-file-drop-border",
       "--zs-file-thumb-bg",

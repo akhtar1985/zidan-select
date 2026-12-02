@@ -36,18 +36,18 @@ colours), `plugin-theme.css` carries colours, presets and skins.
 | Radio groups only | `dist/radio/zidan-radio.js` + `plugin-radio-core.css` + `plugin-radio-theme.css` |
 | Text, phone, number, date or range only | `dist/text/zidan-text.js` + `plugin-text-core.css` + `plugin-text-theme.css` |
 
-Pinned CDN URLs (replace `2.6.1` when you upgrade):
+Pinned CDN URLs (replace `2.6.2` when you upgrade):
 
 | Build | JavaScript | CSS |
 | --- | --- | --- |
-| Full | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js` | `…@2.6.1/plugin-core.css` + `…@2.6.1/plugin-theme.css` |
-| Select-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js` | `…@2.6.1/dist/select/plugin-select-core.css` + `…plugin-select-theme.css` |
-| File-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js` | `…@2.6.1/dist/file/plugin-file-core.css` + `…plugin-file-theme.css` |
-| Checkbox-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/checkbox/zidan-checkbox.js` | `…@2.6.1/dist/checkbox/plugin-checkbox-core.css` + `…plugin-checkbox-theme.css` |
-| Radio-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/radio/zidan-radio.js` | `…@2.6.1/dist/radio/plugin-radio-core.css` + `…plugin-radio-theme.css` |
-| Text-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/text/zidan-text.js` | `…@2.6.1/dist/text/plugin-text-core.css` + `…plugin-text-theme.css` |
+| Full | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/zidan-form.js` | `…@2.6.2/plugin-core.css` + `…@2.6.2/plugin-theme.css` |
+| Select-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/select/zidan-select.js` | `…@2.6.2/dist/select/plugin-select-core.css` + `…plugin-select-theme.css` |
+| File-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/file/zidan-file.js` | `…@2.6.2/dist/file/plugin-file-core.css` + `…plugin-file-theme.css` |
+| Checkbox-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/checkbox/zidan-checkbox.js` | `…@2.6.2/dist/checkbox/plugin-checkbox-core.css` + `…plugin-checkbox-theme.css` |
+| Radio-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/radio/zidan-radio.js` | `…@2.6.2/dist/radio/plugin-radio-core.css` + `…plugin-radio-theme.css` |
+| Text-only | `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/text/zidan-text.js` | `…@2.6.2/dist/text/plugin-text-core.css` + `…plugin-text-theme.css` |
 
-Prefer self-hosting? Download the same files (`npm pack zidan-select@2.6.1`, or the raw files
+Prefer self-hosting? Download the same files (`npm pack zidan-select@2.6.2`, or the raw files
 from GitHub) and keep them next to your page:
 
 ```
@@ -199,7 +199,7 @@ import '/assets/zidan/plugin-select-theme.css';
 When the bundle is served by a CDN, the import URL can point at the pinned package file:
 
 ```js
-import ZidanForm from 'https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.mjs';
+import ZidanForm from 'https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/zidan-form.mjs';
 ```
 
 Use `zidan-select/pure` (or the `.mjs` equivalent) when the document is not ready, then call
@@ -222,8 +222,8 @@ see the native `FormData`.
   <title>ZidanForm static example</title>
 
   <!-- structure first, theme second -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-core.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-theme.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/plugin-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/plugin-theme.css">
 </head>
 <body>
 
@@ -299,7 +299,7 @@ see the native `FormData`.
     </form>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/zidan-form.js"></script>
   <script>
     // Demo only: show the native FormData instead of navigating away.
     document.querySelector('.zidan-form').addEventListener('submit', function (event) {
@@ -337,9 +337,9 @@ and `ZidanSelect`; `zidanField` does not exist here.
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Select-only example</title>
   <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-core.css">
+        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/select/plugin-select-core.css">
   <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/plugin-select-theme.css">
+        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/select/plugin-select-theme.css">
 </head>
 <body style="max-width:520px;margin:40px auto;padding:0 20px">
 
@@ -359,7 +359,7 @@ and `ZidanSelect`; `zidanField` does not exist here.
     </select>
   </p>
 
-  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/select/zidan-select.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/select/zidan-select.js"></script>
   <script>
     zidanSelect('#country', {
       mode: 'combobox',
@@ -390,9 +390,9 @@ Only uploads on this page? Load the file-only build. It exposes `zidanField`,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>File upload example</title>
   <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-core.css">
+        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/file/plugin-file-core.css">
   <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/plugin-file-theme.css">
+        href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/file/plugin-file-theme.css">
 </head>
 <body style="max-width:520px;margin:40px auto;padding:0 20px">
 
@@ -404,7 +404,7 @@ Only uploads on this page? Load the file-only build. It exposes `zidanField`,
     <input id="shots" type="file" name="shots" multiple accept="image/*">
   </form>
 
-  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/dist/file/zidan-file.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/file/zidan-file.js"></script>
   <script>
     zidanField('#cv', {
       variant: 'dropzone',
@@ -523,9 +523,9 @@ add_action('wp_enqueue_scripts', function () {
 
     $base = get_stylesheet_directory_uri() . '/assets/zidan';
 
-    wp_enqueue_style('zidan-core', $base . '/plugin-core.css', array(), '2.6.1');
-    wp_enqueue_style('zidan-theme', $base . '/plugin-theme.css', array('zidan-core'), '2.6.1');
-    wp_enqueue_script('zidan-form', $base . '/zidan-form.js', array(), '2.6.1', true);
+    wp_enqueue_style('zidan-core', $base . '/plugin-core.css', array(), '2.6.2');
+    wp_enqueue_style('zidan-theme', $base . '/plugin-theme.css', array('zidan-core'), '2.6.2');
+    wp_enqueue_script('zidan-form', $base . '/zidan-form.js', array(), '2.6.2', true);
 
     // Optional: configure fields by ID/class without inline HTML scripts.
     wp_add_inline_script('zidan-form', "window.ZIDAN_FORM_CONFIG = {
@@ -555,11 +555,11 @@ add_action('wp_enqueue_scripts', function () {
 
     $base = get_stylesheet_directory_uri() . '/assets/zidan';
 
-    wp_enqueue_style('zidan-core', $base . '/plugin-core.css', array(), '2.6.1');
-    wp_enqueue_style('zidan-theme', $base . '/plugin-theme.css', array('zidan-core'), '2.6.1');
+    wp_enqueue_style('zidan-core', $base . '/plugin-core.css', array(), '2.6.2');
+    wp_enqueue_style('zidan-theme', $base . '/plugin-theme.css', array('zidan-core'), '2.6.2');
 
     // The .mjs file is a real static module, not a wrapper around the classic script.
-    wp_enqueue_script('zidan-form-esm', $base . '/zidan-form.mjs', array(), '2.6.1', true);
+    wp_enqueue_script('zidan-form-esm', $base . '/zidan-form.mjs', array(), '2.6.2', true);
     wp_add_inline_script('zidan-form-esm', "window.ZIDAN_FORM_CONFIG = { autoInit: false };", 'before');
 });
 
@@ -797,9 +797,9 @@ Shopify has its own section: [9. Shopify](#9-shopify).
 ```html
 <!-- inside one embed block: markup first, script last -->
 <select class="zidan-select" data-zidan-options='{"mode":"combobox"}'>…</select>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-core.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/plugin-theme.css">
-<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.1/zidan-form.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/plugin-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/plugin-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/zidan-form.js"></script>
 ```
 
 For the single-select case, the select-only build is smaller: swap in the

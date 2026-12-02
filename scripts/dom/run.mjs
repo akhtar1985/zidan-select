@@ -1691,7 +1691,7 @@ test('type-ahead jumps and cycles options in a plain select', async () => {
   assert.equal(select.dropdown.querySelector('.zs-option--active').textContent, 'Blueberry');
 
   select.close();
-  await wait(30);
+  await wait(520);
   select.input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
   assert.equal(select.getValue(), 'Apple', 'typing while closed should select like a native select');
 });

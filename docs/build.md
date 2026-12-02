@@ -175,7 +175,7 @@ prebuilt monolith. Add `dist/` to `.gitignore`; it is regenerated at publish tim
 | Radio-only | `/dist/radio/zidan-radio.min.js` — ≈33 kB | `/dist/radio/plugin-radio-core.min.css` — ≈6 kB | `/dist/radio/plugin-radio-theme.min.css` — ≈32 kB |
 | Text-only | `/dist/text/zidan-text.min.js` — ≈65 kB | `/dist/text/plugin-text-core.min.css` — ≈15 kB | `/dist/text/plugin-text-theme.min.css` — ≈32 kB |
 
-Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.1` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
+Prepend `https://cdn.jsdelivr.net/npm/zidan-select@2.6.2` to each path (or your own origin). These are real entries in the npm tarball, so unpkg and self-hosted CDNs serve the same bytes.
 Use these package files rather than relying on a CDN's auto-minification.
 Check the three you use with `curl -I` before changing a version, then update the URLs in the
 README, the demo build cards and the playground in the same commit.
@@ -244,7 +244,7 @@ is bundled from `src/core/phone.mjs` and contains `formatPhone()` and `detectPho
 imports no form runtime, and needs no stylesheet. Importing it does not register `window.ZidanForm`
 or scan the document.
 
-Measured 2.6.1 source sizes (1 kB = 1,024 bytes; readable → minified).
+Measured 2.6.2 source sizes (1 kB = 1,024 bytes; readable → minified).
 Regenerate them with `npm run build` followed by `npm run sizes`; `npm test` fails when they drift:
 
 | Build | JavaScript | Core CSS | Theme CSS |
@@ -355,10 +355,10 @@ move the tag: the run reads the version from `package.json` at that ref, which i
 artefact in step with `vX.Y.Z`.
 
 ```bash
-gh workflow run release.yml --ref v2.6.1   # any existing tag
+gh workflow run release.yml --ref v2.6.2   # any existing tag
 gh run watch
-npm view zidan-select dist-tags            # latest should be 2.6.1
-npm view zidan-select@2.6.1 version
+npm view zidan-select dist-tags            # latest should be 2.6.2
+npm view zidan-select@2.6.2 version
 ```
 
 A `workflow_dispatch` run skips the push-only guards and the "Create the GitHub release" step, so
@@ -366,8 +366,8 @@ create the Release yourself when the panel is empty — the body comes from the 
 section the workflow uses:
 
 ```bash
-node scripts/changelog-section.mjs 2.6.1 --output .build/notes-2.6.1.md
-gh release create v2.6.1 --title v2.6.1 --notes-file .build/notes-2.6.1.md --verify-tag
+node scripts/changelog-section.mjs 2.6.2 --output .build/notes-2.6.2.md
+gh release create v2.6.2 --title v2.6.2 --notes-file .build/notes-2.6.2.md --verify-tag
 ```
 
 Use `--output`, not a shell redirect. Windows PowerShell turns `>` into UTF-16LE, which

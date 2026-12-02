@@ -6,7 +6,7 @@
 
 const global = typeof window !== 'undefined' ? window : globalThis;
 const doc = typeof document !== 'undefined' ? document : null;
-const VERSION = '2.6.1';
+const VERSION = '2.6.2';
 
 /* ------------------------------------------------------------------ *
    * Constants & tiny helpers

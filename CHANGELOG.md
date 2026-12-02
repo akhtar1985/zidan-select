@@ -11,6 +11,13 @@ heading, bumps every version site in the repository, commits and tags. See
 
 ## [Unreleased]
 
+## [2.6.2] - 2026-12-02
+
+### Fixed
+
+- Field layouts now frame checkboxes, switches, radio groups and file controls instead of silently falling back to stacked. Outlined labels stay notched, floating labels hide the native date format until focus, and inline text fields sit beside their labels.
+- The Pages workflow deploys `playground-meta.js`, so the live playground no longer requests a missing options-metadata file.
+
 ## [2.6.1] - 2026-12-02
 
 ### Highlights

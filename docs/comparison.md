@@ -60,7 +60,7 @@ close some gaps — check the other project's current docs before deciding.
 
 ## Modular builds and ESM
 
-Version 2.6.1 is assembled from one ESM source graph. The full build and all five subset builds
+Version 2.6.2 is assembled from one ESM source graph. The full build and all five subset builds
 are emitted as both a classic script and a static ES module, with matching CSS and declarations.
 A page can therefore load only the control family it needs instead of the whole library:
 

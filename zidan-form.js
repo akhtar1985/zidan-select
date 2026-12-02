@@ -1,5 +1,5 @@
 /*!
- * ZidanForm full build v2.6.1
+ * ZidanForm full build v2.6.2
  * The full runtime: select, every field control, validation and auto-init.
  * Pair it with plugin-core.css and plugin-theme.css.
  *
@@ -56,7 +56,7 @@ var ZidanFormBundle = (() => {
    */
   var global = typeof window !== "undefined" ? window : globalThis;
   var doc = typeof document !== "undefined" ? document : null;
-  var VERSION = "2.6.1";
+  var VERSION = "2.6.2";
   var LAYOUTS = ["classic-clean", "floating-label", "soft-pill", "bordered-brutalist", "glass-elevated"];
   var FRAMEWORKS = ["auto", "none", "vanilla", "bootstrap", "tailwind", "bulma", "foundation"];
   var THEMES = ["default", "modern", "minimal", "dark", "glass", "auto"];
