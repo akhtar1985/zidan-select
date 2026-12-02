@@ -249,12 +249,12 @@ Regenerate them with `npm run build` followed by `npm run sizes`; `npm test` fai
 
 | Build | JavaScript | Core CSS | Theme CSS |
 | --- | --- | --- | --- |
-| Full | 299,781 B (≈293 kB) → 178,483 B (≈174 kB) | 47,054 B (≈46 kB) → 35,412 B (≈35 kB) | 54,309 B (≈53 kB) → 45,704 B (≈45 kB) |
-| Select-only | 128,112 B (≈125 kB) → 78,918 B (≈77 kB) | 13,441 B (≈13 kB) → 10,199 B (≈10 kB) | 34,793 B (≈34 kB) → 29,397 B (≈29 kB) |
-| File-only | 111,552 B (≈109 kB) → 66,759 B (≈65 kB) | 12,420 B (≈12 kB) → 8,512 B (≈8 kB) | 41,476 B (≈41 kB) → 35,620 B (≈35 kB) |
-| Checkbox-only | 55,541 B (≈54 kB) → 33,592 B (≈33 kB) | 13,671 B (≈13 kB) → 9,848 B (≈10 kB) | 38,219 B (≈37 kB) → 32,732 B (≈32 kB) |
-| Radio-only | 56,606 B (≈55 kB) → 34,187 B (≈33 kB) | 9,563 B (≈9 kB) → 6,264 B (≈6 kB) | 38,207 B (≈37 kB) → 32,720 B (≈32 kB) |
-| Text-only | 114,577 B (≈112 kB) → 66,697 B (≈65 kB) | 21,200 B (≈21 kB) → 15,035 B (≈15 kB) | 38,203 B (≈37 kB) → 32,716 B (≈32 kB) |
+| Full | 299,781 B (≈293 kB) → 178,483 B (≈174 kB) | 47,054 B (≈46 kB) → 35,412 B (≈35 kB) | 54,550 B (≈53 kB) → 45,910 B (≈45 kB) |
+| Select-only | 128,112 B (≈125 kB) → 78,918 B (≈77 kB) | 13,441 B (≈13 kB) → 10,199 B (≈10 kB) | 35,034 B (≈34 kB) → 29,603 B (≈29 kB) |
+| File-only | 111,552 B (≈109 kB) → 66,759 B (≈65 kB) | 12,420 B (≈12 kB) → 8,512 B (≈8 kB) | 41,717 B (≈41 kB) → 35,826 B (≈35 kB) |
+| Checkbox-only | 55,541 B (≈54 kB) → 33,592 B (≈33 kB) | 13,671 B (≈13 kB) → 9,848 B (≈10 kB) | 38,460 B (≈38 kB) → 32,938 B (≈32 kB) |
+| Radio-only | 56,606 B (≈55 kB) → 34,187 B (≈33 kB) | 9,563 B (≈9 kB) → 6,264 B (≈6 kB) | 38,448 B (≈38 kB) → 32,926 B (≈32 kB) |
+| Text-only | 114,577 B (≈112 kB) → 66,697 B (≈65 kB) | 21,200 B (≈21 kB) → 15,035 B (≈15 kB) | 38,444 B (≈38 kB) → 32,922 B (≈32 kB) |
 
 A page should load **one** flavour: a subset **or** the full build. The `__zidanFormGuard`
 check keeps the first initialised copy, so loading two flavours together does not merge their

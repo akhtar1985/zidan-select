@@ -137,6 +137,11 @@
   --zs-transition: 150ms ease;
   --zs-z-index: 1055;
   --zs-disabled-opacity: 0.55;
+
+ /* field layout paint */
+ --zs-field-layout-bg: var(--zs-bg);
+ --zs-field-layout-card-bg: var(--zs-option-hover-bg, var(--zs-bg));
+ --zs-field-layout-shadow: 0 10px 24px -18px rgba(16, 24, 40, 0.45), 0 2px 6px -4px rgba(16, 24, 40, 0.18);
   --zs-shadow: none;
 }
 

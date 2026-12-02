@@ -400,7 +400,7 @@ File upload only (≈109 kB raw / ≈65 kB minified JS, ≈12 → 8 kB core CSS,
 ```
 
 Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈13 → 10 kB core CSS,
-≈37 → 32 kB theme CSS):
+≈38 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/checkbox/plugin-checkbox-core.css">
@@ -412,7 +412,7 @@ Checkbox / switch only (≈54 kB raw / ≈33 kB minified JS, ≈13 → 10 kB cor
 ```
 
 Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈9 → 6 kB core CSS,
-≈37 → 32 kB theme CSS):
+≈38 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/radio/plugin-radio-core.css">
@@ -424,7 +424,7 @@ Radio group only (≈55 kB raw / ≈33 kB minified JS, ≈9 → 6 kB core CSS,
 ```
 
 Text, phone, date, range and textarea only (≈112 kB raw / ≈65 kB minified JS, ≈21 → 15 kB core CSS,
-≈37 → 32 kB theme CSS):
+≈38 → 32 kB theme CSS):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zidan-select@2.6.2/dist/text/plugin-text-core.css">
